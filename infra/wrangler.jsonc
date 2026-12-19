@@ -1,0 +1,16 @@
+{
+  "name": "zeikan-api",
+  "main": "gateway.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vpc_services": [
+    {
+      "binding": "API",
+      "service_id": "01a28df6-e514-7bb0-a738-bf8c965e03f9"
+    }
+  ]
+}

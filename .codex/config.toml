@@ -1,0 +1,6 @@
+[mcp_servers.Neon]
+type = "http"
+url = "https://mcp.neon.tech/mcp?projectId=polished-glitter-78587821"
+
+[mcp_servers.cloudflare]
+url = "https://mcp.cloudflare.com/mcp"
