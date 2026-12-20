@@ -1,7 +1,4 @@
 // One private VPC Service binding, fixed origin, no generic proxy or file access.
-const publicPaths = new Set([
-  '/health', '/docs', '/docs/swagger-ui.css', '/docs/swagger-ui-bundle.js', '/openapi.json'
-])
 const maxBytes = 64 * 1024 * 1024
 
 function reply(status, detail, headers = {}) {
@@ -18,9 +15,9 @@ export default {
       url.protocol = 'https:'
       return Response.redirect(url.toString(), 308)
     }
-    if (url.pathname === '/') return Response.redirect(url.origin + '/docs', 302)
+    // Keep interactive documentation and the schema on the loopback server.
     const api = url.pathname.startsWith('/api/v1/')
-    if (!api && !publicPaths.has(url.pathname)) return reply(404, 'Không tìm thấy.')
+    if (!api && url.pathname !== '/health') return reply(404, 'Không tìm thấy.')
     if (!['GET', 'POST', 'PATCH', 'OPTIONS'].includes(request.method)) return reply(405, 'Sai phương thức.')
     if (api && request.method !== 'OPTIONS' && url.pathname !== '/api/v1/auth/login' &&
       !/^Bearer [A-Za-z0-9_-]{54}$/i.test(request.headers.get('Authorization') || '')) {
