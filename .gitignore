@@ -16,7 +16,14 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
-docs/research/DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM/*/INPUTS/
-docs/research/DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM/*/OUTPUTS/
 docs/**/*.rar
 docs/**/*.zip
+
+# Internal shipment records, unredacted workbooks and research scratch files
+/docs/research/DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM/
+/docs/architecture/zeikan-output-tkx-tkn.html
+/docs/architecture/zeikan-output-tkx-tkn.xlsx
+/docs/architecture/zeikan-truong-dau-ra.xlsx
+/deliverables/Data_Dictionary.xlsx
+/phase_2b/working/
+/phase_2c/working/

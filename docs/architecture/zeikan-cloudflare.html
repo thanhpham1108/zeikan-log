@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZEIKAN · Thiết kế kiến trúc trên Cloudflare</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14243c;--soft:#465979;--blue:#1d4ed8;--hair:#d6dfeb;--paper:#fff;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+html{scroll-padding-top:86px}
+body{margin:0;background:#f0f4f9;color:var(--ink);font:16px/1.58 var(--sans)}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;white-space:nowrap;overflow:auto;padding:15px max(calc((100% - 972px)/2),20px);background:#fff;border-bottom:1px solid var(--hair);font-size:14px}
+nav strong{font:700 18px var(--mono);letter-spacing:.08em}
+nav a,.toc a{text-decoration:none;color:var(--soft)}
+a{color:var(--blue);text-underline-offset:3px}a:hover,a:focus-visible{color:#153c9c;background:#ebf3ff}
+main{width:min(1064px,100%);margin:auto}
+section{background:#fff;margin:20px 0;padding:40px 52px}
+section:target,.option:target{outline:2px solid #8db8ff;outline-offset:-2px}
+header,footer,.tag,.result{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,.tag,footer{font:600 12px/1.55 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--soft)}
+header{border-top:3px solid var(--blue);padding:14px 0 2px}
+header span:first-child,.tag{color:var(--blue)}
+h1,h2,h3{letter-spacing:-.03em;font-weight:690;margin:23px 0 13px;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,59px);max-width:22ch}
+h2{font-size:clamp(28px,3.4vw,39px)}h3{font-size:22px}
+p,ol,ul{margin:11px 0}ol,ul{padding-left:23px}li+li{margin-top:6px}
+.lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:79ch}
+aside{border-left:3px solid #2563eb;background:#f1f6ff;padding:16px 21px;margin:21px 0 8px;color:#163365}
+.warn{border-color:#b4650f;background:#fffaee;color:#73400b}
+.result{margin:28px 0;border-block:1px solid var(--hair);padding:19px 0;gap:12px}
+.result span{display:flex;align-items:center;gap:10px;color:var(--soft);font-weight:550;font-size:15px}
+.result b{font-size:29px;line-height:1.2;letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;margin:18px 0}.toc a{display:flex;gap:16px;padding:9px 2px;align-items:center;border-bottom:1px solid var(--hair);font-size:15px}.toc b,.step b:nth-child(1){color:var(--blue);font:600 13px var(--mono)}
+.step{display:grid;grid-template-columns:43px 195px 1fr;gap:14px;border-top:1px solid var(--hair);padding:15px 0}.step b:first-child{padding-top:6px}.step p{margin:0}
+footer{border-top:1px solid var(--hair);margin-top:32px;padding-top:11px;font-size:11px;color:var(--soft)}
+footer a{text-decoration:none}
+code,pre{font:500 .9em/1.6 var(--mono)}
+code{background:#eef3fb;color:#203c67;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:15px 18px;border-left:3px solid #7289ac;background:#f4f7fc;color:#132d55;overflow-wrap:anywhere;font-size:13px}
+.wrap,.figure{overflow-x:auto;width:100%;margin:14px 0 18px}
+.figure{border-block:1px solid var(--hair);padding:8px 0}
+svg{display:block;min-width:960px;max-width:100%;width:100%;height:auto}
+svg .s{font-family:var(--sans)}svg .m{font-family:var(--mono)}
+table{width:100%;min-width:720px;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:14.5px;line-height:1.48}
+td,th{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--hair);overflow-wrap:anywhere}
+th{font-size:13px;color:#294769;background:#eaf0fa;font-weight:650}
+td:first-child{font-weight:600}
+tr:nth-child(even){background:#f8fafd}
+small,.note,.option>p{font-size:14px;color:var(--soft)}
+.option{margin:27px 0 46px;break-inside:avoid}
+.option h3{display:flex;gap:14px;align-items:baseline;margin-bottom:6px}
+.option h3 a{font:600 14px var(--mono);text-decoration:none}
+.option>p{margin:0 0 10px}
+.option .id{display:block;font:700 12px/1.35 var(--mono);color:var(--blue);margin-bottom:6px}
+.sources{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.sources div{padding:10px 0;border-top:1px solid var(--hair);font-size:14px;break-inside:avoid}
+.sources b{font:600 12px var(--mono);color:var(--soft);margin-right:8px}
+.sources span{display:block;color:var(--soft);margin-top:4px}
+@media(max-width:760px){section{margin:10px 0;padding:24px 18px}.toc,.sources{grid-template-columns:1fr}.step{grid-template-columns:30px 1fr;gap:4px}.step p{grid-column:2}body{font-size:15px}.lead{font-size:17px}nav{padding:13px 16px;gap:15px}.result{display:grid;grid-template-columns:1fr 1fr}.result span{font-size:13px;line-height:1.3}.result b{font-size:24px}header{font-size:10px}h3{font-size:20px}}
+@media print{@page{size:A4;margin:12mm}body{font-size:10pt;background:#fff}nav,.noPrint,footer{display:none}section{margin:0;padding:0;break-before:page}section:first-child{break-before:auto}h2{font-size:20pt}h3{font-size:14pt}.wrap,.figure{overflow:visible}.figure,aside,tr,h2,h3,header{break-inside:avoid}h2,h3,header{break-after:avoid}svg{min-width:0;width:100%}table{min-width:0;font-size:9pt}td,th{padding:5px;font-size:9pt}.step{grid-template-columns:27px 131px 1fr}.option{margin:10px 0 24px}.option p,.lead,.note,.sources div{font-size:10pt}a{text-decoration:none;color:inherit}}
+
+@media screen and (max-width:820px){
+.wrap table,.wrap tbody,.wrap tr,.wrap td{width:auto;display:block;min-width:0}
+.wrap thead{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.wrap colgroup{display:none}
+.wrap tr{padding:12px 14px 8px;border-top:1px solid #a7bddf;background:#f4f7fd;margin-bottom:14px}
+.wrap tr:nth-child(even){background:#fafbfd}
+.wrap td{padding:6px 0 8px;border-bottom:none;font-size:15px}
+.wrap td:first-child{font-size:16px;color:var(--ink);border-bottom:1px solid var(--hair)}
+.wrap td:not(:first-child)::before{display:block;content:attr(data-label);font:600 13px/1.6 var(--sans);color:#365581;margin-bottom:1px}
+.option .id{display:inline;margin-right:10px}
+.option:target{outline:none}.option:target h3{color:var(--blue)}
+}
+
+
+h1{font-size:clamp(34px,4.9vw,50px);max-width:34ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+.pair article{padding:20px 22px;border-top:3px solid var(--blue);background:#f4f7ff}
+.pair h3{margin:0 0 12px}.pair p,.pair li{font-size:15px}.pair p:last-child{margin-bottom:0}
+#top .lead{font-size:18px;margin-bottom:18px;max-width:90ch}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;line-height:1.5}
+.figure{margin-bottom:6px}nav{gap:22px}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .label{font-size:17px;font-weight:650}
+svg .sub{font-size:14px;fill:var(--soft)}
+svg .cap{font:600 12px var(--mono);letter-spacing:.07em;fill:var(--soft)}
+svg .plain{fill:white;stroke:#a3b6d1;stroke-width:1.3}
+svg .focus{fill:#eef4ff;stroke:var(--blue);stroke-width:1.8}
+svg .blue{fill:var(--blue)}
+svg .arrow{fill:none;stroke:#526b91;stroke-width:1.6;marker-end:url(#zeikan-cloudflare-arrow)}
+svg .async{stroke-dasharray:5 4;stroke-width:1.25}
+svg .zone{fill:#f6f9fd;stroke:#a5b6d0;stroke-dasharray:5 4}
+svg .verb{font-size:13px;fill:#405674;text-anchor:middle}
+.source{color:var(--soft);font-size:14px;margin:12px 0 18px}
+@media(max-width:760px){.pair{grid-template-columns:1fr;gap:12px}.pair article{padding:15px}.figure{overscroll-behavior-inline:contain}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}h1{font-size:26pt}.pair{margin:12px 0;gap:12px}.pair article{padding:10px}.pair p,.pair li,#top .lead,.source,figcaption{font-size:10pt}.step,.pair article{break-inside:avoid}a{color:#1d4ed8}.figure{padding:0;margin:0}td,th{padding:5pt}.wrap{margin:7pt 0}h2,h3{margin:11pt 0 7pt}}
+</style>
+</head>
+<body>
+<nav aria-label="Mục lục"><strong>ZEIKAN</strong><a href="#top">Sơ đồ</a><a href="#product">Hai tab</a><a href="#data">Dữ liệu</a><a href="#files">R2 và CDN</a><a href="#work">Xử lý nền</a><a href="#api">API</a><a href="#options">Phương án</a><a href="#scope">Phạm vi</a></nav>
+<main>
+<section id="top"><header><span>Đề tài 01 · Thiết kế hệ thống</span><span>19.12.2026 &nbsp; / &nbsp; Bản thảo kiến trúc</span></header>
+<h1>ZEIKAN trên Cloudflare</h1>
+<p class="lead">Người dùng lập tờ khai từ bộ chứng từ nhập hoặc xuất, hoặc mở chat để hỏi mã HS. <strong>Hosting, CDN và kho tệp R2</strong> dùng Cloudflare theo lựa chọn của bạn. Các thành phần xử lý và cơ sở dữ liệu dưới đây là phương án để thảo luận.</p>
+<figure aria-labelledby="map-caption">
+<div class="figure" tabindex="0" role="region" aria-label="Sơ đồ hệ thống. Cuộn ngang để xem đủ trên màn hình nhỏ.">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="zeikan-cloudflare-title zeikan-cloudflare-desc">
+<title id="zeikan-cloudflare-title">Kiến trúc ZEIKAN trên Cloudflare</title>
+<desc id="zeikan-cloudflare-desc">Dashboard gọi API để quản lý tài liệu trong R2, gửi việc đọc chứng từ qua hàng đợi và hỏi mã HS độc lập, với hồ sơ và bằng chứng trong cơ sở dữ liệu SQL.</desc>
+<defs>
+<marker id="zeikan-cloudflare-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#526b91"/></marker>
+</defs>
+<rect x="200" y="24" width="748" height="418" rx="12" class="zone"/>
+<rect x="226" y="14" width="300" height="22" rx="3" fill="white"/>
+<text x="237" y="29" class="cap">CLOUDFLARE  /  WEB VÀ XỬ LÝ</text>
+<g class="arrow">
+<path d="M96 176 V120 Q96 112 104 112 H234"/>
+<path d="M179 244 H234" marker-start="url(#zeikan-cloudflare-arrow)"/>
+<path d="M519 220 H564 Q572 220 572 212 V120 Q572 112 580 112 H642" marker-start="url(#zeikan-cloudflare-arrow)"/>
+<path d="M519 253 H642" class="async"/>
+<path d="M778 287 V341" class="async"/>
+<path d="M913 112 H922 Q930 112 930 120 V370 Q930 378 922 378 H913" marker-start="url(#zeikan-cloudflare-arrow)"/>
+<path d="M377 306 V347" marker-start="url(#zeikan-cloudflare-arrow)"/>
+<path d="M519 289 H562 Q570 289 570 297 V483" marker-start="url(#zeikan-cloudflare-arrow)"/>
+<path d="M377 416 V483" marker-start="url(#zeikan-cloudflare-arrow)"/>
+<path d="M778 416 V483" class="async"/>
+</g>
+<g class="verb">
+<text x="160" y="101">Giao diện</text>
+<rect x="539" y="153" width="66" height="22" fill="#f6f9fd"/>
+<text x="572" y="169">Tệp</text>
+<text x="581" y="244">ID tác vụ</text>
+<rect x="522" y="365" width="96" height="24" fill="#f6f9fd"/>
+<text x="570" y="382">Hồ sơ</text>
+<rect x="331" y="445" width="92" height="21" fill="white"/>
+<text x="377" y="460">Danh mục</text>
+<rect x="714" y="445" width="128" height="21" fill="white"/>
+<text x="778" y="460">Giá trị và nguồn</text>
+</g>
+<g text-anchor="middle">
+<rect x="12" y="177" width="166" height="128" rx="9" class="plain"/>
+<text x="95" y="205" class="label">Trình duyệt</text>
+<path d="M28 218 H162" stroke="#d6dfeb"/>
+<text x="95" y="246" class="label blue">Chứng từ</text>
+<text x="95" y="279" class="label blue">HS Code</text>
+<rect x="236" y="73" width="282" height="78" rx="8" class="plain"/>
+<text x="377" y="105" class="label">Web · Cloudflare CDN</text>
+<text x="377" y="129" class="sub">Static Assets · giao diện công khai</text>
+<rect x="644" y="73" width="268" height="78" rx="8" class="focus"/>
+<text x="778" y="105" class="label blue">Cloudflare R2 riêng tư</text>
+<text x="778" y="129" class="sub">Bản gốc · bản xem trước · JSON</text>
+<rect x="236" y="199" width="282" height="106" rx="8" class="focus"/>
+<text x="377" y="230" class="label blue">API · Cloudflare Workers</text>
+<text x="377" y="256" class="sub">Tài khoản và quyền từng hồ sơ</text>
+<text x="377" y="279" class="sub">Tải tệp · sửa nháp · hội thoại</text>
+<rect x="644" y="208" width="268" height="78" rx="8" class="plain"/>
+<text x="778" y="240" class="label">Cloudflare Queues</text>
+<text x="778" y="264" class="sub">Xếp việc theo phiên bản tệp</text>
+<rect x="236" y="349" width="282" height="66" rx="8" class="plain"/>
+<text x="377" y="376" class="label">Tra cứu HS</text>
+<text x="377" y="399" class="sub">Hỏi thuộc tính · tìm mã · dẫn nguồn</text>
+<rect x="644" y="343" width="268" height="72" rx="8" class="plain"/>
+<text x="778" y="372" class="label">Đọc bảng và OCR</text>
+<text x="778" y="396" class="sub">Worker điều phối · Container xử lý</text>
+</g>
+<rect x="236" y="485" width="676" height="68" rx="8" class="plain"/>
+<text x="256" y="513" class="label">Dữ liệu nghiệp vụ · SQL</text>
+<text x="256" y="536" class="sub">Nháp · dòng hàng · nguồn · lịch sử · HS</text>
+<line x1="550" y1="496" x2="550" y2="542" stroke="#d6dfeb"/>
+<text x="575" y="513" class="cap">PHƯƠNG ÁN ĐANG MỞ</text>
+<text x="575" y="536" class="sub">D1 trên Cloudflare hoặc PostgreSQL ngoài</text>
+<path d="M236 580 H278" class="arrow"/><text x="290" y="585" class="sub">Yêu cầu và dữ liệu</text>
+<path d="M517 580 H559" class="arrow async"/><text x="571" y="585" class="sub">Công việc chạy nền</text>
+</svg>
+</div>
+<figcaption id="map-caption"><b>Cách đọc sơ đồ.</b> Ví dụ này dùng Worker trung chuyển tệp. Bộ xử lý nền gồm Worker nhận việc, gọi Container qua Durable Object rồi lưu kết quả. Module HS có thể nằm trong cùng API. Hàng SQL được vẽ riêng vì vị trí của database còn tùy phương án.</figcaption>
+</figure>
+<aside><b>Điểm cần quyết định trước.</b> Nếu ưu tiên một nhà cung cấp, xem <a href="#sql">D1</a>. Nếu ưu tiên giao dịch nhiều bảng và nhiều tiến trình cùng ghi, so sánh với <a href="#sql">PostgreSQL trên Neon</a>. Cả hai đều giữ Cloudflare cho web, CDN và R2.</aside>
+<p class="source">Mốc tham chiếu từ <a href="https://www.xnk.ai/privacy">chính sách của XNK.AI</a> gồm Vercel cho hosting, Neon cho database, Cloudflare cho lưu trữ và CDN. Sơ đồ trên là đề xuất riêng cho ZEIKAN. XNK.AI chưa nêu sản phẩm lưu trữ cụ thể, schema hay cách phân tải trong nguồn này.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Tổng thể</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+
+<section id="product"><header><span>01 · Trải nghiệm</span><span>Dashboard sau đăng nhập</span></header>
+<h2>Hai tab độc lập, gặp nhau tại dòng hàng</h2>
+
+<p>Áp dụng cách tổ chức từ hai ảnh bạn gửi và <a href="https://www.xnk.ai/blog/huong-dan-tao-to-khai-tu-dong">luồng tạo tờ khai của XNK.AI</a>. Thanh bên có nút tạo mới và lịch sử theo tab. Tìm kiếm, bộ lọc, thống kê nhập/xuất, số hồ sơ đang xử lý và cảnh báo nằm trong Chứng từ.</p>
+<div class="pair">
+<article><h3>Chứng từ</h3>
+<ol>
+<li>Tạo hồ sơ, ghi doanh nghiệp, mã bộ, chọn chiều nhập hoặc xuất, rồi chọn nhóm nghiệp vụ tương ứng.</li>
+<li>Chọn nhiều tệp, gửi một lần. Hiển thị tiến độ và lỗi theo tệp. Người dùng có thể rời màn hình rồi mở lại.</li>
+<li>Mở từng trường ở bản nháp. Bên trái là chứng từ nguồn, bên phải là giá trị trích xuất và ô chỉnh sửa.</li>
+<li>Nhập hoặc xác nhận HS từng dòng, bổ sung phần còn thiếu và lưu tờ khai trên web.</li>
+</ol>
+</article>
+<article><h3>HS Code</h3>
+<ol>
+<li>Hỏi ngay bằng mô tả sản phẩm, kể cả khi chưa có hồ sơ hoặc chưa tải tệp.</li>
+<li>Chat hỏi lại thuộc tính làm thay đổi cách phân loại như vật liệu, công dụng, cấu tạo hoặc mức độ gia công.</li>
+<li>Hiện mã ứng viên, căn cứ theo ngày áp dụng và điểm cần làm rõ. Thiếu căn cứ thì tiếp tục hỏi.</li>
+<li>Nếu muốn sử dụng kết quả, người dùng chọn nháp, chọn dòng và xác nhận. Có thể kết thúc ngay sau khi tra cứu.</li>
+</ol>
+</article>
+</div>
+<aside><strong>Quyền sửa thuộc về người lập tờ khai.</strong> Nhập tay và chọn từ chat dẫn đến cùng thao tác xác nhận HS. Nếu dòng đã đổi mô tả trong lúc chat, hệ thống hiện lại nội dung mới trước khi cho áp dụng mã. Câu trả lời không tự ghi đè lên nháp.</aside>
+<h3>Hai bộ mẫu đặt ra các yêu cầu khác nhau</h3>
+<div class="wrap"><table><colgroup><col style="width:18%"><col style="width:28%"><col style="width:54%"></colgroup><thead><tr><th scope="col">Bộ INPUTS</th><th scope="col">Tệp thực tế</th><th scope="col">Hệ quả thiết kế</th></tr></thead>
+<tbody>
+<tr><td data-label="Bộ INPUTS">Xuất · 14 tệp</td><td data-label="Tệp thực tế">6 XLSX, 1 XLSM, 5 PDF, 2 MSG</td><td data-label="Hệ quả thiết kế">Một workbook có thể chứa Invoice, Packing List và các sheet nghiệp vụ khác. Tách theo sheet và vùng. Hai bản SI có thể là bản sửa, cần giữ quan hệ phiên bản.</td></tr>
+<tr><td data-label="Bộ INPUTS">Nhập · 10 tệp</td><td data-label="Tệp thực tế">7 PDF, 1 XLSM, 1 JPG, 1 MSG</td><td data-label="Hệ quả thiết kế">Đọc lớp chữ của PDF theo trang, dùng OCR cho ảnh và vùng quét. Phân biệt Arrival Notice, lệnh giao hàng và vận đơn khi lấy lịch tàu, số vận đơn, bên nhận.</td></tr>
+</tbody></table></div>
+
+<p class="note">Chỉ dùng các thư mục INPUTS làm đầu vào. OUTPUTS là tài liệu tham khảo. Tệp .msg do khách chọn tải lên được đọc như một tệp Outlook, giữ liên kết đến tệp đính kèm. Phạm vi tiếp nhận chỉ có thao tác tải tệp trên web.</p>
+<h3>Ví dụ xử lý khi thông tin lệch</h3>
+<p>Giả sử Invoice ghi 120 PCS và Packing List ghi 12 CTN. Trước khi so sánh, hệ thống cần biết số chiếc trong mỗi thùng và hai dòng có cùng mặt hàng hay không. Nếu chưa có căn cứ quy đổi, đưa vào <b>REVIEW</b> để nhân viên bổ sung. Nếu có căn cứ 10 PCS/CTN, hai giá trị khớp. Bản gốc vẫn giữ nguyên cả hai cách ghi.</p>
+<p class="source">Ví dụ số lượng chỉ để minh họa. Xem thêm <a href="kien-truc-zeikan.html#fields">các nhóm trường theo chiều nhập và xuất</a> và <a href="kien-truc-zeikan.html#hs">cách lưu căn cứ HS</a>.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Luồng người dùng</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+
+<section id="data"><header><span>02 · Cơ sở dữ liệu</span><span>Mô hình logic · chưa chọn hệ quản trị</span></header>
+<h2>Từ một ô trên tờ khai về đúng chứng từ</h2>
+
+<p class="lead">R2 giữ nội dung tệp. SQL giữ quan hệ giữa doanh nghiệp, phiên bản tài liệu, bằng chứng và quyết định của nhân viên. Mỗi lần người dùng chọn một ô, hệ thống cần trả lời được giá trị đến từ đâu và ai đã sửa.</p>
+<div class="wrap"><table><colgroup><col style="width:21%"><col style="width:30%"><col style="width:49%"></colgroup><thead><tr><th scope="col">Nhóm dữ liệu</th><th scope="col">Quan hệ đề xuất</th><th scope="col">Quy tắc cần giữ</th></tr></thead>
+<tbody>
+<tr><td data-label="Nhóm dữ liệu">Doanh nghiệp và hồ sơ</td><td data-label="Quan hệ đề xuất">Tài khoản ↔ thành viên ↔ đơn vị → hồ sơ → nháp</td><td data-label="Quy tắc cần giữ">Mỗi hồ sơ thuộc một đơn vị. Phân biệt đơn vị đăng nhập với doanh nghiệp đứng tên tờ khai. Mã bộ duy nhất trong đơn vị. Chiều nhập hoặc xuất và nhóm nghiệp vụ là hai thuộc tính riêng.</td></tr>
+<tr><td data-label="Nhóm dữ liệu">Nguồn và phiên bản</td><td data-label="Quan hệ đề xuất">Hồ sơ → lần tiếp nhận → tệp → tài liệu</td><td data-label="Quy tắc cần giữ">Lần nhận lưu quan hệ tệp đính kèm. Một tệp có thể chứa nhiều tài liệu theo trang, sheet hoặc vùng. Bản sửa chỉ đến bản trước, không thay byte gốc.</td></tr>
+<tr><td data-label="Nhóm dữ liệu">Bằng chứng</td><td data-label="Quan hệ đề xuất">Tài liệu + lần đọc → giá trị quan sát → nguồn của ô</td><td data-label="Quy tắc cần giữ">Giữ giá trị thô, chuẩn hóa, đơn vị, vị trí, phiên bản bộ đọc và độ tin cậy nếu có. Một ô có thể có nhiều nguồn cùng ủng hộ hoặc mâu thuẫn.</td></tr>
+<tr><td data-label="Nhóm dữ liệu">Nháp và dòng hàng</td><td data-label="Quan hệ đề xuất">Nháp → hóa đơn liên quan, dòng hàng, nguồn từng dòng</td><td data-label="Quy tắc cần giữ">Tách tổng hóa đơn khỏi tổng lô. Lưu tiền và lượng với độ chính xác thập phân xác định, mã HS dạng chuỗi. Không ghép dòng chỉ vì trùng số thứ tự.</td></tr>
+<tr><td data-label="Nhóm dữ liệu">Bổ sung và chỉnh sửa</td><td data-label="Quan hệ đề xuất">Nháp → vấn đề → phản hồi → lịch sử thay đổi</td><td data-label="Quy tắc cần giữ">Lưu trường liên quan, người sửa, lý do, giá trị cũ/mới và phiên bản. Kết quả đọc lại chỉ thêm bằng chứng. Người dùng quyết định thay giá trị đã xác nhận.</td></tr>
+<tr><td data-label="Nhóm dữ liệu">HS và hội thoại</td><td data-label="Quan hệ đề xuất">Bản danh mục → mã HS. Hội thoại → lượt hỏi → ứng viên. Dòng hàng → quyết định HS.</td><td data-label="Quy tắc cần giữ">Hội thoại có thể đứng riêng. Khi áp dụng, lưu mã, ngày áp dụng, bản danh mục, căn cứ và người chọn. Giữ lịch sử theo đơn vị, tách khỏi danh mục dùng chung.</td></tr>
+<tr><td data-label="Nhóm dữ liệu">Công việc nền</td><td data-label="Quan hệ đề xuất">Phiên bản tệp → tác vụ → lần thực hiện</td><td data-label="Quy tắc cần giữ">Lưu trạng thái cùng khóa chống xử lý lặp. Kết quả chỉ được cập nhật vào bản nháp còn phù hợp với phiên bản đầu vào.</td></tr>
+</tbody></table></div>
+
+<p><strong>Giới hạn dữ liệu theo đơn vị.</strong> API suy ra đơn vị từ phiên đăng nhập và quyền thành viên. Khóa tham chiếu liên quan dùng cùng đơn vị để tránh gắn nhầm tệp, nháp hoặc hội thoại. Mỗi thao tác đọc, sửa, tải tệp và áp dụng HS đều kiểm quyền trên đúng đối tượng. <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">Hướng dẫn OWASP về phân quyền</a>.</p>
+<h3>Nhóm trường trên nháp</h3>
+<p><b>Thông tin chung</b> gồm loại hình, người xuất và người nhập, số và ngày hóa đơn, đồng tiền, tổng trị giá, xuất xứ, tổng số kiện, trọng lượng cả bì và tịnh, số vận đơn, số container và ngày đi hoặc đến dự kiến. <b>Mỗi dòng hàng</b> có số dòng, mô tả, HS, lượng, đơn vị, đơn giá, thành tiền, xuất xứ và trọng lượng tương ứng.</p>
+<p class="note">Trường bắt buộc phụ thuộc vào chiều, nghiệp vụ và giai đoạn. Thiếu dữ liệu vẫn lưu được nháp. Danh sách này diễn giải Đề tài 01, chưa phải bộ quy tắc pháp lý cho mọi loại tờ khai. Xem <a href="kien-truc-zeikan.html#er">sơ đồ quan hệ và các nhóm hỗ trợ</a>.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Mô hình dữ liệu</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+<section id="sql"><header><span>03 · Chọn database</span><span>Hai phương án với cùng giao diện</span></header>
+<h2>Database có cần nằm trên Cloudflare?</h2>
+<p>Lựa chọn hosting, CDN và lưu tệp đã rõ. Hai phương án dưới đây khác nhau ở nơi lưu dữ liệu quan hệ, cách kiểm soát cập nhật đồng thời và phạm vi nhà cung cấp được tiếp cận dữ liệu.</p>
+<div class="wrap"><table><colgroup><col style="width:23%"><col style="width:38%"><col style="width:39%"></colgroup><thead><tr><th scope="col">Phương án</th><th scope="col">Điểm mạnh</th><th scope="col">Giới hạn và chi phí thiết kế</th></tr></thead>
+<tbody>
+<tr><td data-label="Phương án">A · Cloudflare D1</td><td data-label="Điểm mạnh">SQL theo SQLite, Worker truy cập trực tiếp qua binding. Phù hợp khi ưu tiên một nhà cung cấp, muốn giữ ít thành phần kết nối và hồ sơ chủ yếu được đọc.</td><td data-label="Giới hạn và chi phí thiết kế">Từng database xử lý lần lượt các truy vấn. Nhiều tác vụ OCR cùng ghi vào một DB có thể gây chờ. Cần cân nhắc ghi theo lô và giới hạn ghi nền. Nếu tách DB theo đơn vị, báo cáo liên đơn vị và cập nhật schema phức tạp hơn.</td></tr>
+<tr><td data-label="Phương án">B · Neon PostgreSQL</td><td data-label="Điểm mạnh">Phù hợp khi nghiệp vụ cần nhiều giao dịch ghi đồng thời, khóa hàng và truy vấn đối chiếu nhiều bảng. Có thể dùng Hyperdrive để quản lý kết nối từ Worker. Gần lựa chọn database XNK.AI công bố.</td><td data-label="Giới hạn và chi phí thiết kế">Neon là nơi lưu dữ liệu ngoài Cloudflare. Cần xem xét vùng đặt, chi phí riêng, độ trễ, số kết nối và dữ liệu được phép chuyển. Các truy vấn quyền, phiên bản và trạng thái cần đọc mới.</td></tr>
+</tbody></table></div>
+
+<h3>Cùng một tình huống, hai cách xử lý</h3>
+<p>Nhân viên sửa lượng trên bản 7 trong lúc tác vụ OCR trả kết quả. Cả hai phương án đều phải giữ thay đổi thủ công, ghi được lịch sử và cho thấy nguồn mới.</p>
+<div class="pair">
+<article><h3>Với D1</h3><p>Dùng lệnh cập nhật có điều kiện theo phiên bản và một lô lệnh nguyên tử. Gắn mã thao tác duy nhất cho lần ghi. Các dòng lịch sử hoặc công việc phát sinh chỉ được ghi khi đúng thao tác đó đã cập nhật thành công.</p><p>Khi phiên bản đã cũ, lệnh SQL có thể chạy thành công dù số dòng cập nhật bằng 0. Nếu bỏ qua trường hợp này, có thể xuất hiện lịch sử cho thay đổi chưa từng xảy ra.</p></article>
+<article><h3>Với PostgreSQL</h3><p>Trong một giao dịch ngắn, kiểm phiên bản, ghi thay đổi, lịch sử và việc cần phát đi. Nếu phiên bản đã thay đổi, trả xung đột để người dùng xem lại.</p><p>Nếu dùng Hyperdrive, đề xuất tắt cache truy vấn trên kết nối dành cho quyền và nháp. Có thể cân nhắc kết nối có cache riêng cho danh mục đã đánh phiên bản. Không giữ giao dịch trong lúc chờ OCR.</p></article>
+</div>
+<aside><b>Điểm cần cân nhắc.</b> Số tệp trong hai bộ mẫu cho biết sự đa dạng định dạng. Để chọn database còn cần số nhân viên cùng sửa, số hồ sơ và dòng hàng vào giờ cao điểm, thời gian giữ lịch sử và yêu cầu vị trí dữ liệu. Hiện chưa có các số liệu này.</aside>
+<p class="source">Tài liệu liên quan gồm <a href="https://developers.cloudflare.com/d1/">D1 và SQLite</a>, <a href="https://developers.cloudflare.com/d1/platform/limits/">giới hạn đồng thời của D1</a>, <a href="https://developers.cloudflare.com/d1/worker-api/d1-database/">giao dịch theo lô</a>, <a href="https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/neon/">Neon qua Hyperdrive</a> và <a href="https://developers.cloudflare.com/hyperdrive/concepts/query-caching/">cache truy vấn</a>.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Lựa chọn SQL</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+
+<section id="files"><header><span>04 · Hosting, R2 và CDN</span><span>Dữ liệu công khai và riêng tư</span></header>
+<h2>Tệp nào được đi qua cache của CDN?</h2>
+<p>Cloudflare R2 là kho đối tượng có <a href="https://developers.cloudflare.com/r2/api/s3/api/">API tương thích S3</a>. Không cần thêm tài khoản lưu trữ Amazon S3. R2 hỗ trợ nhiều thao tác S3 và cũng có giao diện riêng để Worker truy cập trực tiếp.</p>
+<div class="wrap"><table><colgroup><col style="width:24%"><col style="width:27%"><col style="width:49%"></colgroup><thead><tr><th scope="col">Loại nội dung</th><th scope="col">Nơi phục vụ</th><th scope="col">Chính sách đề xuất</th></tr></thead>
+<tbody>
+<tr><td data-label="Loại nội dung">Giao diện web</td><td data-label="Nơi phục vụ">Cloudflare CDN và Static Assets hoặc Pages</td><td data-label="Chính sách đề xuất">Tài nguyên công khai có tên theo phiên bản được cache lâu. HTML khung cần được kiểm tra độ mới. Tải dữ liệu người dùng sau khi xác thực.</td></tr>
+<tr><td data-label="Loại nội dung">API, chat, trạng thái, liên kết tạm</td><td data-label="Nơi phục vụ">Worker ở cùng tên miền với ứng dụng</td><td data-label="Chính sách đề xuất">Cho đường dẫn API đi vào Worker trước khi trả giao diện. Bỏ qua cache CDN và yêu cầu trình duyệt không lưu phản hồi riêng tư. Không đưa dữ liệu vào bộ nhớ đệm dùng chung.</td></tr>
+<tr><td data-label="Loại nội dung">Chứng từ và bản xem trước</td><td data-label="Nơi phục vụ">R2 riêng tư, tải xuống qua Worker</td><td data-label="Chính sách đề xuất">Tắt truy cập công khai của bucket, gồm r2.dev. Worker kiểm quyền từng lần rồi truyền nội dung. Bản xem trước được bảo vệ như bản gốc. Chỉ hiển thị định dạng xem an toàn.</td></tr>
+<tr><td data-label="Loại nội dung">Kết quả OCR và tệp tạm</td><td data-label="Nơi phục vụ">R2 riêng tư theo môi trường và mục đích</td><td data-label="Chính sách đề xuất">Tệp tạm, bản gốc và kết quả sinh ra có vòng đời riêng. Định danh ngẫu nhiên, tránh tên người và số hóa đơn trong đường dẫn. SQL lưu khóa tham chiếu, tóm tắt và nguồn từng trường.</td></tr>
+</tbody></table></div>
+
+<h3>Hai đường tải lên cùng dùng R2</h3>
+<div class="wrap"><table><colgroup><col style="width:25%"><col style="width:37%"><col style="width:38%"></colgroup><thead><tr><th scope="col">Phương án</th><th scope="col">Điểm mạnh</th><th scope="col">Điểm yếu</th></tr></thead>
+<tbody>
+<tr><td data-label="Phương án">A · Trình duyệt → Worker → R2</td><td data-label="Điểm mạnh">Một điểm kiểm soát phiên, dung lượng và quyền. Không phải cấp URL tạm cho trình duyệt. Worker có thể truyền theo luồng qua R2 binding.</td><td data-label="Điểm yếu">Mọi byte đi qua Worker. Kích thước yêu cầu chịu giới hạn gói tên miền. Cần tránh đọc cả tệp vào RAM và tách việc giải mã nặng.</td></tr>
+<tr><td data-label="Phương án">B · Trình duyệt → R2 bằng URL ký tạm</td><td data-label="Điểm mạnh">Worker chỉ cấp phép và ghi nhận. Dữ liệu đi thẳng tới endpoint S3 của R2, phù hợp với nhiều tệp hoặc tệp lớn.</td><td data-label="Điểm yếu">Cần cấu hình CORS đúng nguồn web, kiểm soát khóa ký và dọn tệp dở dang. Ai giữ URL có thể sử dụng lại đến khi hết hạn. URL ký này chỉ dùng trên tên miền S3 của R2.</td></tr>
+</tbody></table></div>
+
+<h3>Nếu cho tải trực tiếp</h3>
+<div class="step"><b>01</b><strong>Cấp quyền</strong><p>Worker kiểm quyền hồ sơ, tạo mã tải lên và khóa tạm riêng cho mỗi tệp. Chỉ ký thao tác PUT đúng đối tượng, hiệu lực ngắn. Khóa bí mật ở phía máy chủ. Không ghi URL ký vào log.</p></div>
+<div class="step"><b>02</b><strong>Cố định bản nhận</strong><p>Khi xác nhận, đối chiếu hồ sơ, kích thước và phiên bản đối tượng. Đọc có điều kiện theo ETag đã nhận vào một khóa mới chỉ dịch vụ được ghi. Nếu đối tượng đã thay đổi, dừng lần nhận đó.</p></div>
+<div class="step"><b>03</b><strong>Đưa vào xử lý</strong><p>Chỉ bộ xử lý cách ly được đọc bản chờ phân loại. Kiểm định dạng thật, giới hạn giải nén và tính dấu vân tay nội dung trên bản cố định. Tệp hợp lệ mới trở thành nguồn cho hồ sơ. Bản tải tạm hết hạn được dọn riêng.</p></div>
+
+<p class="note">ETag giúp nhận biết đối tượng có thay đổi. Để phát hiện trùng nội dung, tính riêng SHA-256 trên byte đã nhận. Dù theo A hay B, chỉ liên kết tệp khi thông tin trong SQL và đối tượng R2 khớp nhau.</p>
+<p class="source">Tài liệu tham khảo gồm <a href="https://developers.cloudflare.com/workers/static-assets/routing/worker-script/">định tuyến Static Assets</a>, <a href="https://developers.cloudflare.com/workers/static-assets/headers/">header tệp tĩnh</a>, <a href="https://developers.cloudflare.com/cache/how-to/cache-rules/settings/">quy tắc bỏ qua cache</a>, <a href="https://developers.cloudflare.com/r2/data-access/public-buckets/">quyền truy cập R2</a>, <a href="https://developers.cloudflare.com/r2/api/workers/workers-api-reference/">R2 binding và đọc có điều kiện</a>, <a href="https://developers.cloudflare.com/r2/api/s3/presigned-urls/">URL ký</a>, <a href="https://developers.cloudflare.com/r2/buckets/cors/">CORS</a>, <a href="https://developers.cloudflare.com/workers/platform/limits/">giới hạn Worker</a> và <a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html">an toàn tải tệp theo OWASP</a>.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Quyền truy cập tệp</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+
+<section id="work"><header><span>05 · Xử lý chứng từ</span><span>Công việc nền và cân bằng tải</span></header>
+<h2>Một tệp lỗi không làm dừng cả bộ</h2>
+<p class="lead">Mỗi bộ chứng từ có trạng thái tổng hợp. Mỗi tệp và lần trích xuất có trạng thái riêng. Nhân viên có thể xem dữ liệu đã sẵn sàng, bổ sung tài liệu và chỉ chạy lại phần ảnh hưởng.</p>
+<div class="step"><b>01</b><strong>Nhận tệp</strong><p>API kiểm quyền, ghi nhận bản nguồn và tác vụ. Nếu dùng hàng đợi, ghi cả ý định gửi việc trong cùng giao dịch SQL. Bộ chuyển tiếp gửi mã việc sang hàng đợi và thử gửi lại khi gián đoạn. Nội dung tệp và lời chat không nằm trong thông điệp.</p></div>
+<div class="step"><b>02</b><strong>Đọc theo định dạng</strong><p>Đọc Excel theo sheet và vùng, không chạy macro. PDF có chữ dùng lớp văn bản, trang quét hoặc ảnh cần OCR thực. Với MSG, đọc nội dung và tệp con trong giới hạn độ sâu, dung lượng và số lượng.</p></div>
+<div class="step"><b>03</b><strong>Phân loại và ghép</strong><p>Nhận diện theo bố cục và nội dung. Một tệp có thể chứa nhiều chứng từ. Ghép dòng theo tổ hợp hóa đơn, mã hàng, mô tả và đơn vị. Nếu có nhiều cách ghép hợp lý, đưa cho nhân viên chọn.</p></div>
+<div class="step"><b>04</b><strong>Đối chiếu</strong><p>Invoice cung cấp giá trị thương mại, Packing List cung cấp đóng gói và trọng lượng, chứng từ vận chuyển cung cấp lịch và vận đơn. Hiển thị MATCH, MISMATCH, MISSING hoặc REVIEW từng trường, phân biệt chưa đọc xong với thiếu thực sự.</p></div>
+<div class="step"><b>05</b><strong>Bổ sung trên web</strong><p>Mỗi vấn đề chỉ rõ dòng, trường, nguồn và thao tác cần làm. Nhân viên có thể nhập giá trị kèm lý do, chọn nguồn, sửa phân loại hoặc tải bản mới. Lưu lịch sử, đối chiếu lại phần phụ thuộc và cập nhật trạng thái nháp.</p></div>
+
+<h3>Những trường hợp dễ xử lý nhầm</h3>
+<div class="wrap"><table><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Tình huống</th><th scope="col">Đề xuất hành vi</th></tr></thead>
+<tbody>
+<tr><td data-label="Tình huống">Cùng byte, khác tên</td><td data-label="Đề xuất hành vi">Cùng đơn vị và hồ sơ thì gắn thêm lần nhận, tránh OCR lại nếu bộ đọc và cấu hình vẫn phù hợp. Một tệp đính kèm trong MSG có thể trùng với tệp tải rời. Giữ cả hai đường dẫn về nguồn.</td></tr>
+<tr><td data-label="Tình huống">Cùng nghiệp vụ, khác nội dung</td><td data-label="Đề xuất hành vi">Với SI.msg và SI REV 1.msg, đối chiếu nội dung trước khi gắn quan hệ bản sửa. Hiện chênh lệch và để người dùng chọn phiên bản áp dụng. Không mặc định tên mới hơn là đúng.</td></tr>
+<tr><td data-label="Tình huống">Trùng số hóa đơn ở hồ sơ khác</td><td data-label="Đề xuất hành vi">Đối chiếu thêm bên phát hành, ngày, đồng tiền và trị giá trong phạm vi được phép. Cảnh báo để nhân viên xử lý, tránh tự gộp hoặc làm lộ hồ sơ của đơn vị khác.</td></tr>
+<tr><td data-label="Tình huống">Việc bị giao lặp hoặc trả muộn</td><td data-label="Đề xuất hành vi">Khóa công việc gắn với phiên bản tệp, vùng, bước và phiên bản bộ xử lý. Chỉ tác vụ đang giữ quyền xử lý mới được ghi kết quả cho lần chạy đó. Bản cũ không ghi đè sửa tay.</td></tr>
+<tr><td data-label="Tình huống">Tệp hỏng hoặc hệ thống gián đoạn</td><td data-label="Đề xuất hành vi">Yêu cầu thay riêng tệp không đọc được. Lỗi hạ tầng được thử lại có giới hạn rồi chuyển hàng đợi lỗi. Đối soát lần nhận dở dang giữa SQL và R2 để khôi phục hoặc dọn đúng tệp tạm.</td></tr>
+</tbody></table></div>
+
+<h3>Cân bằng tải theo từng loại công việc</h3>
+<p><b>Web và API.</b> Cloudflare phục vụ tài nguyên tĩnh và định tuyến yêu cầu đến Workers. Khi API chạy trực tiếp trên Workers, chưa có cụm máy chủ riêng để chia tải. Dịch vụ <a href="https://developers.cloudflare.com/load-balancing/">Cloudflare Load Balancing</a> là lựa chọn riêng khi xuất hiện nhiều máy chủ gốc cần phân tải, kiểm tra sức khỏe và chuyển dự phòng.</p>
+<p><b>OCR.</b> Giới hạn số tác vụ chạy song song theo sức chứa của bộ đọc và DB, giữ hạn mức cho truy vấn tương tác. Nếu dùng Worker nhận việc từ Queues, mỗi lần xử lý có giới hạn 15 phút. Bộ lớn cần chia theo tệp, trang hoặc nhóm trang và lưu tiến độ từng phần.</p>
+<p><b>Chat HS.</b> Tra cứu đi thẳng qua API, có hạn mức riêng. Tránh để OCR chiếm hết kết nối SQL hoặc hạn mức mô hình dùng chung. Khi nguồn AI chậm, có thể tiếp tục tra danh mục theo mã hoặc từ khóa và báo rõ hạn chế.</p>
+<p class="source">Xem <a href="https://developers.cloudflare.com/queues/reference/delivery-guarantees/">khả năng giao lặp</a>, <a href="https://developers.cloudflare.com/queues/configuration/consumer-concurrency/">mức song song</a>, <a href="https://developers.cloudflare.com/queues/platform/limits/">thời gian xử lý</a>, <a href="https://developers.cloudflare.com/queues/configuration/dead-letter-queues/">hàng đợi lỗi</a> và <a href="https://developers.cloudflare.com/containers/concepts/architecture/">đường gọi Container qua Durable Object</a>.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Tác vụ và vận hành</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+
+<section id="api"><header><span>06 · Ranh giới module</span><span>Minh họa giao tiếp · chưa chốt REST</span></header>
+<h2>Ai chịu trách nhiệm ghi dữ liệu?</h2>
+<p>Web điều hướng và hiển thị dữ liệu. API quản lý quyền và thay đổi nghiệp vụ. Bộ đọc trả về bằng chứng. Module HS cung cấp ứng viên và căn cứ. Chỉ nghiệp vụ tờ khai có quyền ghi giá trị đã xác nhận vào nháp.</p>
+<h3>Các thao tác phía người dùng</h3>
+<p class="note">Các địa chỉ API minh họa có tiền tố <code>/api/v1</code>. Đây là bản đồ trách nhiệm của ZEIKAN. Các ví dụ kế thừa <a href="kien-truc-zeikan.html#runtime">phương án REST trước đây</a> và thêm trường hợp cấp quyền tải thẳng vào R2.</p>
+<div class="wrap"><table><colgroup><col style="width:20%"><col style="width:35%"><col style="width:45%"></colgroup><thead><tr><th scope="col">Thao tác</th><th scope="col">Ví dụ tài nguyên REST</th><th scope="col">Hợp đồng nghiệp vụ</th></tr></thead>
+<tbody>
+<tr><td data-label="Thao tác">Mở hồ sơ</td><td data-label="Ví dụ tài nguyên REST"><code>POST /jobs</code><br><code>GET /jobs/{id}</code></td><td data-label="Hợp đồng nghiệp vụ">Tạo hoặc xem hồ sơ, chiều khai, nhóm nghiệp vụ, tệp và tiến độ. Danh sách hỗ trợ tìm kiếm và lọc trong phạm vi có quyền.</td></tr>
+<tr><td data-label="Thao tác">Tải qua Worker</td><td data-label="Ví dụ tài nguyên REST"><code>POST /jobs/{id}/files</code></td><td data-label="Hợp đồng nghiệp vụ">Nhận từng tệp trong một lần gửi nhiều tệp từ giao diện. Trả mã tệp và tác vụ riêng. Có thể gửi lại một tệp lỗi.</td></tr>
+<tr><td data-label="Thao tác">Nếu tải thẳng R2</td><td data-label="Ví dụ tài nguyên REST"><code>POST /jobs/{id}/uploads</code><br><code>POST /uploads/{id}/complete</code></td><td data-label="Hợp đồng nghiệp vụ">Cấp quyền tạm cho từng đối tượng. Hoàn thành tải chỉ xác nhận đã nhận tệp để xử lý tiếp. Chỉ dùng cặp thao tác này khi chọn đường tải trực tiếp.</td></tr>
+<tr><td data-label="Thao tác">Xem kết quả</td><td data-label="Ví dụ tài nguyên REST"><code>GET /tasks/{id}</code><br><code>GET /files/{id}/content</code><br><code>GET /documents/{id}/observations</code></td><td data-label="Hợp đồng nghiệp vụ">Lấy trạng thái, nguồn và trường đã đọc. Worker kiểm quyền trước khi lấy tệp từ R2 bằng khóa do máy chủ tra cứu.</td></tr>
+<tr><td data-label="Thao tác">Sửa và bổ sung</td><td data-label="Ví dụ tài nguyên REST"><code>PATCH /drafts/{id}</code><br><code>GET /drafts/{id}/issues</code><br><code>POST /issues/{id}/responses</code></td><td data-label="Hợp đồng nghiệp vụ">Ghi dữ liệu người dùng kèm phiên bản dự kiến. Trả các trường xung đột, nguồn và cách giải quyết.</td></tr>
+<tr><td data-label="Thao tác">Hỏi mã HS</td><td data-label="Ví dụ tài nguyên REST"><code>POST /hs/queries</code></td><td data-label="Hợp đồng nghiệp vụ">Nhận mô tả và ngữ cảnh nếu có. Trả câu hỏi bổ sung hoặc các mã ứng viên có căn cứ. Không bắt buộc cung cấp mã hồ sơ.</td></tr>
+<tr><td data-label="Thao tác">Áp mã HS</td><td data-label="Ví dụ tài nguyên REST"><code>POST /drafts/{id}/lines/{lineId}/hs-decisions</code></td><td data-label="Hợp đồng nghiệp vụ">Kiểm dòng thuộc đúng nháp, quyền sửa, phiên bản, mã và căn cứ phù hợp. Nguồn có thể là nhập tay hoặc một ứng viên chat đã được chọn.</td></tr>
+<tr><td data-label="Thao tác">Hoàn thiện</td><td data-label="Ví dụ tài nguyên REST"><code>POST /drafts/{id}/complete</code></td><td data-label="Hợp đồng nghiệp vụ">Đánh giá lại các trường và vấn đề chặn trên phiên bản hiện tại. Nếu còn thiếu, trả vị trí cần bổ sung. Điểm cuối là lưu trên web.</td></tr>
+</tbody></table></div>
+
+<h3>Mất kết nối và chỉnh sửa đồng thời</h3>
+<p><b>Gửi lại.</b> Với thao tác tạo hoặc xử lý tệp, một khóa chống lặp đi cùng người gọi, đơn vị, hành động và nội dung yêu cầu. Cùng khóa và cùng nội dung trả lại biên nhận cũ sau khi kiểm quyền. Đổi nội dung nhưng dùng lại khóa cũ thì báo xung đột.</p>
+<p><b>Cùng sửa.</b> Mỗi lần lưu cập nhật phiên bản nháp. Nếu dùng REST, bản đọc trả ETag. Yêu cầu sửa mang <code>If-Match</code> đối với tài nguyên nháp. Khi điều kiện sai, trả <code>412</code> và cho người dùng đối chiếu bản mới. Đây là phiên bản nghiệp vụ, độc lập với ETag của tệp R2. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match">Quy ước HTTP If-Match</a>.</p>
+<h3>Phương án cập nhật tiến độ</h3>
+<p><b>REST và hỏi định kỳ</b> dễ phục hồi khi mở lại hồ sơ, đổi lại phát sinh lượt đọc và độ trễ giữa các lần hỏi. <b>REST và SSE</b> có thể đẩy tiến độ hoặc câu trả lời chat sớm hơn, đổi lại cần xử lý ngắt kết nối và tiếp tục từ sự kiện cuối. Cả hai dùng trạng thái đã lưu làm căn cứ khi người dùng mở lại.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Thiết kế API</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+
+<section id="options"><header><span>07 · Các lựa chọn còn mở</span><span>So sánh khi thiết kế</span></header>
+<h2>Các module có thể thay đổi độc lập</h2>
+<p>Ba lựa chọn cố định là hosting trên Cloudflare, lưu tệp bằng Cloudflare R2 và dùng Cloudflare CDN. Có thể giữ nguyên ba lựa chọn này khi thay đổi nền tảng SQL, cách xử lý hồ sơ hoặc cơ chế tra cứu HS.</p>
+<div class="wrap"><table><colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup><thead><tr><th scope="col">Module</th><th scope="col">Phương án A · lợi ích và hạn chế</th><th scope="col">Phương án B · lợi ích và hạn chế</th></tr></thead>
+<tbody>
+<tr><td data-label="Module">Web trên Cloudflare</td><td data-label="Phương án A · lợi ích và hạn chế"><b>Workers Static Assets.</b> Web và API có thể phát hành chung, cùng tên miền. Cần quy tắc định tuyến để giao diện không trả HTML cho đường dẫn API.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>Pages và Functions.</b> Tổ chức trang tĩnh và hàm theo đường dẫn. Nếu tách xử lý hàng đợi sang Worker riêng, phải quản lý thêm ranh giới và phiên bản phát hành.</td></tr>
+<tr><td data-label="Module">Giao diện</td><td data-label="Phương án A · lợi ích và hạn chế"><b>React và TypeScript.</b> Phù hợp màn hình chỉnh sửa hai cột và bảng dòng hàng, đúng hướng gợi ý của đề. Phải quản lý trạng thái ô đang sửa và xung đột dữ liệu.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>Vue và TypeScript.</b> Cú pháp khuôn mẫu thuận tiện cho biểu mẫu. Nếu đội đã quen React, tốn công chuyển thư viện bảng và cách quản lý trạng thái.</td></tr>
+<tr><td data-label="Module">API nghiệp vụ</td><td data-label="Phương án A · lợi ích và hạn chế"><b>TypeScript trên Workers.</b> Truy cập trực tiếp R2, D1 hoặc Hyperdrive. Dùng chung kiểu dữ liệu với web. Cần chọn thư viện tương thích vì Workers chỉ hỗ trợ một phần API Node.js.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>Worker chuyển đến FastAPI trên Cloudflare Containers.</b> Dễ dùng chung công cụ Python cho nghiệp vụ và đọc dữ liệu. Cần thêm lớp điều phối, thời gian khởi động và chi phí Container.</td></tr>
+<tr><td data-label="Module">Truy cập SQL</td><td data-label="Phương án A · lợi ích và hạn chế"><b>SQL tham số hóa và lớp truy cập mỏng.</b> Dễ thấy rõ điều kiện phân quyền và cập nhật phiên bản. Đội tự duy trì ánh xạ dữ liệu và thay đổi schema.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>ORM hoặc trình dựng truy vấn có kiểu.</b> Giảm lặp và hỗ trợ đổi kiểu. Cần xem xét driver của từng nền tảng, lệnh theo lô của D1 và giao dịch của PostgreSQL.</td></tr>
+<tr><td data-label="Module">Điều phối</td><td data-label="Phương án A · lợi ích và hạn chế"><b>Cloudflare Queues.</b> Tách việc theo tệp, kiểm soát lượng chạy song song. Cần tự quản lý tiến độ nhiều bước, phát lại và kết quả đến muộn.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>Cloudflare Workflows.</b> Lưu tiến độ và thử lại từng bước dài. Cần định nghĩa ranh giới bước, quản lý thay đổi phiên bản và vẫn chống ghi lặp.</td></tr>
+<tr><td data-label="Module">OCR</td><td data-label="Phương án A · lợi ích và hạn chế"><b>Bộ đọc tự vận hành trong Cloudflare Containers.</b> Có thể đóng gói Tesseract hoặc PaddleOCR và bộ đọc PDF, bảng tính. Cần tài nguyên phù hợp, gói trả phí và xử lý lúc khởi động.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>Dịch vụ OCR bên ngoài do Worker gọi.</b> Ít công vận hành mô hình. Phụ thuộc giá, hạn mức, lưu giữ dữ liệu và sự cho phép của ban tổ chức trước khi gửi dữ liệu doanh nghiệp.</td></tr>
+<tr><td data-label="Module">Tra cứu HS</td><td data-label="Phương án A · lợi ích và hạn chế"><b>Tra danh mục và hỏi theo thuộc tính.</b> Có thể giải thích căn cứ bằng mã, chú giải và phiên bản. Khó hiểu cách mô tả không chuẩn nếu thiếu từ đồng nghĩa.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>Truy xuất tài liệu rồi dùng mô hình diễn giải.</b> Hỗ trợ hội thoại tự nhiên. Cần giới hạn vào nguồn hợp lệ, xử lý trường hợp không đủ căn cứ và kiểm soát việc gửi nội dung ra ngoài.</td></tr>
+<tr><td data-label="Module">Lịch sử chat</td><td data-label="Phương án A · lợi ích và hạn chế"><b>Giữ theo phiên.</b> Giảm lượng nội dung nhạy cảm lưu lâu. Mất khả năng mở lại hội thoại trên thiết bị khác. Vẫn có thể giữ quyết định HS đã áp dụng.</td><td data-label="Phương án B · lợi ích và hạn chế"><b>Lưu theo tài khoản và đơn vị.</b> Người dùng mở lại được cuộc trò chuyện từ thanh bên như trong ảnh. Cần quyền truy cập, thời gian lưu và cơ chế xóa riêng cho hội thoại.</td></tr>
+</tbody></table></div>
+
+<p class="source">Căn cứ kỹ thuật từ Cloudflare gồm <a href="https://developers.cloudflare.com/workers/static-assets/">Workers Static Assets</a>, <a href="https://developers.cloudflare.com/pages/functions/">Pages Functions</a>, <a href="https://developers.cloudflare.com/workers/runtime-apis/nodejs/">khả năng tương thích Node.js</a>, <a href="https://developers.cloudflare.com/workflows/">Workflows</a> và <a href="https://developers.cloudflare.com/containers/platform/pricing/">chi phí Containers</a>.</p>
+<aside class="warn"><b>Phụ thuộc giữa các lựa chọn.</b> Nếu muốn giới hạn nơi xử lý và lưu dữ liệu ở Cloudflare, phương án Neon và OCR ngoài sẽ thay đổi điều kiện đó. Nếu đặt FastAPI trong Container, Worker vẫn đứng trước Container. Việc dùng D1 hoặc R2 binding cần một lớp Worker trung gian cho các thao tác tương ứng.</aside>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Phương án theo module</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+
+<section id="scope"><header><span>08 · Phạm vi</span><span>Thiết kế để thảo luận</span></header>
+<h2>Hai cấu hình để so sánh</h2>
+<p>Giữ cùng giao diện hai tab, kho R2 riêng tư, CDN cho tài nguyên tĩnh, Worker tiếp nhận yêu cầu và bộ đọc tài liệu chạy nền. Chỉ thay đổi database để thấy rõ tác động của quyết định đầu tiên.</p>
+<div class="wrap"><table><colgroup><col style="width:23%"><col style="width:38%"><col style="width:39%"></colgroup><thead><tr><th scope="col">Tiêu chí</th><th scope="col">A · Cloudflare và D1</th><th scope="col">B · Cloudflare và Neon</th></tr></thead>
+<tbody>
+<tr><td data-label="Tiêu chí">Nơi lưu dữ liệu</td><td data-label="A · Cloudflare và D1">Cloudflare giữ cả tệp lẫn dữ liệu quan hệ.</td><td data-label="B · Cloudflare và Neon">Tệp trên R2. PostgreSQL trên Neon giữ nội dung nghiệp vụ, bao gồm giá trị trích xuất và lịch sử sửa.</td></tr>
+<tr><td data-label="Tiêu chí">Đường ghi</td><td data-label="A · Cloudflare và D1">Worker ghi D1 trực tiếp, gom các thay đổi cần đi cùng nhau thành lô.</td><td data-label="B · Cloudflare và Neon">Worker có thể kết nối PostgreSQL qua Hyperdrive và dùng giao dịch ngắn.</td></tr>
+<tr><td data-label="Tiêu chí">Yếu tố thuận lợi</td><td data-label="A · Cloudflare và D1">Muốn tập trung hạ tầng, có thể chia nhỏ dữ liệu, ít tranh chấp ghi trong cùng một database.</td><td data-label="B · Cloudflare và Neon">Nhiều nhân viên, nhiều tác vụ nền đồng thời và nhiều quan hệ nghiệp vụ cần xử lý trong cùng giao dịch.</td></tr>
+<tr><td data-label="Tiêu chí">Điểm cần phản biện</td><td data-label="A · Cloudflare và D1">Lượng ghi dồn vào một DB, dung lượng một đơn vị và công sức nếu cần tách DB.</td><td data-label="B · Cloudflare và Neon">Thêm một nhà cung cấp, vị trí dữ liệu, độ trễ, quản lý kết nối và phí database.</td></tr>
+</tbody></table></div>
+
+<h3>Giới hạn của thiết kế</h3>
+<ul>
+<li><strong>Phạm vi sản phẩm.</strong> Dừng tại tờ khai hoàn thiện trên web. Không bổ sung luồng nhận qua hộp thư, xuất XML, gửi tờ khai thật hoặc thông quan. Không cần dùng chat để hoàn thành hồ sơ nếu người dùng đã có mã.</li>
+<li><strong>Dữ liệu.</strong> Tài liệu mẫu thuộc phạm vi Đề tài 01. Giữ nguyên tệp nguồn, bảo mật dữ liệu và xin phép ban tổ chức trước khi gửi dữ liệu doanh nghiệp đến dịch vụ AI bên ngoài. Lựa chọn nhà cung cấp hạ tầng chưa xác định nơi được phép lưu dữ liệu thật.</li>
+<li><strong>Vùng lưu trữ và thời hạn.</strong> Gợi ý vị trí của R2 không bảo đảm dữ liệu được lưu tại Việt Nam. Cần phân biệt vòng đời bản gốc, bản xem trước, tệp tạm, hội thoại và hồ sơ. Xóa dữ liệu phải xử lý cả bản dẫn xuất và tham chiếu còn tồn tại.</li>
+<li><strong>Chi phí.</strong> Các yếu tố cần dự toán gồm số trang OCR, thời gian chạy Container, dung lượng và thao tác R2, lượt xử lý, tải database và số lượt chat. Chưa có căn cứ chốt gói dịch vụ hay chi phí tháng. Nếu dùng API trả phí, quy định yêu cầu báo trước chi phí và phương án sử dụng.</li>
+<li><strong>Ưu tiên theo đề.</strong> Trong phạm vi bài 48 giờ, phần có giá trị trực tiếp là đọc được bộ nhập và xuất, truy được nguồn từng trường, xử lý thiếu hoặc lệch và lưu nháp. Với chat HS, tra cứu có căn cứ và hội thoại có mô hình là hai mức triển khai để cân nhắc.</li>
+</ul>
+<p class="source">Tham khảo <a href="https://developers.cloudflare.com/r2/reference/data-location/">vị trí dữ liệu R2</a>, <a href="https://developers.cloudflare.com/r2/buckets/object-lifecycles/">vòng đời đối tượng</a> và <a href="https://www.postgresql.org/docs/current/explicit-locking.html">khóa hàng trong PostgreSQL</a>.</p>
+<h3>Tài liệu dự án</h3>
+<p>Ba tài liệu trong thư mục Đề tài 01 gồm <a href="../research/DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM/01_DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM.md">đề bài</a>, <a href="../research/DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM/02_QUY_DINH_CHUNG_BAI_TEST_TUYEN_THUC_TAP_SINH.md">quy định dữ liệu và chi phí</a> và <a href="../research/DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM/03_PHU_LUC_HUONG_DAN_NHAN_DIEN_PHAN_LOAI_CHUNG_TU.md">phụ lục phân loại</a>.</p>
+<p>Bản này cập nhật phạm vi kho tệp và triển khai ở mục 06 và 18 trong <a href="kien-truc-zeikan.html">bản so sánh kiến trúc ban đầu</a>. Các mục khác vẫn để quản lý đánh giá. Xem thêm <a href="xnk-zlog.html">phần khảo sát XNK.AI và Zlog</a>.</p>
+<footer><span>ZEIKAN &nbsp; / &nbsp; Phạm vi đề tài</span><a href="#top">Về đầu trang ↑</a></footer>
+</section>
+</main>
+</body>
+</html>

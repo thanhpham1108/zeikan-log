@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XNK.AI và Zlog AI · Database, tải và API</title><style>*{box-sizing:border-box}
+:root{--ink:#14243c;--soft:#465979;--blue:#1d4ed8;--hair:#d6dfeb;--paper:#fff;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+html{scroll-padding-top:86px}
+body{margin:0;background:#f0f4f9;color:var(--ink);font:16px/1.58 var(--sans)}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;white-space:nowrap;overflow:auto;padding:15px max(calc((100% - 972px)/2),20px);background:#fff;border-bottom:1px solid var(--hair);font-size:14px}
+nav strong{font:700 18px var(--mono);letter-spacing:.08em}
+nav a,.toc a{text-decoration:none;color:var(--soft)}
+a{color:var(--blue);text-underline-offset:3px}a:hover,a:focus-visible{color:#153c9c;background:#ebf3ff}
+main{width:min(1064px,100%);margin:auto}
+section{background:#fff;margin:20px 0;padding:40px 52px}
+section:target,.option:target{outline:2px solid #8db8ff;outline-offset:-2px}
+header,footer,.tag,.result{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,.tag,footer{font:600 12px/1.55 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--soft)}
+header{border-top:3px solid var(--blue);padding:14px 0 2px}
+header span:first-child,.tag{color:var(--blue)}
+h1,h2,h3{letter-spacing:-.03em;font-weight:690;margin:23px 0 13px;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,59px);max-width:22ch}
+h2{font-size:clamp(28px,3.4vw,39px)}h3{font-size:22px}
+p,ol,ul{margin:11px 0}ol,ul{padding-left:23px}li+li{margin-top:6px}
+.lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:79ch}
+aside{border-left:3px solid #2563eb;background:#f1f6ff;padding:16px 21px;margin:21px 0 8px;color:#163365}
+.warn{border-color:#b4650f;background:#fffaee;color:#73400b}
+.result{margin:28px 0;border-block:1px solid var(--hair);padding:19px 0;gap:12px}
+.result span{display:flex;align-items:center;gap:10px;color:var(--soft);font-weight:550;font-size:15px}
+.result b{font-size:29px;line-height:1.2;letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;margin:18px 0}.toc a{display:flex;gap:16px;padding:9px 2px;align-items:center;border-bottom:1px solid var(--hair);font-size:15px}.toc b,.step b:nth-child(1){color:var(--blue);font:600 13px var(--mono)}
+.step{display:grid;grid-template-columns:43px 195px 1fr;gap:14px;border-top:1px solid var(--hair);padding:15px 0}.step b:first-child{padding-top:6px}.step p{margin:0}
+footer{border-top:1px solid var(--hair);margin-top:32px;padding-top:11px;font-size:11px;color:var(--soft)}
+footer a{text-decoration:none}
+code,pre{font:500 .9em/1.6 var(--mono)}
+code{background:#eef3fb;color:#203c67;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:15px 18px;border-left:3px solid #7289ac;background:#f4f7fc;color:#132d55;overflow-wrap:anywhere;font-size:13px}
+.wrap,.figure{overflow-x:auto;width:100%;margin:14px 0 18px}
+.figure{border-block:1px solid var(--hair);padding:8px 0}
+svg{display:block;min-width:960px;max-width:100%;width:100%;height:auto}
+svg .s{font-family:var(--sans)}svg .m{font-family:var(--mono)}
+table{width:100%;min-width:720px;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:14.5px;line-height:1.48}
+td,th{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--hair);overflow-wrap:anywhere}
+th{font-size:13px;color:#294769;background:#eaf0fa;font-weight:650}
+td:first-child{font-weight:600}
+tr:nth-child(even){background:#f8fafd}
+small,.note,.option>p{font-size:14px;color:var(--soft)}
+.option{margin:27px 0 46px;break-inside:avoid}
+.option h3{display:flex;gap:14px;align-items:baseline;margin-bottom:6px}
+.option h3 a{font:600 14px var(--mono);text-decoration:none}
+.option>p{margin:0 0 10px}
+.option .id{display:block;font:700 12px/1.35 var(--mono);color:var(--blue);margin-bottom:6px}
+.sources{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.sources div{padding:10px 0;border-top:1px solid var(--hair);font-size:14px;break-inside:avoid}
+.sources b{font:600 12px var(--mono);color:var(--soft);margin-right:8px}
+.sources span{display:block;color:var(--soft);margin-top:4px}
+@media(max-width:760px){section{margin:10px 0;padding:24px 18px}.toc,.sources{grid-template-columns:1fr}.step{grid-template-columns:30px 1fr;gap:4px}.step p{grid-column:2}body{font-size:15px}.lead{font-size:17px}nav{padding:13px 16px;gap:15px}.result{display:grid;grid-template-columns:1fr 1fr}.result span{font-size:13px;line-height:1.3}.result b{font-size:24px}header{font-size:10px}h3{font-size:20px}}
+@media print{@page{size:A4;margin:12mm}body{font-size:10pt;background:#fff}nav,.noPrint,footer{display:none}section{margin:0;padding:0;break-before:page}section:first-child{break-before:auto}h2{font-size:20pt}h3{font-size:14pt}.wrap,.figure{overflow:visible}.figure,aside,tr,h2,h3,header{break-inside:avoid}h2,h3,header{break-after:avoid}svg{min-width:0;width:100%}table{min-width:0;font-size:9pt}td,th{padding:5px;font-size:9pt}.step{grid-template-columns:27px 131px 1fr}.option{margin:10px 0 24px}.option p,.lead,.note,.sources div{font-size:10pt}a{text-decoration:none;color:inherit}}
+
+@media screen and (max-width:820px){
+.wrap table,.wrap tbody,.wrap tr,.wrap td{width:auto;display:block;min-width:0}
+.wrap thead{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.wrap colgroup{display:none}
+.wrap tr{padding:12px 14px 8px;border-top:1px solid #a7bddf;background:#f4f7fd;margin-bottom:14px}
+.wrap tr:nth-child(even){background:#fafbfd}
+.wrap td{padding:6px 0 8px;border-bottom:none;font-size:15px}
+.wrap td:first-child{font-size:16px;color:var(--ink);border-bottom:1px solid var(--hair)}
+.wrap td:not(:first-child)::before{display:block;content:attr(data-label);font:600 13px/1.6 var(--sans);color:#365581;margin-bottom:1px}
+.option .id{display:inline;margin-right:10px}
+.option:target{outline:none}.option:target h3{color:var(--blue)}
+}
+table td:first-child{width:21%} h1{max-width:25ch} h3{margin-top:28px} section a{overflow-wrap:anywhere} .wrap tr td code{font-size:.9em}</style></head><body><nav><strong>ZEIKAN</strong><a href="#muc-0">Tổng quan</a><a href="#muc-1">Database</a><a href="#muc-2">Cấu trúc dữ liệu</a><a href="#muc-3">Cân bằng tải</a><a href="#muc-4">API hai hãng</a><a href="#muc-5">Phương án ZEIKAN</a></nav><main><section id="muc-0"><header><span>ZEIKAN &nbsp; / &nbsp; Nghiên cứu sản phẩm</span><span>00 &nbsp;·&nbsp; 19.12.2026</span></header><h1>XNK.AI và Zlog AI thiết kế hai tính năng ra sao?</h1>
+<p class="lead"><strong>Góc nhìn kiến trúc · 19/12/2026</strong><br/>
+Phạm vi gồm tạo tờ khai nháp nhập hoặc xuất từ bộ chứng từ người dùng tải lên và hỏi HS Code bằng hội thoại độc lập. Người đã có mã có thể đi thẳng vào Chứng từ. Trong báo cáo, Zlog AI là sản phẩm của <a href="https://zlog.vn/gioi-thieu/" rel="noreferrer">Hoàng Bảo Minh Việt Nam trên zlog.vn</a>. Chưa có căn cứ gắn tên miền zlog.ai với sản phẩm này.</p>
+<p>Đọc theo ba mức. <strong>Hãng công bố</strong> là thông tin có trong chính sách, hướng dẫn hoặc mô tả công việc. <strong>Nền tảng hỗ trợ</strong> mô tả tính năng có thể sử dụng. <strong>Suy luận thiết kế</strong> là cách giải thích hành vi sản phẩm, chưa biết tên bảng, cấu hình hay mã nguồn thật.</p><footer><span>CHỨNG TỪ &nbsp; / &nbsp; HS CODE</span><a href="#muc-0">↑ Đầu trang</a></footer></section><section id="muc-1"><header><span>ZEIKAN &nbsp; / &nbsp; Nghiên cứu sản phẩm</span><span>01 &nbsp;·&nbsp; 19.12.2026</span></header><h2>1. Database và ngôn ngữ ứng dụng</h2>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>XNK.AI</th>
+<th>Zlog AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Câu hỏi">SQL hay NoSQL?</td>
+<td data-label="XNK.AI"><a href="https://www.xnk.ai/privacy" rel="noreferrer">Chính sách của XNK</a> nêu Neon cho database. <a href="https://neon.com/docs/introduction/architecture-overview" rel="noreferrer">Neon</a> chạy PostgreSQL, thuộc nhóm CSDL quan hệ, dùng SQL. Có căn cứ cho PostgreSQL. Chưa biết có kho phụ nào khác.</td>
+<td data-label="Zlog AI"><a href="https://zlog.vn/chinh-sach-bao-mat/" rel="noreferrer">Chính sách của Zlog</a> nêu nơi đặt cơ sở dữ liệu tại Việt Nam. Không nêu DBMS. Chưa thể phân biệt PostgreSQL, MySQL, SQLite hay NoSQL.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Backend dùng gì?</td>
+<td data-label="XNK.AI"><a href="https://www.xnk.ai/contact-us" rel="noreferrer">NovaAI</a> nêu trực tiếp Node.js và RESTful API cho xnk.ai trong <a href="https://www.topcv.vn/viec-lam/junior-software-engineer/2318707.html" rel="noreferrer">mô tả công việc kỹ sư</a>. JavaScript và TypeScript nằm ở phần yêu cầu kỹ năng.</td>
+<td data-label="Zlog AI">Chưa có nguồn kỹ thuật xác định ngôn ngữ, framework hay ORM của nghiệp vụ khai báo. Nền tảng làm trang giới thiệu, nếu biết, cũng chưa đủ để kết luận backend xử lý hồ sơ.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Website, tệp và nội dung AI</td>
+<td data-label="XNK.AI"><a href="https://www.xnk.ai/privacy" rel="noreferrer">XNK công bố</a> Vercel cho hosting, Cloudflare cho lưu trữ và CDN, OpenRouter / Google cho AI. Chưa rõ sản phẩm lưu tệp cụ thể, khu vực Neon và bảng nào giữ nội dung trích xuất.</td>
+<td data-label="Zlog AI"><a href="https://zlog.vn/chinh-sach-bao-mat/" rel="noreferrer">Zlog công bố</a> nơi lưu tệp tại Việt Nam và bản sao lưu ở Hoa Kỳ. Nhà cung cấp xử lý AI ở Hoa Kỳ. Vị trí cơ sở dữ liệu khác với nơi xử lý và sao lưu.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Lịch sử HS</td>
+<td data-label="XNK.AI"><a href="https://www.xnk.ai/privacy" rel="noreferrer">XNK</a> nêu thời hạn 12 tháng đối với hội thoại và chứng từ, trừ khi người dùng xóa sớm. Có hướng dẫn dùng lại <a href="https://www.xnk.ai/blog/huong-dan-thuc-hanh/huong-dan-import-lich-su-khai-hang" rel="noreferrer">lịch sử theo tổ chức</a>.</td>
+<td data-label="Zlog AI"><a href="https://zlog.vn/chinh-sach-bao-mat/" rel="noreferrer">Zlog</a> nêu không lưu nội dung câu hỏi HS trên máy chủ Zlog, có đếm lượt theo ngày. <a href="https://zlog.vn/tinh-nang/soan-to-khai/" rel="noreferrer">Danh mục sản phẩm</a> vẫn có thể lưu mã đã duyệt.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Thời hạn hồ sơ</td>
+<td data-label="XNK.AI">Mốc trên không xác định vị trí từng bản sao hoặc cách xóa vật lý.</td>
+<td data-label="Zlog AI"><a href="https://zlog.vn/chinh-sach-bao-mat/" rel="noreferrer">Chính sách mục 6</a> nêu tệp gốc của hồ sơ hải quan tự xóa sau 30 ngày, bản nháp có thể còn. Hồ sơ không cập nhật trong 180 ngày bị xóa.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cách đọc tên công nghệ.</strong> PostgreSQL và SQLite là hệ quản trị dữ liệu quan hệ. SQL là ngôn ngữ truy vấn. Node.js là môi trường thực thi ứng dụng JavaScript, có thể dùng trong dự án viết bằng TypeScript. REST là cách thiết kế giao tiếp. Tin tuyển dụng yêu cầu hiểu SQL/NoSQL và liệt kê React, Next.js, Python là điểm cộng. Chưa thể từ đó suy ra họ triển khai đủ các công nghệ trên.</p><footer><span>CHỨNG TỪ &nbsp; / &nbsp; HS CODE</span><a href="#muc-0">↑ Đầu trang</a></footer></section><section id="muc-2"><header><span>ZEIKAN &nbsp; / &nbsp; Nghiên cứu sản phẩm</span><span>02 &nbsp;·&nbsp; 19.12.2026</span></header><h2>2. Mô hình dữ liệu có thể suy ra từ sản phẩm</h2>
+<h3>XNK.AI · Một mã sản phẩm có thể dẫn đến nhiều bản ghi</h3>
+<p><a href="https://www.xnk.ai/blog/huong-dan-thuc-hanh/huong-dan-import-lich-su-khai-hang" rel="noreferrer">Hướng dẫn nhập lịch sử của XNK</a> nêu ba chi tiết có tác động trực tiếp tới cách đặt khóa. Mã hàng thuộc tổ chức, mã nội bộ có thể khác mã ECUS, và cùng mã sản phẩm có thể xuất hiện nhiều lần với mô tả hoặc HS khác nhau. Những dòng trùng toàn bộ trong một lần nhập có thể được gộp.</p>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Hành vi hãng mô tả</th>
+<th>Quan hệ logic có thể biểu diễn</th>
+<th>Hệ quả khi thiết kế ZEIKAN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hành vi hãng mô tả">Chọn tổ chức, nhập danh mục mã hàng</td>
+<td data-label="Quan hệ logic có thể biểu diễn">Tổ chức → danh mục riêng → mặt hàng</td>
+<td data-label="Hệ quả khi thiết kế ZEIKAN">Hai doanh nghiệp có thể dùng cùng SKU cho hai hàng khác nhau. Xác định phạm vi doanh nghiệp trước khi tìm lịch sử.</td>
+</tr>
+<tr>
+<td data-label="Hành vi hãng mô tả">Quy đổi mã trên hóa đơn sang mã doanh nghiệp dùng trong ECUS</td>
+<td data-label="Quan hệ logic có thể biểu diễn">Mã nội bộ ↔ mã khai của doanh nghiệp, có phạm vi áp dụng</td>
+<td data-label="Hệ quả khi thiết kế ZEIKAN">Mã sản phẩm trong ECUS và mã HS là hai loại định danh. Đừng dùng chung một cột.</td>
+</tr>
+<tr>
+<td data-label="Hành vi hãng mô tả">Một mã hàng có nhiều lần khai</td>
+<td data-label="Quan hệ logic có thể biểu diễn">Mặt hàng → nhiều dòng lịch sử, mỗi dòng gắn mô tả, HS, đơn vị, bối cảnh tờ khai</td>
+<td data-label="Hệ quả khi thiết kế ZEIKAN">Khóa của dòng lịch sử cần phân biệt lần khai và dòng. Nếu chỉ giữ một giá trị HS hiện tại, bản mới có thể làm mất căn cứ cũ.</td>
+</tr>
+<tr>
+<td data-label="Hành vi hãng mô tả">AI nêu nhiều lựa chọn, người dùng sửa ô và có thể xử lý lại</td>
+<td data-label="Quan hệ logic có thể biểu diễn">Ô trên bản nháp → giá trị quan sát từ nhiều nguồn → lựa chọn hiện tại và lịch sử sửa</td>
+<td data-label="Hệ quả khi thiết kế ZEIKAN">Một thay đổi tay phải giữ được tác giả và lý do. <a href="https://www.xnk.ai/blog/huong-dan-tao-to-khai-tu-dong" rel="noreferrer">XNK hướng dẫn</a> rằng AI sẽ giữ nguyên ô người dùng đã sửa khi xử lý tiếp.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Phản ví dụ.</strong> SKU giả định P-17 có hai mô tả ở hai thời điểm. Nếu dùng duy nhất cặp doanh nghiệp và SKU làm khóa của <em>lịch sử</em>, lần sau ghi đè lần trước. Cặp đó vẫn có thể dùng để nhận diện <em>mặt hàng</em> nếu doanh nghiệp quy ước mã duy nhất. Phần lịch sử cần giữ nhiều bản ghi bên dưới. Đây là phân tích thiết kế, không khẳng định khóa vật lý của XNK.</p>
+<h3>Zlog AI · Chia sẻ danh mục, tách dữ liệu có vòng đời khác nhau</h3>
+<p><a href="https://zlog.vn/tinh-nang/tra-hs-code/" rel="noreferrer">Trợ lý HS</a> và <a href="https://zlog.vn/tinh-nang/soan-to-khai/" rel="noreferrer">soạn tờ khai</a> dùng chung nguồn biểu thuế. Theo hãng, hệ thống tìm các dòng phù hợp trong biểu trước, giới hạn AI vào tập ứng viên đó rồi lấy thuế suất từ dữ liệu. Đây là bằng chứng về trình tự xử lý. Chưa rõ bộ tìm kiếm dùng SQL, chỉ mục toàn văn, vector hay cơ chế khác.</p>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Miền dữ liệu</th>
+<th>Điều có thể quan sát</th>
+<th>Khả năng thiết kế và giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Miền dữ liệu">Biểu thuế</td>
+<td data-label="Điều có thể quan sát">Tra bằng mô tả hoặc đầu mã 4, 6, 8 số. Kết quả có nguồn và ngày cập nhật.</td>
+<td data-label="Khả năng thiết kế và giới hạn">Cần hỗ trợ tìm theo tiền tố và mô tả, chọn ứng viên có căn cứ. Dùng chung dữ liệu có thể qua dịch vụ hoặc cùng bảng.</td>
+</tr>
+<tr>
+<td data-label="Miền dữ liệu">Mã hàng của khách</td>
+<td data-label="Điều có thể quan sát">Lô sau có thể điền mã từng được duyệt. Hàng mới có thể nhận ba gợi ý.</td>
+<td data-label="Khả năng thiết kế và giới hạn">Tách danh mục dùng chung, kinh nghiệm theo doanh nghiệp và quyết định trên dòng. Một mã cũ có thể không còn phù hợp khi quy cách thay đổi.</td>
+</tr>
+<tr>
+<td data-label="Miền dữ liệu">Hội thoại</td>
+<td data-label="Điều có thể quan sát">Trợ lý hiểu câu hỏi tiếp theo. Chính sách nói không lưu nội dung câu hỏi HS trên máy chủ Zlog.</td>
+<td data-label="Khả năng thiết kế và giới hạn">Có thể gửi lại ngữ cảnh từ client hoặc giữ tạm trong phiên. Chưa rõ cách thực hiện. Hãng không nói rằng toàn bộ lịch sử nằm trong trình duyệt.</td>
+</tr>
+<tr>
+<td data-label="Miền dữ liệu">Chứng từ</td>
+<td data-label="Điều có thể quan sát">Tệp gốc có thể hết hạn trước dữ liệu nháp. Mỗi ô có nguồn và có lịch sử sửa.</td>
+<td data-label="Khả năng thiết kế và giới hạn">Bản trích xuất phải còn dùng được độc lập với tệp. Khi bản gốc bị xóa, khả năng xem lại đúng hình ảnh ban đầu sẽ bị giới hạn.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Điểm giao giữa hai tab.</strong> Một khách có thể hỏi HS trước khi có bất kỳ hồ sơ nào. Một khách khác có mã sẵn và lập nháp mà không mở chat. Vì thế, dữ liệu kết nối hợp lý để cân nhắc là <strong>quyết định HS trên một dòng hàng</strong>. Có thể lưu mã, đặc tính, căn cứ, thời điểm và người xác nhận. Việc giữ toàn bộ đoạn chat là quyết định riêng về sản phẩm và quyền riêng tư.</p><footer><span>CHỨNG TỪ &nbsp; / &nbsp; HS CODE</span><a href="#muc-0">↑ Đầu trang</a></footer></section><section id="muc-3"><header><span>ZEIKAN &nbsp; / &nbsp; Nghiên cứu sản phẩm</span><span>03 &nbsp;·&nbsp; 19.12.2026</span></header><h2>3. Load balancing ở lớp nào?</h2>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Lớp chịu tải</th>
+<th>XNK.AI</th>
+<th>Zlog AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Lớp chịu tải">Trình duyệt và phân phối nội dung</td>
+<td data-label="XNK.AI">Có Vercel và Cloudflare trong danh sách nhà cung cấp. Chưa biết thứ tự tuyến, host nào dùng dịch vụ nào, vùng chạy API hay số máy chủ gốc.</td>
+<td data-label="Zlog AI">Có web app. Chính sách nêu vị trí máy chủ, chưa cho biết số nút, CDN hoặc cơ chế chuyển vùng.</td>
+</tr>
+<tr>
+<td data-label="Lớp chịu tải">Yêu cầu HTTP vào ứng dụng</td>
+<td data-label="XNK.AI">Nếu dùng <a href="https://vercel.com/blog/how-fluid-compute-works-on-vercel" rel="noreferrer">Fluid Compute</a>, Vercel có thể chọn vùng và instance theo tải, mức sẵn sàng, ưu tiên tái dùng instance đang hoạt động. Chưa có căn cứ xác nhận XNK bật cấu hình này cho API.</td>
+<td data-label="Zlog AI">Chưa có thông tin hãng công bố về bộ cân bằng tải, thuật toán phân phối, máy dự phòng hay cơ chế giữ phiên.</td>
+</tr>
+<tr>
+<td data-label="Lớp chịu tải">Công việc xử lý lâu</td>
+<td data-label="XNK.AI">Hướng dẫn <a href="https://www.xnk.ai/blog/huong-dan-thuc-hanh/huong-dan-import-lich-su-khai-hang" rel="noreferrer">nhập lịch sử</a> nói rõ file lớn chuyển sang xử lý nền sau bước xem và ánh xạ cột. Giới hạn kết luận ở tác vụ này.</td>
+<td data-label="Zlog AI"><a href="https://zlog.vn/tinh-nang/soan-to-khai/" rel="noreferrer">Soạn tờ khai</a> tiếp tục dù người dùng đóng trình duyệt. Chưa biết dùng bảng việc, dịch vụ hàng đợi hay cơ chế khác.</td>
+</tr>
+<tr>
+<td data-label="Lớp chịu tải">Truy cập DB</td>
+<td data-label="XNK.AI"><a href="https://neon.com/docs/connect/connection-pooling" rel="noreferrer">Neon có PgBouncer</a> để dùng lại kết nối và <a href="https://neon.com/docs/introduction/read-replicas" rel="noreferrer">read replica</a> để tách tải đọc. Chưa biết XNK dùng tính năng nào.</td>
+<td data-label="Zlog AI">Chưa rõ pooling, replica, sharding, lịch sao lưu DB hoặc cơ chế failover. Thông tin backup tệp không trả lời được các câu hỏi này.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vì sao phải phân biệt?</strong> Một khách tải nhiều bản scan khi khách khác đang hỏi HS. Bộ cân bằng tải HTTP chỉ chọn nơi nhận yêu cầu. Nếu các tác vụ đọc ảnh chiếm hết năng lực xử lý hoặc hạn mức AI dùng chung, lượt chat vẫn phải chờ. Giới hạn tác vụ nền và dành năng lực cho chat giải quyết điểm nghẽn khác. Tương tự, pool kết nối không tự chia truy vấn qua nhiều máy DB. Có CDN cũng chưa chứng minh sử dụng <a href="https://developers.cloudflare.com/load-balancing/" rel="noreferrer">Cloudflare Load Balancing</a>.</p>
+<p>Ở tầng lưu trữ, <a href="https://neon.com/docs/introduction/architecture-overview" rel="noreferrer">kiến trúc Neon</a> tách máy thực thi câu SQL khỏi lớp giữ dữ liệu bền vững. Cơ chế đó thuộc bên trong dịch vụ DB. Không thể suy ra chính xác tệp PDF của XNK nằm ở sản phẩm lưu trữ nào hoặc tệp đi qua DB trước khi tới AI.</p><footer><span>CHỨNG TỪ &nbsp; / &nbsp; HS CODE</span><a href="#muc-0">↑ Đầu trang</a></footer></section><section id="muc-4"><header><span>ZEIKAN &nbsp; / &nbsp; Nghiên cứu sản phẩm</span><span>04 &nbsp;·&nbsp; 19.12.2026</span></header><h2>4. API Design · Biết được đến đâu?</h2>
+<p><strong>XNK.AI.</strong> Tin tuyển dụng nêu RESTful API. <a href="https://www.xnk.ai/blog/huong-dan-tao-to-khai-tu-dong" rel="noreferrer">Luồng tờ khai</a> cho biết người dùng gửi tệp, thấy tiến độ, nhận câu hỏi bổ sung, xem nhiều giá trị có giải thích và sửa trường. <a href="https://www.xnk.ai/blog/introducing-xnk-ai" rel="noreferrer">Luồng HS độc lập</a> cho phép hỏi trợ lý Linh. Không có đủ thông tin để khẳng định mọi thành phần đều dùng REST hoặc cách họ truyền token chat.</p>
+<p><strong>Zlog AI.</strong> Từ <a href="https://zlog.vn/tinh-nang/soan-to-khai/" rel="noreferrer">trải nghiệm soạn hồ sơ</a> có thể suy ra phần xử lý tiếp diễn độc lập với phiên trang web. Người dùng mở lại bản nháp, đọc lại hồ sơ và xem nguồn từng ô. Từ <a href="https://zlog.vn/tinh-nang/tra-hs-code/" rel="noreferrer">trải nghiệm HS</a> có thể nhận diện thao tác hỏi nối tiếp và so mã. Các hành vi đó tương thích với nhiều dạng API khác nhau.</p>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Hành động</th>
+<th>Thông tin cần đi qua ranh giới ứng dụng</th>
+<th>Điều vẫn chưa rõ về hai hãng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hành động">Tạo nháp</td>
+<td data-label="Thông tin cần đi qua ranh giới ứng dụng">Chiều nhập hoặc xuất, nhóm nghiệp vụ, bộ tệp thuộc lần lập này</td>
+<td data-label="Điều vẫn chưa rõ về hai hãng">Một lần gửi multipart hay tải trực tiếp tới kho tệp rồi chuyển tham chiếu</td>
+</tr>
+<tr>
+<td data-label="Hành động">Trích xuất</td>
+<td data-label="Thông tin cần đi qua ranh giới ứng dụng">Trạng thái, dữ liệu từng dòng, tài liệu nguồn, vùng chưa chắc chắn</td>
+<td data-label="Điều vẫn chưa rõ về hai hãng">Cơ chế điều phối tác vụ, số worker, retry hoặc giới hạn thời gian</td>
+</tr>
+<tr>
+<td data-label="Hành động">Chọn và sửa</td>
+<td data-label="Thông tin cần đi qua ranh giới ứng dụng">Trường nào, giá trị nào, căn cứ, thay đổi đã lưu</td>
+<td data-label="Điều vẫn chưa rõ về hai hãng">PATCH từng ô hay cập nhật cả bản, cách phát hiện hai người sửa cùng lúc</td>
+</tr>
+<tr>
+<td data-label="Hành động">Hỏi HS</td>
+<td data-label="Thông tin cần đi qua ranh giới ứng dụng">Mô tả hoặc mã đã biết, thông tin còn thiếu, ngữ cảnh các lượt liên quan</td>
+<td data-label="Điều vẫn chưa rõ về hai hãng">Truyền cả câu trả lời, SSE, WebSocket, cách giữ phiên và cách xếp hạng mã</td>
+</tr>
+<tr>
+<td data-label="Hành động">Dùng lại HS</td>
+<td data-label="Thông tin cần đi qua ranh giới ứng dụng">Mã có căn cứ gắn một mặt hàng hoặc một dòng được người dùng chọn</td>
+<td data-label="Điều vẫn chưa rõ về hai hãng">Có liên kết trực tiếp từ một tin nhắn đến dòng nháp hay người dùng chọn lại trong giao diện</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai hãng hướng dẫn bàn giao dữ liệu sang ECUS qua file. Cách bàn giao đó không cho biết hợp đồng API nội bộ hoặc API dành cho đối tác. Trong các nguồn trên chưa có đặc tả OpenAPI công khai cho hai chức năng, đường dẫn endpoint, payload, cơ chế xác thực hoặc chính sách phiên bản để quy cho hai hãng.</p><footer><span>CHỨNG TỪ &nbsp; / &nbsp; HS CODE</span><a href="#muc-0">↑ Đầu trang</a></footer></section><section id="muc-5"><header><span>ZEIKAN &nbsp; / &nbsp; Nghiên cứu sản phẩm</span><span>05 &nbsp;·&nbsp; 19.12.2026</span></header><h2>5. Các lựa chọn cho ZEIKAN</h2>
+<p>Các phương án sau để quản lý cân nhắc. Chúng minh họa hệ quả thiết kế của hai tab, không mô tả cấu hình đã triển khai của đối thủ.</p>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quyết định</th>
+<th>Phương án</th>
+<th>Điểm mạnh</th>
+<th>Đánh đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Quyết định">Hội thoại HS</td>
+<td data-label="Phương án">Giữ lịch sử theo tài khoản</td>
+<td data-label="Điểm mạnh">Mở lại và tiếp tục trên nhiều thiết bị</td>
+<td data-label="Đánh đổi">Cần chính sách lưu, xóa và phân quyền hội thoại.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Hội thoại HS</td>
+<td data-label="Phương án">Chỉ giữ ngữ cảnh phiên</td>
+<td data-label="Điểm mạnh">Giảm lưu nội dung nhạy cảm</td>
+<td data-label="Đánh đổi">Khó khôi phục hoặc chuyển thiết bị.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Hội thoại HS</td>
+<td data-label="Phương án">Chỉ lưu kết luận do khách chọn</td>
+<td data-label="Điểm mạnh">Truy ra lý do chọn mã mà không giữ toàn bộ cuộc hỏi đáp</td>
+<td data-label="Đánh đổi">Cần thiết kế nội dung tóm tắt để tránh mất điều kiện quan trọng.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Liên kết với tờ khai</td>
+<td data-label="Phương án">Khách sao chép mã</td>
+<td data-label="Điểm mạnh">Độc lập hoàn toàn, ít trạng thái</td>
+<td data-label="Đánh đổi">Có thể nhập nhầm dòng và mất nguồn.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Liên kết với tờ khai</td>
+<td data-label="Phương án">Chọn “Dùng cho dòng…”</td>
+<td data-label="Điểm mạnh">Giữ mã, căn cứ và đúng dòng hàng</td>
+<td data-label="Đánh đổi">Cần xử lý trường hợp chưa có nháp hoặc dòng đã thay đổi.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Liên kết với tờ khai</td>
+<td data-label="Phương án">Lưu vào danh mục doanh nghiệp sau khi duyệt</td>
+<td data-label="Điểm mạnh">Tận dụng cho các lô sau</td>
+<td data-label="Đánh đổi">Có nguy cơ dùng lại mã cũ nếu hàng thay đổi. Cần giữ nhiều ngữ cảnh cho một SKU.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Phân tải</td>
+<td data-label="Phương án">Một ứng dụng, giới hạn số việc OCR đồng thời</td>
+<td data-label="Điểm mạnh">Ít đầu mối vận hành</td>
+<td data-label="Đánh đổi">Chat và OCR vẫn có thể tranh CPU, RAM hoặc hạn mức nhà cung cấp.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Phân tải</td>
+<td data-label="Phương án">API và worker độc lập, có hàng đợi</td>
+<td data-label="Điểm mạnh">Tải ảnh tăng không trực tiếp chiếm tiến trình HTTP</td>
+<td data-label="Đánh đổi">Phải quản lý tác vụ lặp, lỗi giữa chừng và trạng thái chờ.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Phân tải</td>
+<td data-label="Phương án">Chat và tài liệu có nhóm xử lý và hạn mức riêng</td>
+<td data-label="Điểm mạnh">Ưu tiên thời gian trả lời chat khi có lô lớn</td>
+<td data-label="Đánh đổi">Tăng chi phí phối hợp và năng lực có thể bị bỏ trống.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Một cách phân ranh giới tài nguyên HTTP để thảo luận</h3>
+<p><strong>Chỉ là ví dụ của ZEIKAN.</strong> Đây không phải endpoint thực tế của XNK.AI hay Zlog AI.</p>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Thao tác</th>
+<th>API minh họa</th>
+<th>Đặc điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Thao tác">Bắt đầu ở Chứng từ</td>
+<td data-label="API minh họa"><code>POST /drafts</code></td>
+<td data-label="Đặc điểm">Tách chiều nhập hoặc xuất khỏi nhóm nghiệp vụ. Ví dụ trên ảnh, “nhập khẩu” có thể xuất hiện cùng “sản xuất xuất khẩu”. Không cần ID cuộc chat.</td>
+</tr>
+<tr>
+<td data-label="Thao tác">Tải bộ chứng từ</td>
+<td data-label="API minh họa"><code>POST /drafts/{id}/files</code></td>
+<td data-label="Đặc điểm">Giữ tệp, nguồn và các tài liệu logic bên trong. Không kết nối hộp thư.</td>
+</tr>
+<tr>
+<td data-label="Thao tác">Đọc bộ hồ sơ</td>
+<td data-label="API minh họa"><code>POST /drafts/{id}/extractions</code></td>
+<td data-label="Đặc điểm">Nếu xử lý nền, có thể trả 202 và mã tác vụ để xem lại qua <code>GET /tasks/{id}</code>.</td>
+</tr>
+<tr>
+<td data-label="Thao tác">Sửa kết quả</td>
+<td data-label="API minh họa"><code>PATCH /drafts/{id}</code></td>
+<td data-label="Đặc điểm">Tham chiếu trường và dòng ổn định, lưu lựa chọn của người dùng tách khỏi giá trị được đọc.</td>
+</tr>
+<tr>
+<td data-label="Thao tác">Hỏi HS</td>
+<td data-label="API minh họa"><code>POST /hs/queries</code></td>
+<td data-label="Đặc điểm">Nhận mô tả và ngữ cảnh tùy chọn. Có thể hỏi lại thuộc tính còn thiếu hoặc trả ứng viên, lý do và phiên bản nguồn. Không cần ID hồ sơ.</td>
+</tr>
+<tr>
+<td data-label="Thao tác">Gắn mã khi khách đồng ý</td>
+<td data-label="API minh họa"><code>POST /drafts/{id}/lines/{lineId}/hs-decisions</code></td>
+<td data-label="Đặc điểm">Mã người dùng biết sẵn và mã từ chat có thể đi cùng đường ghi. Kiểm quyền đúng hồ sơ và dòng. Không buộc lưu toàn bộ chat.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ví dụ về quyết định dữ liệu.</strong> Một khách hỏi mã cho P-17, sau đó lập tờ khai có hai dòng P-17 khác vật liệu. Nếu tự điền theo SKU, hai dòng có thể nhận nhầm một mã. Nếu chỉ ghi khi người dùng chọn đúng dòng, hệ thống cần thêm thao tác nhưng giữ được căn cứ từng dòng. Quyết định này ảnh hưởng cả schema và API, bất kể dùng PostgreSQL hay hệ khác.</p><footer><span>CHỨNG TỪ &nbsp; / &nbsp; HS CODE</span><a href="#muc-0">↑ Đầu trang</a></footer></section></main></body></html>

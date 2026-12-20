@@ -1,5 +1,7 @@
 # ZEIKAN · Hệ thống hỗ trợ khai báo hải quan
 
+Nhánh `main` trên GitHub cung cấp [từ điển dữ liệu](deliverables/Data_Dictionary.redacted.xlsx) và mẫu đầu ra [HTML](docs/architecture/templates/zeikan-output-tkx-tkn.html) · [Excel](docs/architecture/templates/zeikan-output-tkx-tkn.xlsx) · [bảng trường](docs/architecture/templates/zeikan-truong-dau-ra.xlsx) đã ẩn dữ liệu lô hàng. Chứng từ gốc và các bộ dữ liệu nội bộ được lưu riêng.
+
 ## Tổng hợp kết quả ngày 20/12/2026
 
 **Bản nội bộ đã chạy được với hồ sơ giả lập.** Có thể trình diễn tra cứu HS, tìm căn cứ theo ngày, kiểm tra chứng từ theo dòng hàng và đối chiếu phép tính. Chưa có liên kết pháp lý nào được phê duyệt để tự quyết định nghĩa vụ hoặc thông quan.
@@ -24,7 +26,7 @@ Hai tệp `Business_Rules.xlsx` có phạm vi riêng. Dùng bản trong `phase_2
 
    Kết quả mẫu là `REQUIRES_REVIEW` và `NO_CUSTOMS_CLEARANCE`. Điều này cho phép kiểm tra luồng yêu cầu người duyệt ngay cả khi hồ sơ mẫu đủ chứng từ.
 
-2. Để tái lập đầy đủ, khôi phục bản nội bộ dưới `vietnam-hs-codes/data/`, `vietnam-hs-codes/exports/` và `phase_2b/deliverables/Regulatory_Dataset/`. Đối chiếu 12 tệp theo [đường dẫn và SHA-256](phase_2c/deliverables/Decision_Engine/config/pins.json). Sổ `phase_2b/deliverables/Regulatory_Knowledge_Base.xlsx` cũng được giữ ngoài Git. Các tệp làm việc, nguồn thô và chứng từ gốc ở máy nghiên cứu.
+2. Để tái lập đầy đủ, khôi phục tệp gốc `deliverables/Data_Dictionary.xlsx` cùng dữ liệu nội bộ dưới `vietnam-hs-codes/data/`, `vietnam-hs-codes/exports/` và `phase_2b/deliverables/Regulatory_Dataset/`. Đối chiếu 12 tệp theo [đường dẫn và SHA-256](phase_2c/deliverables/Decision_Engine/config/pins.json). Sổ `phase_2b/deliverables/Regulatory_Knowledge_Base.xlsx` cũng được giữ ngoài Git. Các tệp làm việc, nguồn thô và chứng từ gốc ở máy nghiên cứu.
 
 3. Với đủ dữ liệu cục bộ, chạy `python -m pytest -q` ở từng thư mục [2A](vietnam-hs-codes/), [2B](phase_2b/deliverables/Regulatory_Update_Pipeline/) và [2C](phase_2c/deliverables/Decision_Engine/). Lần kiểm tra ngày 20/12 đạt 30/30, 177/177 và 379/379. Bảy ca kiểm cấu trúc HS của 2B vẫn cần `hs_codes.parquet` khi dùng bộ lọc `-m 'not snapshot'`. Khi chỉ có bản Git, có thể chạy `python -m pytest -q tests/test_calendar.py tests/test_changes.py tests/test_formats.py tests/test_publication.py` trong thư mục 2B để kiểm tra 53 ca độc lập.
 
@@ -38,7 +40,7 @@ Hai tệp `Business_Rules.xlsx` có phạm vi riêng. Dùng bản trong `phase_2
 
 ## API bản nháp và vận hành
 
-ZEIKAN nhận bộ chứng từ đường biển, trích xuất từng tài liệu, đối chiếu dữ liệu và lưu bản nháp khai báo nhập hoặc xuất khẩu. Người lập có thể tra cứu HS trong hội thoại độc lập hoặc nhập mã đã biết trên một dòng hàng. Giai đoạn này kết thúc ở API hoàn thiện bản nháp. Vue và giao diện người dùng thuộc giai đoạn 2.
+ZEIKAN nhận bộ chứng từ đường biển, trích xuất từng tài liệu, đối chiếu dữ liệu và lưu bản nháp khai báo nhập hoặc xuất khẩu. Người lập có thể tra cứu HS trong hội thoại độc lập hoặc nhập mã đã biết trên một dòng hàng. Xem [hướng dẫn chạy giao diện Vue](frontend/README.md) để dùng hai mục Chứng từ và HS Code.
 
 ## Dùng ngay
 
