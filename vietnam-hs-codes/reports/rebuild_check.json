@@ -1,0 +1,94 @@
+[
+  {
+    "file": "data/processed/hierarchy.parquet",
+    "match": true
+  },
+  {
+    "file": "data/processed/hs_codes.parquet",
+    "match": true
+  },
+  {
+    "file": "data/processed/notes.parquet",
+    "match": true
+  },
+  {
+    "file": "data/processed/sources.parquet",
+    "match": true
+  },
+  {
+    "file": "exports/csv/hierarchy.csv",
+    "match": true
+  },
+  {
+    "file": "exports/csv/hs_codes.csv",
+    "match": true
+  },
+  {
+    "file": "exports/csv/notes.csv",
+    "match": true
+  },
+  {
+    "file": "exports/csv/sources.csv",
+    "match": true
+  },
+  {
+    "file": "exports/jsonl/hierarchy.jsonl",
+    "match": true
+  },
+  {
+    "file": "exports/jsonl/hs_codes.jsonl",
+    "match": true
+  },
+  {
+    "file": "exports/jsonl/notes.jsonl",
+    "match": true
+  },
+  {
+    "file": "exports/jsonl/sources.jsonl",
+    "match": true
+  },
+  {
+    "file": "exports/parquet/hierarchy.parquet",
+    "match": true
+  },
+  {
+    "file": "exports/parquet/hs_codes.parquet",
+    "match": true
+  },
+  {
+    "file": "exports/parquet/notes.parquet",
+    "match": true
+  },
+  {
+    "file": "exports/parquet/sources.parquet",
+    "match": true
+  },
+  {
+    "file": "metadata/version_manifest.json",
+    "match": true
+  },
+  {
+    "file": "metadata/schema.json",
+    "match": true
+  },
+  {
+    "file": "reports/validation_results.json",
+    "match": true
+  },
+  {
+    "file": "huggingface_release/data/sources.parquet",
+    "match": true
+  },
+  {
+    "file": "reports/retrieval_readiness.md",
+    "match": true
+  },
+  {
+    "file": "reports/synthetic_queries.json",
+    "match": true
+  },
+  {
+    "file": "reports/self_retrieval.csv",
+    "match": true
+  }
+]

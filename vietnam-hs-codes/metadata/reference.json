@@ -1,0 +1,14 @@
+{
+  "version": "VN-TT31-2022",
+  "from": "2022-12-30",
+  "sections": 21,
+  "chapter_slots": 97,
+  "headings": 1228,
+  "hs6": 5612,
+  "lines": 11414,
+  "reported_subtotal": 4084,
+  "domestic_counts": "https://datafiles.chinhphu.vn/cpp/files/duthaovbpl/02.-du-thaottr-ttcp-nghi-dinh-atiga-2022-2027.pdf#page=3",
+  "international_counts": "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/activities-and-programmes/amending/creating-hs-change-proposals--how-to_english-17-may-2023.pdf#page=8",
+  "authority": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-31-2022-tt-btc-37431.htm",
+  "basis": "Different statistics: HS6 is number of distinct six-digit commodity prefixes. Reported subtotal is from Vietnamese summary; it does not define a test on distinct HS6 values."
+}

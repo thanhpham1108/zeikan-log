@@ -1,0 +1,3 @@
+id,scope,observation,handling,evidence
+Q01,HS6,"4.084 ở tờ trình, 5.612 tiền tố, 1.980 hàng in riêng.","Dùng 5.612 tiền tố, giữ 1.980 nút in. Đề nghị cơ quan lập biểu giải thích quy ước đếm.",https://datafiles.chinhphu.vn/cpp/files/duthaovbpl/02.-du-thaottr-ttcp-nghi-dinh-atiga-2022-2027.pdf#page=3
+Q02,53012100,"Đơn vị Việt trống, Anh và hai đối chứng ghi kg.","unit_vi null, unit kg từ EN. Xác nhận trước khi bắt buộc nhập đơn vị.",GAZ-41024 p.31 / GAZ-41025 segment 382

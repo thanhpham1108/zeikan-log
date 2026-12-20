@@ -1,0 +1,160 @@
+[
+  {
+    "id": "Q01",
+    "query": "0101.21.00",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q02",
+    "query": "480429",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "1a",
+    "query": "Ngựa sống dùng cho mục đích chăn nuôi",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ngựa sống",
+    "pair": "1",
+    "style": "diacritics",
+    "review_vi": "Chăn nuôi có nghĩa là nuôi để nhân giống hay mục đích khác? Có bằng chứng về giống thuần chủng không?"
+  },
+  {
+    "id": "1b",
+    "query": "ngua song loai nhap khau",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ngựa sống",
+    "pair": "1",
+    "style": "ascii",
+    "review_vi": "Việc nhập khẩu chưa cho biết giống và mục đích. Có phải ngựa thuần chủng để nhân giống không?"
+  },
+  {
+    "id": "2a",
+    "query": "Mật ong tự nhiên nguyên chất đóng chai",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Mật ong",
+    "pair": "2",
+    "style": "diacritics",
+    "review_vi": "Mô tả đã nêu tự nhiên, nguyên chất và đóng chai. Thành phần thực tế có xác nhận điều này không?"
+  },
+  {
+    "id": "2b",
+    "query": "mat ong rung nguyen chat",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Mật ong",
+    "pair": "2",
+    "style": "ascii",
+    "review_vi": "Mật ong rừng có pha chất tạo ngọt hay mật nhân tạo không? Chưa nêu quy cách đóng gói."
+  },
+  {
+    "id": "3a",
+    "query": "Ắc quy khởi động axit-chì 12V, kích thước 242x175x190 mm",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ắc quy",
+    "pair": "3",
+    "style": "diacritics",
+    "review_vi": "Dùng cho thiết bị nào? Xác nhận tình trạng sử dụng, loại động cơ, điện áp danh định, dung lượng Ah và chiều cao không kể đầu cực, tay cầm."
+  },
+  {
+    "id": "3b",
+    "query": "binh ac quy de xe o to axit chi 12V 242x175x190mm",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ắc quy",
+    "pair": "3",
+    "style": "ascii",
+    "review_vi": "Cụm de xe có nghĩa là đề xe không? Xác nhận loại động cơ, tình trạng bình, dung lượng Ah và cách đo chiều cao."
+  },
+  {
+    "id": "4a",
+    "query": "Áo sơ mi nam dài tay, thành phần 100% cotton",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Áo sơ mi",
+    "pair": "4",
+    "style": "diacritics",
+    "review_vi": "Đã biết dài tay và 100% cotton. Vải dệt kim, móc hay dệt theo cách khác? Có kỹ thuật in hoặc kiểu áo đặc thù không?"
+  },
+  {
+    "id": "4b",
+    "query": "ao so mi cotton 100% nam",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Áo sơ mi",
+    "pair": "4",
+    "style": "ascii",
+    "review_vi": "Chưa nêu kết cấu dệt, kiểu in, kiểu áo và độ dài tay. Cần phân biệt dệt kim hoặc móc với kết cấu khác."
+  },
+  {
+    "id": "Q11",
+    "query": "electric vehicle battery",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q12",
+    "query": "PVC",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q13",
+    "query": "natural honey",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q14",
+    "query": "rubber surgical gloves",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q15",
+    "query": "găng tay",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q16",
+    "query": "găng tay y tế bằng cao su",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q17",
+    "query": "áo thun",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q18",
+    "query": "loại khác",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q19",
+    "query": "paper sack kraft unbleached",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q20",
+    "query": "bleached sack kraft paper",
+    "origin": "synthetic",
+    "gold": null
+  },
+  {
+    "id": "Q21",
+    "query": "USB-C charger 65W",
+    "origin": "synthetic",
+    "gold": null
+  }
+]

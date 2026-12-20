@@ -1,0 +1,11 @@
+/data/
+exports/
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+/reports/self_retrieval.csv
+/huggingface_release/

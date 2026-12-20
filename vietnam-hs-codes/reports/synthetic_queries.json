@@ -1,0 +1,761 @@
+[
+  {
+    "id": "Q01",
+    "query": "0101.21.00",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "01012100"
+    ],
+    "baseline_top3": [
+      "01012100"
+    ],
+    "top5": [
+      "01012100"
+    ],
+    "top3": [
+      "01012100"
+    ],
+    "search_terms": []
+  },
+  {
+    "id": "Q02",
+    "query": "480429",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "48042910",
+      "48042990"
+    ],
+    "baseline_top3": [
+      "48042910",
+      "48042990"
+    ],
+    "top5": [
+      "48042910",
+      "48042990"
+    ],
+    "top3": [
+      "48042910",
+      "48042990"
+    ],
+    "search_terms": []
+  },
+  {
+    "id": "1a",
+    "query": "Ngựa sống dùng cho mục đích chăn nuôi",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ngựa sống",
+    "pair": "1",
+    "style": "diacritics",
+    "review_vi": "Chăn nuôi có nghĩa là nuôi để nhân giống hay mục đích khác? Có bằng chứng về giống thuần chủng không?",
+    "baseline_top5": [
+      "90221400",
+      "90222100",
+      "43040020",
+      "90221990",
+      "90222900"
+    ],
+    "baseline_top3": [
+      "90221400",
+      "90222100",
+      "43040020"
+    ],
+    "top5": [
+      "01012100",
+      "01012900",
+      "43039020",
+      "43040020",
+      "90222100"
+    ],
+    "top3": [
+      "01012100",
+      "01012900",
+      "43039020"
+    ],
+    "search_terms": [
+      "ngua",
+      "song",
+      "dung",
+      "cho",
+      "muc",
+      "dich",
+      "chan",
+      "nuoi"
+    ]
+  },
+  {
+    "id": "1b",
+    "query": "ngua song loai nhap khau",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ngựa sống",
+    "pair": "1",
+    "style": "ascii",
+    "review_vi": "Việc nhập khẩu chưa cho biết giống và mục đích. Có phải ngựa thuần chủng để nhân giống không?",
+    "baseline_top5": [
+      "01019000",
+      "01031000",
+      "01039100",
+      "01039200",
+      "73079290"
+    ],
+    "baseline_top3": [
+      "01019000",
+      "01031000",
+      "01039100"
+    ],
+    "top5": [
+      "01012900",
+      "01012100",
+      "01013090",
+      "01019000",
+      "01013010"
+    ],
+    "top3": [
+      "01012900",
+      "01012100",
+      "01013090"
+    ],
+    "search_terms": [
+      "ngua",
+      "song",
+      "loai",
+      "nhap",
+      "khau"
+    ]
+  },
+  {
+    "id": "2a",
+    "query": "Mật ong tự nhiên nguyên chất đóng chai",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Mật ong",
+    "pair": "2",
+    "style": "diacritics",
+    "review_vi": "Mô tả đã nêu tự nhiên, nguyên chất và đóng chai. Thành phần thực tế có xác nhận điều này không?",
+    "baseline_top5": [
+      "04090000",
+      "04069000",
+      "17029020",
+      "04063000",
+      "04079090"
+    ],
+    "baseline_top3": [
+      "04090000",
+      "04069000",
+      "17029020"
+    ],
+    "top5": [
+      "04090000",
+      "17029020",
+      "17021100",
+      "17029030",
+      "17022000"
+    ],
+    "top3": [
+      "04090000",
+      "17029020",
+      "17021100"
+    ],
+    "search_terms": [
+      "mat",
+      "ong",
+      "tu",
+      "nhien",
+      "nguyen",
+      "chat",
+      "dong",
+      "chai"
+    ]
+  },
+  {
+    "id": "2b",
+    "query": "mat ong rung nguyen chat",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Mật ong",
+    "pair": "2",
+    "style": "ascii",
+    "review_vi": "Mật ong rừng có pha chất tạo ngọt hay mật nhân tạo không? Chưa nêu quy cách đóng gói.",
+    "baseline_top5": [
+      "17029020",
+      "04090000",
+      "17025000",
+      "17021900",
+      "17022000"
+    ],
+    "baseline_top3": [
+      "17029020",
+      "04090000",
+      "17025000"
+    ],
+    "top5": [
+      "04090000",
+      "17029020",
+      "17029030",
+      "17021100",
+      "17021900"
+    ],
+    "top3": [
+      "04090000",
+      "17029020",
+      "17029030"
+    ],
+    "search_terms": [
+      "mat",
+      "ong",
+      "rung",
+      "nguyen",
+      "chat"
+    ]
+  },
+  {
+    "id": "3a",
+    "query": "Ắc quy khởi động axit-chì 12V, kích thước 242x175x190 mm",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ắc quy",
+    "pair": "3",
+    "style": "diacritics",
+    "review_vi": "Dùng cho thiết bị nào? Xác nhận tình trạng sử dụng, loại động cơ, điện áp danh định, dung lượng Ah và chiều cao không kể đầu cực, tay cầm.",
+    "baseline_top5": [
+      "85491119",
+      "85491111",
+      "85491112",
+      "85071010",
+      "85071099"
+    ],
+    "baseline_top3": [
+      "85491119",
+      "85491111",
+      "85491112"
+    ],
+    "top5": [
+      "85071092",
+      "85071095",
+      "85071096",
+      "85072094",
+      "85072095"
+    ],
+    "top3": [
+      "85071092",
+      "85071095",
+      "85071096"
+    ],
+    "search_terms": [
+      "ac",
+      "qui",
+      "khoi",
+      "dong",
+      "axit",
+      "chi",
+      "12",
+      "v",
+      "kich",
+      "thuoc",
+      "242x175x190",
+      "mm"
+    ]
+  },
+  {
+    "id": "3b",
+    "query": "binh ac quy de xe o to axit chi 12V 242x175x190mm",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Ắc quy",
+    "pair": "3",
+    "style": "ascii",
+    "review_vi": "Cụm de xe có nghĩa là đề xe không? Xác nhận loại động cơ, tình trạng bình, dung lượng Ah và cách đo chiều cao.",
+    "baseline_top5": [
+      "87089940",
+      "85491119",
+      "85491111",
+      "85491112",
+      "85491199"
+    ],
+    "baseline_top3": [
+      "87089940",
+      "85491119",
+      "85491111"
+    ],
+    "top5": [
+      "85071092",
+      "85071095",
+      "85071096",
+      "85072094",
+      "85072095"
+    ],
+    "top3": [
+      "85071092",
+      "85071095",
+      "85071096"
+    ],
+    "search_terms": [
+      "ac",
+      "qui",
+      "khoi",
+      "dong",
+      "xe",
+      "o",
+      "to",
+      "axit",
+      "chi",
+      "12",
+      "v",
+      "242x175x190mm"
+    ]
+  },
+  {
+    "id": "4a",
+    "query": "Áo sơ mi nam dài tay, thành phần 100% cotton",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Áo sơ mi",
+    "pair": "4",
+    "style": "diacritics",
+    "review_vi": "Đã biết dài tay và 100% cotton. Vải dệt kim, móc hay dệt theo cách khác? Có kỹ thuật in hoặc kiểu áo đặc thù không?",
+    "baseline_top5": [
+      "62052090",
+      "61051000",
+      "62052020",
+      "62052010",
+      "62053090"
+    ],
+    "baseline_top3": [
+      "62052090",
+      "61051000",
+      "62052020"
+    ],
+    "top5": [
+      "62052020",
+      "62052010",
+      "62052090",
+      "61051000",
+      "62053010"
+    ],
+    "top3": [
+      "62052020",
+      "62052010",
+      "62052090"
+    ],
+    "search_terms": [
+      "ao",
+      "so",
+      "mi",
+      "nam",
+      "dai",
+      "tay",
+      "thanh",
+      "phan",
+      "100",
+      "cotton"
+    ]
+  },
+  {
+    "id": "4b",
+    "query": "ao so mi cotton 100% nam",
+    "origin": "synthetic",
+    "gold": null,
+    "topic": "Áo sơ mi",
+    "pair": "4",
+    "style": "ascii",
+    "review_vi": "Chưa nêu kết cấu dệt, kiểu in, kiểu áo và độ dài tay. Cần phân biệt dệt kim hoặc móc với kết cấu khác.",
+    "baseline_top5": [
+      "62052090",
+      "61051000",
+      "62052020",
+      "62052010",
+      "62053090"
+    ],
+    "baseline_top3": [
+      "62052090",
+      "61051000",
+      "62052020"
+    ],
+    "top5": [
+      "62052020",
+      "62052010",
+      "62052090",
+      "61051000",
+      "62053010"
+    ],
+    "top3": [
+      "62052020",
+      "62052010",
+      "62052090"
+    ],
+    "search_terms": [
+      "ao",
+      "so",
+      "mi",
+      "cotton",
+      "100",
+      "nam"
+    ]
+  },
+  {
+    "id": "Q11",
+    "query": "electric vehicle battery",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "85076039",
+      "85076032",
+      "85076033",
+      "85076031",
+      "76042110"
+    ],
+    "baseline_top3": [
+      "85076039",
+      "85076032",
+      "85076033"
+    ],
+    "top5": [
+      "85076031",
+      "85076032",
+      "85076033",
+      "85076039",
+      "85079092"
+    ],
+    "top3": [
+      "85076031",
+      "85076032",
+      "85076033"
+    ],
+    "search_terms": [
+      "electric",
+      "vehicle",
+      "battery"
+    ]
+  },
+  {
+    "id": "Q12",
+    "query": "PVC",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "84771031"
+    ],
+    "baseline_top3": [
+      "84771031"
+    ],
+    "top5": [
+      "39042110",
+      "39042120",
+      "39042190",
+      "39042210",
+      "39042220"
+    ],
+    "top3": [
+      "39042110",
+      "39042120",
+      "39042190"
+    ],
+    "search_terms": [
+      "poly",
+      "vinyl",
+      "chloride"
+    ]
+  },
+  {
+    "id": "Q13",
+    "query": "natural honey",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "04090000",
+      "04069000",
+      "17029020",
+      "04063000",
+      "04079090"
+    ],
+    "baseline_top3": [
+      "04090000",
+      "04069000",
+      "17029020"
+    ],
+    "top5": [
+      "04090000",
+      "17029020",
+      "17021100",
+      "17021900",
+      "17022000"
+    ],
+    "top3": [
+      "04090000",
+      "17029020",
+      "17021100"
+    ],
+    "search_terms": [
+      "natural",
+      "honey"
+    ]
+  },
+  {
+    "id": "Q14",
+    "query": "rubber surgical gloves",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "40151290",
+      "40151210",
+      "40151990",
+      "40151910",
+      "61161010"
+    ],
+    "baseline_top3": [
+      "40151290",
+      "40151210",
+      "40151990"
+    ],
+    "top5": [
+      "40151210",
+      "40151290",
+      "40151910",
+      "40151990",
+      "61161010"
+    ],
+    "top3": [
+      "40151210",
+      "40151290",
+      "40151910"
+    ],
+    "search_terms": [
+      "rubber",
+      "surgical",
+      "gloves"
+    ]
+  },
+  {
+    "id": "Q15",
+    "query": "găng tay",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "62160010",
+      "61161010",
+      "40151990",
+      "62160099",
+      "40151910"
+    ],
+    "baseline_top3": [
+      "62160010",
+      "61161010",
+      "40151990"
+    ],
+    "top5": [
+      "61161010",
+      "42032110",
+      "40151210",
+      "40151290",
+      "40151910"
+    ],
+    "top3": [
+      "61161010",
+      "42032110",
+      "40151210"
+    ],
+    "search_terms": [
+      "gang",
+      "tay"
+    ]
+  },
+  {
+    "id": "Q16",
+    "query": "găng tay y tế bằng cao su",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "40151290",
+      "40151210",
+      "40151990",
+      "40151910",
+      "40159090"
+    ],
+    "baseline_top3": [
+      "40151290",
+      "40151210",
+      "40151990"
+    ],
+    "top5": [
+      "40151290",
+      "40151210",
+      "40151990",
+      "40151910",
+      "61161010"
+    ],
+    "top3": [
+      "40151290",
+      "40151210",
+      "40151990"
+    ],
+    "search_terms": [
+      "gang",
+      "tay",
+      "y",
+      "te",
+      "bang",
+      "cao",
+      "su"
+    ]
+  },
+  {
+    "id": "Q17",
+    "query": "áo thun",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "62023010",
+      "62013010",
+      "62024010",
+      "62014010",
+      "62022010"
+    ],
+    "baseline_top3": [
+      "62023010",
+      "62013010",
+      "62024010"
+    ],
+    "top5": [
+      "62092030",
+      "62093030",
+      "61091010",
+      "61091020",
+      "61099010"
+    ],
+    "top3": [
+      "62092030",
+      "62093030",
+      "61091010"
+    ],
+    "search_terms": [
+      "ao",
+      "phong"
+    ]
+  },
+  {
+    "id": "Q18",
+    "query": "loại khác",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "10019999",
+      "10059099",
+      "10019991",
+      "10019919",
+      "40169999"
+    ],
+    "baseline_top3": [
+      "10019999",
+      "10059099",
+      "10019991"
+    ],
+    "top5": [],
+    "top3": [],
+    "search_terms": [
+      "loai",
+      "khac"
+    ]
+  },
+  {
+    "id": "Q19",
+    "query": "paper sack kraft unbleached",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "48042190",
+      "48042110",
+      "48042990",
+      "48042910",
+      "48043110"
+    ],
+    "baseline_top3": [
+      "48042190",
+      "48042110",
+      "48042990"
+    ],
+    "top5": [
+      "48042110",
+      "48042190",
+      "48042910",
+      "48042990",
+      "48041100"
+    ],
+    "top3": [
+      "48042110",
+      "48042190",
+      "48042910"
+    ],
+    "search_terms": [
+      "paper",
+      "sack",
+      "kraft",
+      "unbleached"
+    ]
+  },
+  {
+    "id": "Q20",
+    "query": "bleached sack kraft paper",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "48042990",
+      "48042190",
+      "48042910",
+      "48042110",
+      "48043110"
+    ],
+    "baseline_top3": [
+      "48042990",
+      "48042190",
+      "48042910"
+    ],
+    "top5": [
+      "48042110",
+      "48042190",
+      "48042910",
+      "48042990",
+      "48103130"
+    ],
+    "top3": [
+      "48042110",
+      "48042190",
+      "48042910"
+    ],
+    "search_terms": [
+      "bleached",
+      "sack",
+      "kraft",
+      "paper"
+    ]
+  },
+  {
+    "id": "Q21",
+    "query": "USB-C charger 65W",
+    "origin": "synthetic",
+    "gold": null,
+    "baseline_top5": [
+      "84864090",
+      "84864030",
+      "84869049",
+      "84864070",
+      "84864010"
+    ],
+    "baseline_top3": [
+      "84864090",
+      "84864030",
+      "84869049"
+    ],
+    "top5": [],
+    "top3": [],
+    "search_terms": [
+      "usb",
+      "c",
+      "chargers",
+      "65",
+      "w"
+    ]
+  }
+]

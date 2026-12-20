@@ -1,0 +1,960 @@
+{
+  "hs_codes": [
+    {
+      "field": "record_id",
+      "type": "string",
+      "description": "Định danh phiên bản của dòng hàng",
+      "nullable": false,
+      "derivation": "VN + phiên bản + mã",
+      "source": "Appendix I + hierarchy",
+      "example": "VN:VN-TT31-2022:01012100",
+      "constraints": "Duy nhất trong hs_codes"
+    },
+    {
+      "field": "country_code",
+      "type": "string",
+      "description": "Quốc gia áp dụng",
+      "nullable": false,
+      "derivation": "ISO 3166-1 alpha-2",
+      "source": "Appendix I + hierarchy",
+      "example": "VN",
+      "constraints": "VN"
+    },
+    {
+      "field": "hs_code",
+      "type": "string",
+      "description": "Mã hàng chuẩn hóa",
+      "nullable": false,
+      "derivation": "Giữ chữ số, bỏ dấu phân cách",
+      "source": "Appendix I + hierarchy",
+      "example": "01012100",
+      "constraints": "Chuỗi ASCII 8 số ở hs_codes, 2/4/6/8 tại nút có mã"
+    },
+    {
+      "field": "hs_code_formatted",
+      "type": "string",
+      "description": "Mã trình bày",
+      "nullable": false,
+      "derivation": "Nhóm 4.2.2",
+      "source": "Appendix I + hierarchy",
+      "example": "0101.21.00",
+      "constraints": "Bỏ dấu chấm phải thu lại mã chuẩn"
+    },
+    {
+      "field": "section_id",
+      "type": "string",
+      "description": "Phần của danh mục",
+      "nullable": false,
+      "derivation": "Tiêu đề phần",
+      "source": "Appendix I + hierarchy",
+      "example": "I",
+      "constraints": "Số La Mã I–XXI"
+    },
+    {
+      "field": "chapter_code",
+      "type": "string",
+      "description": "Mã chương",
+      "nullable": false,
+      "derivation": "Tiền tố mã 8 số",
+      "source": "Appendix I + hierarchy",
+      "example": "01",
+      "constraints": "2 chữ số"
+    },
+    {
+      "field": "heading_code",
+      "type": "string",
+      "description": "Mã nhóm",
+      "nullable": false,
+      "derivation": "Tiền tố mã 8 số",
+      "source": "Appendix I + hierarchy",
+      "example": "0101",
+      "constraints": "4 chữ số"
+    },
+    {
+      "field": "subheading_code",
+      "type": "string",
+      "description": "Mã phân nhóm",
+      "nullable": false,
+      "derivation": "Tiền tố mã 8 số",
+      "source": "Appendix I + hierarchy",
+      "example": "010121",
+      "constraints": "6 chữ số"
+    },
+    {
+      "field": "node_id",
+      "type": "string",
+      "description": "Nút trong cây in gốc",
+      "nullable": false,
+      "derivation": "Phiên bản + mã, nhãn La Mã hoặc số thứ tự nhóm trong nút cha",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022:01012100",
+      "constraints": "Tra cứu trong hierarchy. Quy tắc toàn cục không có nút"
+    },
+    {
+      "field": "parent_node_id",
+      "type": "string",
+      "description": "Nút cha trực tiếp",
+      "nullable": false,
+      "derivation": "Tiêu đề và ngăn xếp độ sâu gạch ngang",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022:0101.G001",
+      "constraints": "Cha có trước, khác chính nó. Gốc để trống"
+    },
+    {
+      "field": "hierarchy_node_ids",
+      "type": "list[string]",
+      "description": "Đường dẫn định danh nút",
+      "nullable": false,
+      "derivation": "Lần theo cha rồi đảo thứ tự",
+      "source": "Appendix I + hierarchy",
+      "example": "[\"VN-TT31-2022:SI\",\"VN-TT31-2022:01\",\"VN-TT31-2022:0101\",\"VN-TT31-2022:0101.G001\",\"VN-TT31-2022:01012100\"]",
+      "constraints": "Từ phần tới mã hàng, không lặp"
+    },
+    {
+      "field": "heading_basis",
+      "type": "string",
+      "description": "Cách xác định phạm vi nhóm",
+      "nullable": false,
+      "derivation": "Dựa trên tập dòng và mã in",
+      "source": "Appendix I + hierarchy",
+      "example": "PRINTED",
+      "constraints": "PRINTED, TERMINAL_SCOPE, HEADING_SCOPE hoặc UNCODED_SCOPE"
+    },
+    {
+      "field": "heading_node_id",
+      "type": "string",
+      "description": "Nút biểu thị phạm vi nhóm",
+      "nullable": false,
+      "derivation": "Nút in hoặc nút cùng tập hậu duệ",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022:0101",
+      "constraints": "Trên đường dẫn dòng. Đọc cùng heading_basis"
+    },
+    {
+      "field": "heading_description_vi",
+      "type": "string",
+      "description": "Mô tả phạm vi nhóm tiếng Việt",
+      "nullable": false,
+      "derivation": "Nút heading_node_id",
+      "source": "Appendix I + hierarchy",
+      "example": "Ngựa, lừa, la sống",
+      "constraints": "Xem heading_basis, có thể là nhãn dòng"
+    },
+    {
+      "field": "heading_description_en",
+      "type": "string",
+      "description": "Mô tả phạm vi nhóm tiếng Anh",
+      "nullable": false,
+      "derivation": "Nút heading_node_id",
+      "source": "Appendix I + hierarchy",
+      "example": "Live horses, asses, mules and hinnies",
+      "constraints": "Xem heading_basis, có thể là nhãn dòng"
+    },
+    {
+      "field": "subheading_basis",
+      "type": "string",
+      "description": "Cách xác định phạm vi phân nhóm",
+      "nullable": false,
+      "derivation": "Dựa trên tập dòng và mã in",
+      "source": "Appendix I + hierarchy",
+      "example": "TERMINAL_SCOPE",
+      "constraints": "PRINTED, TERMINAL_SCOPE, HEADING_SCOPE hoặc UNCODED_SCOPE"
+    },
+    {
+      "field": "subheading_node_id",
+      "type": "string",
+      "description": "Nút biểu thị phạm vi phân nhóm",
+      "nullable": false,
+      "derivation": "Nút in hoặc nút cùng tập hậu duệ",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022:01012100",
+      "constraints": "Trên đường dẫn dòng. Đọc cùng subheading_basis"
+    },
+    {
+      "field": "subheading_description_vi",
+      "type": "string",
+      "description": "Mô tả phạm vi phân nhóm tiếng Việt",
+      "nullable": false,
+      "derivation": "Nút subheading_node_id",
+      "source": "Appendix I + hierarchy",
+      "example": "Loại thuần chủng để nhân giống",
+      "constraints": "Xem subheading_basis, có thể là nhãn cùng phạm vi"
+    },
+    {
+      "field": "subheading_description_en",
+      "type": "string",
+      "description": "Mô tả phạm vi phân nhóm tiếng Anh",
+      "nullable": false,
+      "derivation": "Nút subheading_node_id",
+      "source": "Appendix I + hierarchy",
+      "example": "Pure-bred breeding animals",
+      "constraints": "Xem subheading_basis, có thể là nhãn cùng phạm vi"
+    },
+    {
+      "field": "section_description_vi",
+      "type": "string",
+      "description": "Tên phần tiếng Việt",
+      "nullable": false,
+      "derivation": "Nút đầu đường dẫn",
+      "source": "Appendix I + hierarchy",
+      "example": "ĐỘNG VẬT SỐNG; CÁC SẢN PHẨM TỪ ĐỘNG VẬT",
+      "constraints": "Khớp phần"
+    },
+    {
+      "field": "chapter_description_vi",
+      "type": "string",
+      "description": "Tên chương tiếng Việt",
+      "nullable": false,
+      "derivation": "Nút chương",
+      "source": "Appendix I + hierarchy",
+      "example": "Động vật sống",
+      "constraints": "Khớp chương"
+    },
+    {
+      "field": "description_vi",
+      "type": "string",
+      "description": "Mô tả nguyên nghĩa tiếng Việt",
+      "nullable": false,
+      "derivation": "Từ ô gốc, bỏ gạch phân cấp và chuẩn NFC",
+      "source": "Appendix I + hierarchy",
+      "example": "Loại thuần chủng để nhân giống",
+      "constraints": "Giữ ngoại lệ, ngưỡng và dấu SEN"
+    },
+    {
+      "field": "hierarchy_path_vi",
+      "type": "list[string]",
+      "description": "Đường dẫn ngữ nghĩa tiếng Việt",
+      "nullable": false,
+      "derivation": "Danh sách mô tả theo cây gốc",
+      "source": "Appendix I + hierarchy",
+      "example": "[\"ĐỘNG VẬT SỐNG; CÁC SẢN PHẨM TỪ ĐỘNG VẬT\",\"Động vật sống\",\"Ngựa, lừa, la sống\",\"Ngựa:\",\"Loại thuần chủng để nhân giống\"]",
+      "constraints": "Cùng chiều dài danh sách mã nút"
+    },
+    {
+      "field": "full_description_vi",
+      "type": "string",
+      "description": "Mô tả có ngữ cảnh tiếng Việt",
+      "nullable": false,
+      "derivation": "Nối đường dẫn bằng >",
+      "source": "Appendix I + hierarchy",
+      "example": "ĐỘNG VẬT SỐNG; CÁC SẢN PHẨM TỪ ĐỘNG VẬT > Động vật sống > Ngựa, lừa, la sống > Ngựa: > Loại thuần chủng để nhân giống",
+      "constraints": "Nội dung dẫn xuất"
+    },
+    {
+      "field": "search_text_vi",
+      "type": "string",
+      "description": "Chuỗi tìm kiếm tiếng Việt",
+      "nullable": false,
+      "derivation": "Mã chuẩn, mã trình bày, đường dẫn",
+      "source": "Appendix I + hierarchy",
+      "example": "01012100 0101.21.00 ĐỘNG VẬT SỐNG; CÁC SẢN PHẨM TỪ ĐỘNG VẬT > Động vật sống > Ngựa, lừa, la sống > Ngựa: > Loại thuần chủng để nhân giống",
+      "constraints": "Không thêm từ khóa suy đoán"
+    },
+    {
+      "field": "section_description_en",
+      "type": "string",
+      "description": "Tên phần tiếng Anh",
+      "nullable": false,
+      "derivation": "Nút đầu đường dẫn",
+      "source": "Appendix I + hierarchy",
+      "example": "LIVE ANIMALS; ANIMAL PRODUCTS",
+      "constraints": "Khớp phần"
+    },
+    {
+      "field": "chapter_description_en",
+      "type": "string",
+      "description": "Tên chương tiếng Anh",
+      "nullable": false,
+      "derivation": "Nút chương",
+      "source": "Appendix I + hierarchy",
+      "example": "Live animals",
+      "constraints": "Khớp chương"
+    },
+    {
+      "field": "description_en",
+      "type": "string",
+      "description": "Mô tả nguyên nghĩa tiếng Anh",
+      "nullable": false,
+      "derivation": "Từ ô gốc, bỏ gạch phân cấp và chuẩn NFC",
+      "source": "Appendix I + hierarchy",
+      "example": "Pure-bred breeding animals",
+      "constraints": "Giữ ngoại lệ, ngưỡng và dấu SEN"
+    },
+    {
+      "field": "hierarchy_path_en",
+      "type": "list[string]",
+      "description": "Đường dẫn ngữ nghĩa tiếng Anh",
+      "nullable": false,
+      "derivation": "Danh sách mô tả theo cây gốc",
+      "source": "Appendix I + hierarchy",
+      "example": "[\"LIVE ANIMALS; ANIMAL PRODUCTS\",\"Live animals\",\"Live horses, asses, mules and hinnies\",\"Horses:\",\"Pure-bred breeding animals\"]",
+      "constraints": "Cùng chiều dài danh sách mã nút"
+    },
+    {
+      "field": "full_description_en",
+      "type": "string",
+      "description": "Mô tả có ngữ cảnh tiếng Anh",
+      "nullable": false,
+      "derivation": "Nối đường dẫn bằng >",
+      "source": "Appendix I + hierarchy",
+      "example": "LIVE ANIMALS; ANIMAL PRODUCTS > Live animals > Live horses, asses, mules and hinnies > Horses: > Pure-bred breeding animals",
+      "constraints": "Nội dung dẫn xuất"
+    },
+    {
+      "field": "search_text_en",
+      "type": "string",
+      "description": "Chuỗi tìm kiếm tiếng Anh",
+      "nullable": false,
+      "derivation": "Mã chuẩn, mã trình bày, đường dẫn",
+      "source": "Appendix I + hierarchy",
+      "example": "01012100 0101.21.00 LIVE ANIMALS; ANIMAL PRODUCTS > Live animals > Live horses, asses, mules and hinnies > Horses: > Pure-bred breeding animals",
+      "constraints": "Không thêm từ khóa suy đoán"
+    },
+    {
+      "field": "unit",
+      "type": "string",
+      "description": "Đơn vị dùng để tra cứu",
+      "nullable": false,
+      "derivation": "Ưu tiên ô Việt, nếu trống lấy ô Anh",
+      "source": "Appendix I + hierarchy",
+      "example": "kg/con",
+      "constraints": "Xem unit_basis và ô gốc. Không tính quy đổi"
+    },
+    {
+      "field": "unit_basis",
+      "type": "string",
+      "description": "Cột của đơn vị tra cứu",
+      "nullable": false,
+      "derivation": "Theo nguồn có dữ liệu",
+      "source": "Appendix I + hierarchy",
+      "example": "VI",
+      "constraints": "VI hoặc EN"
+    },
+    {
+      "field": "hs_edition",
+      "type": "string",
+      "description": "Phiên bản HS",
+      "nullable": false,
+      "derivation": "Phụ lục II và hồ sơ tham chiếu",
+      "source": "Appendix I + hierarchy",
+      "example": "HS 2022",
+      "constraints": "HS 2022"
+    },
+    {
+      "field": "ahtn_edition",
+      "type": "string",
+      "description": "Phiên bản AHTN",
+      "nullable": false,
+      "derivation": "Phụ lục I",
+      "source": "Appendix I + hierarchy",
+      "example": "AHTN 2022",
+      "constraints": "AHTN 2022"
+    },
+    {
+      "field": "is_active",
+      "type": "bool",
+      "description": "Thuộc tập tham chiếu tại ngày chốt",
+      "nullable": false,
+      "derivation": "So với mốc phiên bản và kỳ nghiên cứu",
+      "source": "TT31 + TT72",
+      "example": true,
+      "constraints": "Không khẳng định hiệu lực tương lai"
+    },
+    {
+      "field": "unit_vi",
+      "type": "string",
+      "description": "Đơn vị tiếng Việt",
+      "nullable": true,
+      "derivation": "Cột tương ứng, chuẩn Unicode và khoảng trắng",
+      "source": "Appendix I + hierarchy",
+      "example": "kg/con",
+      "constraints": "Không tự sửa ký hiệu"
+    },
+    {
+      "field": "unit_en",
+      "type": "string",
+      "description": "Đơn vị tiếng Anh",
+      "nullable": false,
+      "derivation": "Cột tương ứng, chuẩn Unicode và khoảng trắng",
+      "source": "Appendix I + hierarchy",
+      "example": "kg/unit",
+      "constraints": "Không tự sửa ký hiệu"
+    },
+    {
+      "field": "nomenclature_version",
+      "type": "string",
+      "description": "Phiên bản pháp lý của danh mục",
+      "nullable": false,
+      "derivation": "Khóa nội bộ gắn TT31",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022",
+      "constraints": "VN-TT31-2022"
+    },
+    {
+      "field": "translation_type",
+      "type": "string",
+      "description": "Nguồn gốc cột tiếng Anh",
+      "nullable": false,
+      "derivation": "Cột English trong chính phụ lục",
+      "source": "Appendix I + hierarchy",
+      "example": "OFFICIAL",
+      "constraints": "OFFICIAL, không dịch máy"
+    },
+    {
+      "field": "translation_source",
+      "type": "string",
+      "description": "Căn cứ tiếng Anh",
+      "nullable": false,
+      "derivation": "Cùng dòng của bản DOC",
+      "source": "Appendix I + hierarchy",
+      "example": "GAZ-41004",
+      "constraints": "Bằng source_id"
+    },
+    {
+      "field": "translation_version",
+      "type": "string",
+      "description": "Kỳ ngôn ngữ Anh",
+      "nullable": false,
+      "derivation": "Cùng kỳ danh mục",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022",
+      "constraints": "VN-TT31-2022"
+    },
+    {
+      "field": "translation_status",
+      "type": "string",
+      "description": "Kiểm tra cặp song ngữ",
+      "nullable": false,
+      "derivation": "Đối chiếu cấu trúc dòng",
+      "source": "Appendix I + hierarchy",
+      "example": "BILINGUAL_ANNEX",
+      "constraints": "BILINGUAL_ANNEX, chưa thẩm định từ ngữ độc lập"
+    },
+    {
+      "field": "effective_from",
+      "type": "date",
+      "description": "Ngày bắt đầu áp dụng",
+      "nullable": false,
+      "derivation": "TT31 và ngưng hiệu lực TT72",
+      "source": "TT31 + TT72",
+      "example": "2022-12-30",
+      "constraints": "2022-12-30"
+    },
+    {
+      "field": "effective_to",
+      "type": "date",
+      "description": "Ngày áp dụng cuối cùng nếu đã biết",
+      "nullable": true,
+      "derivation": "Văn bản thay thế có hiệu lực",
+      "source": "TT31 + TT72",
+      "example": null,
+      "constraints": "Trống khi chưa rõ. Không trước ngày bắt đầu"
+    },
+    {
+      "field": "source_id",
+      "type": "string",
+      "description": "Mã tệp nguồn",
+      "nullable": false,
+      "derivation": "Danh sách tệp có dấu kiểm tra",
+      "source": "Appendix I + hierarchy",
+      "example": "GAZ-41004",
+      "constraints": "Khóa sources"
+    },
+    {
+      "field": "source_location",
+      "type": "string",
+      "description": "Vị trí dữ liệu",
+      "nullable": false,
+      "derivation": "Số đoạn Word tính từ 1, ngăn bằng hai ký tự BEL",
+      "source": "Appendix I + hierarchy",
+      "example": "Word segment 36–36",
+      "constraints": "Đoạn hoặc khoảng gồm cả hai đầu"
+    },
+    {
+      "field": "source_order",
+      "type": "int64",
+      "description": "Thứ tự nút trong Phụ lục I",
+      "nullable": false,
+      "derivation": "Thứ tự phát hành rồi thứ tự đoạn",
+      "source": "Appendix I + hierarchy",
+      "example": 5,
+      "constraints": "Số nguyên dương, duy nhất trong cây"
+    },
+    {
+      "field": "pdf_id",
+      "type": "string",
+      "description": "Bản PDF cùng kỳ Công báo",
+      "nullable": false,
+      "derivation": "Ghép cặp theo kỳ",
+      "source": "Appendix I + hierarchy",
+      "example": "GAZ-41003",
+      "constraints": "Khóa sources"
+    },
+    {
+      "field": "pdf_page",
+      "type": "int64",
+      "description": "Trang PDF có mã dòng",
+      "nullable": false,
+      "derivation": "Đối chiếu cột mã phía Việt",
+      "source": "Appendix I + hierarchy",
+      "example": 4,
+      "constraints": "Từ 1, trong số trang tệp"
+    },
+    {
+      "field": "verification_status",
+      "type": "string",
+      "description": "Tình trạng kiểm tra",
+      "nullable": false,
+      "derivation": "Kiểm tra trích xuất và mã",
+      "source": "Appendix I + hierarchy",
+      "example": "DUAL_CODE_CHECKED",
+      "constraints": "DUAL_CODE_CHECKED, SOURCE_TRANSCRIBED hoặc LOCATOR_ONLY"
+    }
+  ],
+  "hierarchy": [
+    {
+      "field": "node_id",
+      "type": "string",
+      "description": "Nút trong cây in gốc",
+      "nullable": false,
+      "derivation": "Phiên bản + mã, nhãn La Mã hoặc số thứ tự nhóm trong nút cha",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022:SI",
+      "constraints": "Tra cứu trong hierarchy. Quy tắc toàn cục không có nút"
+    },
+    {
+      "field": "parent_node_id",
+      "type": "string",
+      "description": "Nút cha trực tiếp",
+      "nullable": true,
+      "derivation": "Tiêu đề và ngăn xếp độ sâu gạch ngang",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022:SI",
+      "constraints": "Cha có trước, khác chính nó. Gốc để trống"
+    },
+    {
+      "field": "hierarchy_depth",
+      "type": "int64",
+      "description": "Số cạnh từ nút phần",
+      "nullable": false,
+      "derivation": "Dài đường dẫn trừ 1",
+      "source": "Appendix I + hierarchy",
+      "example": 0,
+      "constraints": "Gốc bằng 0, con bằng cha + 1"
+    },
+    {
+      "field": "node_type",
+      "type": "string",
+      "description": "Kiểu nút in",
+      "nullable": false,
+      "derivation": "Vị trí, nhãn, độ dài mã",
+      "source": "Appendix I + hierarchy",
+      "example": "section",
+      "constraints": "section, chapter, reserved, subchapter, heading, subheading, group, line"
+    },
+    {
+      "field": "subchapter_label",
+      "type": "string",
+      "description": "Số phân chương trong chương",
+      "nullable": true,
+      "derivation": "Nhãn PHÂN CHƯƠNG",
+      "source": "Appendix I + hierarchy",
+      "example": "I",
+      "constraints": "La Mã, chỉ tại subchapter"
+    },
+    {
+      "field": "hs_code",
+      "type": "string",
+      "description": "Mã hàng chuẩn hóa",
+      "nullable": true,
+      "derivation": "Giữ chữ số, bỏ dấu phân cách",
+      "source": "Appendix I + hierarchy",
+      "example": "01",
+      "constraints": "Chuỗi ASCII 8 số ở hs_codes, 2/4/6/8 tại nút có mã"
+    },
+    {
+      "field": "section_id",
+      "type": "string",
+      "description": "Phần của danh mục",
+      "nullable": false,
+      "derivation": "Tiêu đề phần",
+      "source": "Appendix I + hierarchy",
+      "example": "I",
+      "constraints": "Số La Mã I–XXI"
+    },
+    {
+      "field": "description_vi",
+      "type": "string",
+      "description": "Mô tả nguyên nghĩa tiếng Việt",
+      "nullable": false,
+      "derivation": "Từ ô gốc, bỏ gạch phân cấp và chuẩn NFC",
+      "source": "Appendix I + hierarchy",
+      "example": "ĐỘNG VẬT SỐNG; CÁC SẢN PHẨM TỪ ĐỘNG VẬT",
+      "constraints": "Giữ ngoại lệ, ngưỡng và dấu SEN"
+    },
+    {
+      "field": "description_en",
+      "type": "string",
+      "description": "Mô tả nguyên nghĩa tiếng Anh",
+      "nullable": false,
+      "derivation": "Từ ô gốc, bỏ gạch phân cấp và chuẩn NFC",
+      "source": "Appendix I + hierarchy",
+      "example": "LIVE ANIMALS; ANIMAL PRODUCTS",
+      "constraints": "Giữ ngoại lệ, ngưỡng và dấu SEN"
+    },
+    {
+      "field": "dash_depth",
+      "type": "int64",
+      "description": "Số gạch ngang đầu mô tả",
+      "nullable": false,
+      "derivation": "Đếm dấu trước chữ đầu tiên",
+      "source": "Appendix I + hierarchy",
+      "example": 0,
+      "constraints": "Khớp hai cột ngôn ngữ"
+    },
+    {
+      "field": "unit_vi",
+      "type": "string",
+      "description": "Đơn vị tiếng Việt",
+      "nullable": true,
+      "derivation": "Cột tương ứng, chuẩn Unicode và khoảng trắng",
+      "source": "Appendix I + hierarchy",
+      "example": "kg/con",
+      "constraints": "Không tự sửa ký hiệu"
+    },
+    {
+      "field": "unit_en",
+      "type": "string",
+      "description": "Đơn vị tiếng Anh",
+      "nullable": true,
+      "derivation": "Cột tương ứng, chuẩn Unicode và khoảng trắng",
+      "source": "Appendix I + hierarchy",
+      "example": "kg/unit",
+      "constraints": "Không tự sửa ký hiệu"
+    },
+    {
+      "field": "source_id",
+      "type": "string",
+      "description": "Mã tệp nguồn",
+      "nullable": false,
+      "derivation": "Danh sách tệp có dấu kiểm tra",
+      "source": "Appendix I + hierarchy",
+      "example": "GAZ-41004",
+      "constraints": "Khóa sources"
+    },
+    {
+      "field": "source_location",
+      "type": "string",
+      "description": "Vị trí dữ liệu",
+      "nullable": false,
+      "derivation": "Số đoạn Word tính từ 1, ngăn bằng hai ký tự BEL",
+      "source": "Appendix I + hierarchy",
+      "example": "Word segment 3–6",
+      "constraints": "Đoạn hoặc khoảng gồm cả hai đầu"
+    },
+    {
+      "field": "source_order",
+      "type": "int64",
+      "description": "Thứ tự nút trong Phụ lục I",
+      "nullable": false,
+      "derivation": "Thứ tự phát hành rồi thứ tự đoạn",
+      "source": "Appendix I + hierarchy",
+      "example": 1,
+      "constraints": "Số nguyên dương, duy nhất trong cây"
+    },
+    {
+      "field": "pdf_id",
+      "type": "string",
+      "description": "Bản PDF cùng kỳ Công báo",
+      "nullable": false,
+      "derivation": "Ghép cặp theo kỳ",
+      "source": "Appendix I + hierarchy",
+      "example": "GAZ-41003",
+      "constraints": "Khóa sources"
+    },
+    {
+      "field": "pdf_page",
+      "type": "int64",
+      "description": "Trang PDF có mã dòng",
+      "nullable": true,
+      "derivation": "Đối chiếu cột mã phía Việt",
+      "source": "Appendix I + hierarchy",
+      "example": 4,
+      "constraints": "Từ 1, trong số trang tệp"
+    },
+    {
+      "field": "nomenclature_version",
+      "type": "string",
+      "description": "Phiên bản pháp lý của danh mục",
+      "nullable": false,
+      "derivation": "Khóa nội bộ gắn TT31",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022",
+      "constraints": "VN-TT31-2022"
+    },
+    {
+      "field": "translation_type",
+      "type": "string",
+      "description": "Nguồn gốc cột tiếng Anh",
+      "nullable": false,
+      "derivation": "Cột English trong chính phụ lục",
+      "source": "Appendix I + hierarchy",
+      "example": "OFFICIAL",
+      "constraints": "OFFICIAL, không dịch máy"
+    },
+    {
+      "field": "translation_source",
+      "type": "string",
+      "description": "Căn cứ tiếng Anh",
+      "nullable": false,
+      "derivation": "Cùng dòng của bản DOC",
+      "source": "Appendix I + hierarchy",
+      "example": "GAZ-41004",
+      "constraints": "Bằng source_id"
+    },
+    {
+      "field": "translation_version",
+      "type": "string",
+      "description": "Kỳ ngôn ngữ Anh",
+      "nullable": false,
+      "derivation": "Cùng kỳ danh mục",
+      "source": "Appendix I + hierarchy",
+      "example": "VN-TT31-2022",
+      "constraints": "VN-TT31-2022"
+    },
+    {
+      "field": "translation_status",
+      "type": "string",
+      "description": "Kiểm tra cặp song ngữ",
+      "nullable": false,
+      "derivation": "Đối chiếu cấu trúc dòng",
+      "source": "Appendix I + hierarchy",
+      "example": "BILINGUAL_ANNEX",
+      "constraints": "BILINGUAL_ANNEX, chưa thẩm định từ ngữ độc lập"
+    },
+    {
+      "field": "verification_status",
+      "type": "string",
+      "description": "Tình trạng kiểm tra",
+      "nullable": false,
+      "derivation": "Kiểm tra trích xuất và mã",
+      "source": "Appendix I + hierarchy",
+      "example": "SOURCE_TRANSCRIBED",
+      "constraints": "DUAL_CODE_CHECKED, SOURCE_TRANSCRIBED hoặc LOCATOR_ONLY"
+    },
+    {
+      "field": "effective_from",
+      "type": "date",
+      "description": "Ngày bắt đầu áp dụng",
+      "nullable": false,
+      "derivation": "TT31 và ngưng hiệu lực TT72",
+      "source": "TT31 + TT72",
+      "example": "2022-12-30",
+      "constraints": "2022-12-30"
+    },
+    {
+      "field": "effective_to",
+      "type": "date",
+      "description": "Ngày áp dụng cuối cùng nếu đã biết",
+      "nullable": true,
+      "derivation": "Văn bản thay thế có hiệu lực",
+      "source": "TT31 + TT72",
+      "example": null,
+      "constraints": "Trống khi chưa rõ. Không trước ngày bắt đầu"
+    }
+  ],
+  "notes": [
+    {
+      "field": "note_id",
+      "type": "string",
+      "description": "Mã khối chú giải hoặc quy tắc",
+      "nullable": false,
+      "derivation": "Phiên bản + phạm vi + loại + số",
+      "source": "Appendix I/II",
+      "example": "VN-TT31-2022:VN-TT31-2022:SI:section_notes:0",
+      "constraints": "Duy nhất"
+    },
+    {
+      "field": "node_id",
+      "type": "string",
+      "description": "Nút trong cây in gốc",
+      "nullable": true,
+      "derivation": "Phiên bản + mã, nhãn La Mã hoặc số thứ tự nhóm trong nút cha",
+      "source": "Appendix I/II",
+      "example": "VN-TT31-2022:SI",
+      "constraints": "Tra cứu trong hierarchy. Quy tắc toàn cục không có nút"
+    },
+    {
+      "field": "note_type",
+      "type": "string",
+      "description": "Phạm vi chỉ mục",
+      "nullable": false,
+      "derivation": "Tiêu đề chú giải hoặc quy tắc",
+      "source": "Appendix I/II",
+      "example": "section_notes",
+      "constraints": "section_notes, chapter_notes, subheading_notes, general_rule"
+    },
+    {
+      "field": "note_number",
+      "type": "string",
+      "description": "Số quy tắc tổng quát",
+      "nullable": true,
+      "derivation": "Phụ lục II",
+      "source": "Appendix I/II",
+      "example": "1",
+      "constraints": "1–6, để trống cho khối chú giải"
+    },
+    {
+      "field": "source_id",
+      "type": "string",
+      "description": "Mã tệp nguồn",
+      "nullable": false,
+      "derivation": "Danh sách tệp có dấu kiểm tra",
+      "source": "Appendix I/II",
+      "example": "GAZ-41004",
+      "constraints": "Khóa sources"
+    },
+    {
+      "field": "source_location",
+      "type": "string",
+      "description": "Vị trí dữ liệu",
+      "nullable": false,
+      "derivation": "Số đoạn Word tính từ 1, ngăn bằng hai ký tự BEL",
+      "source": "Appendix I/II",
+      "example": "Word segment 9",
+      "constraints": "Đoạn hoặc khoảng gồm cả hai đầu"
+    },
+    {
+      "field": "nomenclature_version",
+      "type": "string",
+      "description": "Phiên bản pháp lý của danh mục",
+      "nullable": false,
+      "derivation": "Khóa nội bộ gắn TT31",
+      "source": "Appendix I/II",
+      "example": "VN-TT31-2022",
+      "constraints": "VN-TT31-2022"
+    },
+    {
+      "field": "effective_from",
+      "type": "date",
+      "description": "Ngày bắt đầu áp dụng",
+      "nullable": false,
+      "derivation": "TT31 và ngưng hiệu lực TT72",
+      "source": "TT31 + TT72",
+      "example": "2022-12-30",
+      "constraints": "2022-12-30"
+    },
+    {
+      "field": "effective_to",
+      "type": "date",
+      "description": "Ngày áp dụng cuối cùng nếu đã biết",
+      "nullable": true,
+      "derivation": "Văn bản thay thế có hiệu lực",
+      "source": "TT31 + TT72",
+      "example": null,
+      "constraints": "Trống khi chưa rõ. Không trước ngày bắt đầu"
+    },
+    {
+      "field": "verification_status",
+      "type": "string",
+      "description": "Tình trạng kiểm tra",
+      "nullable": false,
+      "derivation": "Kiểm tra trích xuất và mã",
+      "source": "Appendix I/II",
+      "example": "LOCATOR_ONLY",
+      "constraints": "DUAL_CODE_CHECKED, SOURCE_TRANSCRIBED hoặc LOCATOR_ONLY"
+    },
+    {
+      "field": "block_sha256",
+      "type": "string",
+      "description": "Dấu kiểm tra đoạn nguồn",
+      "nullable": false,
+      "derivation": "SHA-256 khối Word UTF-8 bao gồm định dạng",
+      "source": "Appendix I/II",
+      "example": "59eb78fd4b72456390a9bc306f343bed07655ac80e463caf2141c8714888d3cb",
+      "constraints": "64 ký tự hex. Thay đổi chưa chứng minh đổi nghĩa"
+    }
+  ],
+  "sources": [
+    {
+      "field": "source_id",
+      "type": "string",
+      "description": "Mã tệp nguồn",
+      "nullable": false,
+      "derivation": "Danh sách tệp có dấu kiểm tra",
+      "source": "Source manifest",
+      "example": "GAZ-41003",
+      "constraints": "Khóa sources"
+    },
+    {
+      "field": "source_title",
+      "type": "string",
+      "description": "Kỳ Công báo hoặc tên nguồn đối chiếu",
+      "nullable": false,
+      "derivation": "Hồ sơ nguồn",
+      "source": "Source manifest",
+      "example": "2022_523 + 524_31-2022-TT-BTC",
+      "constraints": "Không trống"
+    },
+    {
+      "field": "url",
+      "type": "string",
+      "description": "Đường dẫn tải công khai",
+      "nullable": false,
+      "derivation": "Manifest nguồn",
+      "source": "Source manifest",
+      "example": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41003-1-2022523-52431-2022-tt-btc.pdf",
+      "constraints": "HTTPS"
+    },
+    {
+      "field": "source_version",
+      "type": "string",
+      "description": "Kỳ của tệp",
+      "nullable": false,
+      "derivation": "Phiên bản hoặc ngày ghi trên bảng",
+      "source": "Source manifest",
+      "example": "TT31-2022",
+      "constraints": "Không phải ngày hiệu lực"
+    },
+    {
+      "field": "published",
+      "type": "date",
+      "description": "Ngày đăng Công báo đã đối chiếu",
+      "nullable": true,
+      "derivation": "Mục công bố",
+      "source": "Source manifest",
+      "example": "2022-07-08",
+      "constraints": "Để trống nếu chưa xác minh"
+    },
+    {
+      "field": "sha256",
+      "type": "string",
+      "description": "Dấu kiểm tra tệp gốc",
+      "nullable": false,
+      "derivation": "SHA-256 trên tệp nhị phân",
+      "source": "Source manifest",
+      "example": "3b84ea8100eeaf914ccd3b64a96b5669fc3b4a344b08caa14cb69a762179586e",
+      "constraints": "64 ký tự hex"
+    },
+    {
+      "field": "downloaded_at",
+      "type": "string",
+      "description": "Thời điểm ghi nhận tệp gốc",
+      "nullable": false,
+      "derivation": "UTC theo bản lưu đầu tiên",
+      "source": "Source manifest",
+      "example": "2026-12-20T02:50:41.699526+00:00",
+      "constraints": "ISO 8601 có múi giờ"
+    },
+    {
+      "field": "role",
+      "type": "string",
+      "description": "Cách dùng nguồn",
+      "nullable": false,
+      "derivation": "Theo loại tài liệu",
+      "source": "Source manifest",
+      "example": "PDF_EVIDENCE",
+      "constraints": "ANNEX_TEXT, PDF_EVIDENCE, CONTROL_ONLY, EFFECTIVE_DATE"
+    }
+  ]
+}

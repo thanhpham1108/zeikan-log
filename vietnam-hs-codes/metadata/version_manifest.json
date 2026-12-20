@@ -1,0 +1,231 @@
+{
+  "dataset_release": "1.0.0",
+  "pipeline": "1.0.0",
+  "retrieval_experiment": {
+    "version": "1.1.0",
+    "inputs": {
+      "scripts/search_index.py": "eee516e733c9d987f2f4e07b72713bee47d82b123e58f29333f711e12ad4acad",
+      "scripts/retrieval.py": "0b895003f2250c8936d61e9a7eb885b59c9f3ed7f570ccdcada7375200e87996",
+      "scripts/retrieval_queries.json": "02b8a0ba2896dbd630ee9deaca6d20816803af33e4bb89e7ecbcdef78fd35a61"
+    }
+  },
+  "nomenclature": "VN-TT31-2022",
+  "hs": "HS 2022",
+  "ahtn": "AHTN 2022",
+  "effective_from": "2022-12-30",
+  "effective_to": null,
+  "as_of": "2026-12-20",
+  "translation": "Official bilingual Annex I VN-TT31-2022",
+  "source_versions": {
+    "GAZ-41003": {
+      "version": "TT31-2022",
+      "sha256": "3b84ea8100eeaf914ccd3b64a96b5669fc3b4a344b08caa14cb69a762179586e"
+    },
+    "GAZ-41004": {
+      "version": "TT31-2022",
+      "sha256": "156c505676a7825670c98559e9f1fbb00e1487f2f13a69ce77134740a88c2e1b"
+    },
+    "GAZ-41006": {
+      "version": "TT31-2022",
+      "sha256": "a000bacae10e68cfd7664a31e1cd69db1089bc8287e01298920adee2832427d6"
+    },
+    "GAZ-41007": {
+      "version": "TT31-2022",
+      "sha256": "313cc0f3126c7b483567b8bc54e127acba8a6230ae536d138dbc14446cb26b41"
+    },
+    "GAZ-41009": {
+      "version": "TT31-2022",
+      "sha256": "b1e02c025442b48636b1964bf1618c16414d1b4e834e81d1f36ed33364fbb4da"
+    },
+    "GAZ-41010": {
+      "version": "TT31-2022",
+      "sha256": "7dfd2d5bcf710e7237b4d0291fd569dfc32faf616fcbb29a3aba5cdbd5aa0d72"
+    },
+    "GAZ-41012": {
+      "version": "TT31-2022",
+      "sha256": "a8274bfa21dc05fa58ffde7d4e6b98f4c8acd0152dcb7ee0ce6b1ca2a87b91b1"
+    },
+    "GAZ-41013": {
+      "version": "TT31-2022",
+      "sha256": "c46a5fb7a79911f76876fc34a3011613871a9ff0098b096cc1495e5debf6664a"
+    },
+    "GAZ-41015": {
+      "version": "TT31-2022",
+      "sha256": "5319a91b6b53bd269e196fc9eeb2186625654222fcfab611824e1c8178f0df75"
+    },
+    "GAZ-41016": {
+      "version": "TT31-2022",
+      "sha256": "4a8db06cb5896956f26969580ed65dfef27b31b3c5f6158aa3f961e0bc3415db"
+    },
+    "GAZ-41018": {
+      "version": "TT31-2022",
+      "sha256": "957374921980039db14d0593c24629931335992a4f8b124737f10c7efce1573c"
+    },
+    "GAZ-41019": {
+      "version": "TT31-2022",
+      "sha256": "abd7d4cb9bc072bc1978192bb4bac793cd1f3bf8c4bac6d932dfe7574d2c6265"
+    },
+    "GAZ-41021": {
+      "version": "TT31-2022",
+      "sha256": "d674f428fe651227730c7d7c42029e9ce6c24fdb5c4f39a03d3f4b61728fadae"
+    },
+    "GAZ-41022": {
+      "version": "TT31-2022",
+      "sha256": "ce6525b864b523a57c47629970aaaf14d4b53b5bc31ffb078bbbbfbf3495ad39"
+    },
+    "GAZ-41024": {
+      "version": "TT31-2022",
+      "sha256": "86435e987fab3ecf3263692071e317d82cd19371963965d79f0373eda18d717b"
+    },
+    "GAZ-41025": {
+      "version": "TT31-2022",
+      "sha256": "e5ee57cacb7d636478c18e73170116c5906c600d11e9241fe44e758f86664afb"
+    },
+    "GAZ-41027": {
+      "version": "TT31-2022",
+      "sha256": "e719eaf8dbfafc5bf826cf9031875a9fb4206288182dba06e64b855d0974935b"
+    },
+    "GAZ-41028": {
+      "version": "TT31-2022",
+      "sha256": "9490da32ef0e5c1f0dd0912aad6540a4330c17234a0dec2b4fc6d0e8cf495410"
+    },
+    "GAZ-41030": {
+      "version": "TT31-2022",
+      "sha256": "e26f166f1db2c8cac4d17a20fbc148ad431480be7327d52416b860557402bac1"
+    },
+    "GAZ-41031": {
+      "version": "TT31-2022",
+      "sha256": "7390eab563f1dc47a5aec7197d636f1fc3b14f37d264875e4cf488650266db16"
+    },
+    "GAZ-41035": {
+      "version": "TT31-2022",
+      "sha256": "278524bab9d7a1a622a05f2ac5626bf4448bf3c53c105e677fee216ca4a1528a"
+    },
+    "GAZ-41036": {
+      "version": "TT31-2022",
+      "sha256": "eb6bfe32a9cf38559eef38560abf5c0aee68beff70ebb4af1a27c94c8ebd8f67"
+    },
+    "GAZ-41038": {
+      "version": "TT31-2022",
+      "sha256": "246e97991276848114f81c0a9d79551ad3a78ec33ee6fa0b5f6f57e3084dab1c"
+    },
+    "GAZ-41039": {
+      "version": "TT31-2022",
+      "sha256": "6dcc6b1709173f21addb19c9b08f595503087691525620f926bbc4149bc5db95"
+    },
+    "GAZ-41041": {
+      "version": "TT31-2022",
+      "sha256": "992cf12a974cdb673f1accef6169274928c19a05da9c4e6b035f47bb6a2ea09a"
+    },
+    "GAZ-41042": {
+      "version": "TT31-2022",
+      "sha256": "ccf8748d60bcf883ff9d8c6672a30c975ecde2c38b7d0b4dc0fc4b309635db5c"
+    },
+    "GAZ-41044": {
+      "version": "TT31-2022",
+      "sha256": "4d2a30ed6e77d08c5805552b0b3b286b36854940d94b04ac8db5d5e10d881f23"
+    },
+    "GAZ-41045": {
+      "version": "TT31-2022",
+      "sha256": "9120f8a7551357bca7eb7fdbeae39885c188a0e462e9d0953a7265a4ad07f39a"
+    },
+    "GAZ-41047": {
+      "version": "TT31-2022",
+      "sha256": "22478ef571331d284fb1484adaa468562185a8643cd47808e7f807b30e8d4d25"
+    },
+    "GAZ-41048": {
+      "version": "TT31-2022",
+      "sha256": "672eef12b728a03744543b5a463bfc48f9087e942f0c37cfa7c65964ae8dddfe"
+    },
+    "GAZ-41050": {
+      "version": "TT31-2022",
+      "sha256": "7eb6dfe9252f66c897566b83813549e8501f3d46eac7f0ad83df53777c580e08"
+    },
+    "GAZ-41051": {
+      "version": "TT31-2022",
+      "sha256": "25ac9fe3babdb85d18f7ea274a73353efd97631c0b909828cee7cc864ac56a56"
+    },
+    "GAZ-41053": {
+      "version": "TT31-2022",
+      "sha256": "2f3391876249b0100ffc08fe4f53a7376252298aeb19eb34147d453d75800b5e"
+    },
+    "GAZ-41054": {
+      "version": "TT31-2022",
+      "sha256": "023db24c444ecdf5cbb5d7cbc54b5805c6312e9f69844fd0681c7869d3995012"
+    },
+    "GAZ-41056": {
+      "version": "TT31-2022",
+      "sha256": "2c00a1c183113a85a152c0f182a290cc11ce36b29fb85ab704f4e0640fbccb2b"
+    },
+    "GAZ-41057": {
+      "version": "TT31-2022",
+      "sha256": "40e64ac024adb95ee887fbcabf9080e077b3362df7cbc04122d1a1d1a35aaf06"
+    },
+    "TT72": {
+      "version": "TT72-2022",
+      "sha256": "04abb3a6292f1c6719d8e258167401e927222d3b4398b71b147fa9d88bed001b"
+    },
+    "HG01": {
+      "version": "2026-01-07",
+      "sha256": "33303fdd331bdcf5fdd088b6429b7e2a69370a451914891c3fa7b220feec5280"
+    },
+    "HG04": {
+      "version": "2026-04-05",
+      "sha256": "2b55f20eed3f913ed4952a339f19629edbc50aab5efab4913f0012edeed0418f"
+    }
+  },
+  "dependencies": [
+    "anyio==4.16.0",
+    "click==8.5.1",
+    "datasets==5.2.0",
+    "dill==0.4.1",
+    "et-xmlfile==2.0.0",
+    "filelock==4.7.0",
+    "fsspec==2026.9.0",
+    "h11==0.16.0",
+    "hf-xet==1.8.2",
+    "httpcore2==2.18.1",
+    "httpx2==2.18.1",
+    "huggingface-hub==2.8.0",
+    "idna==3.22",
+    "iniconfig==2.3.1",
+    "multiprocess==0.70.19",
+    "numpy==2.5.5",
+    "olefile==0.47",
+    "openpyxl==3.1.5",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "pluggy==1.7.0",
+    "pyarrow==26.0.1",
+    "pygments==2.21.0",
+    "pymupdf==1.28.2",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "pyyaml==6.0.5",
+    "tqdm==4.70.2",
+    "truststore==0.10.5",
+    "typing-extensions==4.16.0",
+    "tzdata==2026.6",
+    "xxhash==4.1.0"
+  ],
+  "python": "3.12.14",
+  "seed": null,
+  "outputs": {
+    "data/processed/hierarchy.parquet": "0602bbc89121ce8bc7713160b5ad3d79e32d76f782504e289042775ada173b44",
+    "data/processed/hs_codes.parquet": "db3c6d026987006068748f17d9bc4ed3e45e1eecec11ba165c4e2b6407026a41",
+    "data/processed/notes.parquet": "38244428b66a0eb02c6d4b2602e790d67bdd93a78479d947057de246c67daee6",
+    "data/processed/sources.parquet": "efb331b84ee8819c9d87701370a2c19b4c8ff3f081fac08ad12b83a60a1178f8",
+    "exports/csv/hierarchy.csv": "080766cb6e6c4d0b6fc4684d0660418d9a13724be4e52bd3592e240f2110255d",
+    "exports/csv/hs_codes.csv": "a887ef19ac2a07b670034e8ba48c9339a3db3cc1e2a7eda433889950fd0941c7",
+    "exports/csv/notes.csv": "4029bbcbbff3fb010bbf47afd49c904b517ed711f90325d9ef20e48f8945264a",
+    "exports/csv/sources.csv": "254bf1ee6685c7877bc4c5dfaaeaaa646310c8399d07e81a46802eb3f6d4da9d",
+    "exports/jsonl/hierarchy.jsonl": "eb22a803fe32ba70bfe1bf90c49552436519e2f5a88c83008cf87752c9c3a10e",
+    "exports/jsonl/hs_codes.jsonl": "40a920198dac01bd42c3575fc9cfc4dc7a369ec701844354b1e0fb3823f2ff47",
+    "exports/jsonl/notes.jsonl": "acabfa918bec72bb1c5c00015f864e5e81e8bf410a81cb624b4a33b8bcf89ae8",
+    "exports/jsonl/sources.jsonl": "16db46c82d99264ebb58110e6b34457d7ebbe75303a89e3fee165e4320e24ecb",
+    "exports/parquet/hierarchy.parquet": "0602bbc89121ce8bc7713160b5ad3d79e32d76f782504e289042775ada173b44",
+    "exports/parquet/hs_codes.parquet": "db3c6d026987006068748f17d9bc4ed3e45e1eecec11ba165c4e2b6407026a41",
+    "exports/parquet/notes.parquet": "38244428b66a0eb02c6d4b2602e790d67bdd93a78479d947057de246c67daee6",
+    "exports/parquet/sources.parquet": "efb331b84ee8819c9d87701370a2c19b4c8ff3f081fac08ad12b83a60a1178f8"
+  }
+}

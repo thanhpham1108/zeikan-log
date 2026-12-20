@@ -1,0 +1,24 @@
+source_id,segment,event,detail
+GAZ-41007,902,empty_cell_rejoin,"Join next segment. Check parallel code, unit and PDF."
+GAZ-41019,9,continued_subchapter,39 I
+GAZ-41019,683,empty_cell_rejoin,"Join next segment. Check parallel code, unit and PDF."
+GAZ-41019,768,empty_cell_rejoin,"Join next segment. Check parallel code, unit and PDF."
+GAZ-41022,9,continued_header,PHẦN IX
+GAZ-41025,382,empty_cell_rejoin,"Join next segment. Check parallel code, unit and PDF."
+GAZ-41039,9,continued_header,Chương 73
+GAZ-41045,9,continued_header,Chương 84
+GAZ-41048,9,continued_header,Chương 85
+GAZ-41010,1155,cell_separator_removed,II
+GAZ-41010,1203,cell_separator_removed,III
+GAZ-41010,1227,cell_separator_removed,IV
+GAZ-41010,1287,cell_separator_removed,V
+GAZ-41010,1455,cell_separator_removed,VI
+GAZ-41013,211,cell_separator_removed,II
+GAZ-41013,309,cell_separator_removed,V
+GAZ-41013,491,cell_separator_removed,IX
+GAZ-41025,9,cell_separator_removed,50
+GAZ-41025,382,vi_unit_blank,"53012100 · VI unit null in both national files. EN kg, HG01/HG04 kg. Use EN explicitly."
+GAZ-41031,554,cell_separator_removed,II
+GAZ-41031,1042,cell_separator_removed,II
+GAZ-41036,792,cell_separator_removed,III
+GAZ-41045,51,code_whitespace,84564020
