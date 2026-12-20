@@ -1,0 +1,614 @@
+{
+  "BCT08.23": {
+    "number": "08/2023/TT-BCT",
+    "snapshot": "5dbbe6b38a1a6e407f7ab44c72361d32e89d08071a4f4aaea23c9cdbd6f12a29"
+  },
+  "BCT11.22": {
+    "number": "11/2022/TT-BCT",
+    "snapshot": "69c617312bc07197ac959c6918d42e1edb7a1a65b6e98ccb054e56cb90ce48d0"
+  },
+  "BCT12.18": {
+    "number": "12/2018/TT-BCT",
+    "snapshot": "06cd6220317a6fee437f9176d767480ac7fe2e4a07ef99c3c71f691fb2d79e9d"
+  },
+  "BCT19.20": {
+    "number": "19/2020/TT-BCT",
+    "snapshot": "6b2a1eb1a179b9ecfee688a171198d111adad7d1871a94c213165c0ed54e5262"
+  },
+  "BCT22.16": {
+    "number": "22/2016/TT-BCT",
+    "snapshot": "d0d9dff0fdda8de131d934946d24d4f4616f2e8d54fdd112380e4fccdedf3889"
+  },
+  "BCT26.25": {
+    "number": "26/2025/TT-BCT",
+    "snapshot": "92ab63cbb4f67b6a773ee8b52eb0eb55395b0db784284d9d5959a46e999dfdb0"
+  },
+  "BCT26.26": {
+    "number": "26/2026/TT-BCT",
+    "snapshot": "335d75a6c09e3856fe6a3779f4f20582add69d725da1ea85eee0d52baa63abcc"
+  },
+  "BCT28.26": {
+    "number": "28/2026/TT-BCT",
+    "snapshot": "1687bcd1ad356628586cbc8f31d9e63fe3999cc98e8dd9f1d947786b2c33d78d"
+  },
+  "BCT33.26": {
+    "number": "33/2026/TT-BCT",
+    "snapshot": "9e17540c3e3435e1d62e757ac64b8dfae7f34b7a6d69d67f2f429912e35fea3d"
+  },
+  "BCT34.26": {
+    "number": "34/2026/TT-BCT",
+    "snapshot": "cc4d7fdaffd2553bbdbb9df3f77ba9d376c7419d7c30e1f8f3a7ee8ee0b3682d"
+  },
+  "BCT37.26": {
+    "number": "37/2026/TT-BCT",
+    "snapshot": "6be6c144f31e96e5c77c2e719b5f9bc0e12105c849b6491b4349a0dcc3dd2864"
+  },
+  "BCT48.26": {
+    "number": "48/2026/TT-BCT",
+    "snapshot": "31f99cd6dbb1c760ed5aa7770bd2facafcf513228acfa72a24e4574c8a4d7db5"
+  },
+  "BCT51.20": {
+    "number": "51/2020/TT-BCT",
+    "snapshot": "ec4d90c38237906379742eff9a3f29d601932b071fb6f7a74171b07d81336429"
+  },
+  "BCT52.25": {
+    "number": "52/2025/TT-BCT",
+    "snapshot": "be349e50187387afddaa65790b1650ae5282c0946f134e285550c47f3c2419fa"
+  },
+  "BCT61.25": {
+    "number": "61/2025/TT-BCT",
+    "snapshot": "e2392ee732146aa3aac70445611f6370c002f7636144bc81750adda404db4605"
+  },
+  "BCT78.26": {
+    "number": "78/2026/TT-BCT",
+    "snapshot": "f4b6b57eaee2d701a83afb0991e381a46831147fd604a2bf02129f501ebdfb0c"
+  },
+  "BCT80.26": {
+    "number": "80/2026/TT-BCT",
+    "snapshot": "9d5f8b06a963c6206a59c2a02c99517247685cdb9df90241dac171c521ce92bf"
+  },
+  "BGTVT54.24": {
+    "number": "54/2024/TT-BGTVT",
+    "snapshot": "d5194e98125d2efcd391d532c833975eae91450b3ad27ae58311ebd57685afb4"
+  },
+  "BKHCN14.26": {
+    "number": "14/2026/TT-BKHCN",
+    "snapshot": "f70c383f6e56d5b7c0308edeb65d674c8af4bd945429ff71f9c9193418255702"
+  },
+  "BKHCN26.25": {
+    "number": "26/2025/TT-BKHCN",
+    "snapshot": "31b9a0752e0ac719646b1c77b5bba6255300cdaadab016dbde1a4b32490d8c88"
+  },
+  "BKHCN36.26": {
+    "number": "36/2026/TT-BKHCN",
+    "snapshot": "7505d88f0eb64d5e5e4a89082fc90d3f1868140a9357c470797502135e7c096b"
+  },
+  "BKHCN56.26": {
+    "number": "56/2026/TT-BKHCN",
+    "snapshot": "44a7094af25c4fc584157535d37ecd3b902708ca1078010f719178fcecb6f70c"
+  },
+  "BKHCN63.26": {
+    "number": "63/2026/TT-BKHCN",
+    "snapshot": "7f19deff285e6f86e4579fd3c71876a7eb8355fa1b528cb7d30c453df1c594fd"
+  },
+  "BKHCN71.26": {
+    "number": "71/2026/TT-BKHCN",
+    "snapshot": "dba0cd164d71d799da96c5dc758dcb3ee007750de1e7970f1f22bdb38ad29fdb"
+  },
+  "BNNMT01.26": {
+    "number": "01/2026/TT-BNNMT",
+    "snapshot": "be49c52b234f43e35e04e7bf17e4825f493629d14a77111df9dbdb15de632a04"
+  },
+  "BNNMT03.26": {
+    "number": "03/2026/TT-BNNMT",
+    "snapshot": "744abfcdd7bb1c7b0afcd952beafda3af98b0eead1e3bd50e8983dd54496f4b7"
+  },
+  "BNNMT07.26": {
+    "number": "07/2026/TT-BNNMT",
+    "snapshot": "34a3b2583687f8226d4849acb8c22c385cacaa41622e4cec9a1c25c765f236dd"
+  },
+  "BNNMT22.26": {
+    "number": "22/2026/TT-BNNMT",
+    "snapshot": "5e44175b235c42a1aaca076c6deec3a0bf63755ac14a8dc8a727f38bf78dd4ef"
+  },
+  "BNNMT24.26": {
+    "number": "24/2026/TT-BNNMT",
+    "snapshot": "284e278dc44657bfa599779b2632f43c5e88d4d17db23056ad6736d3b2fa6dce"
+  },
+  "BNNMT27.26": {
+    "number": "27/2026/TT-BNNMT",
+    "snapshot": "2fa865f4089e56bfefa30d988a2393a0df35b2c5e4adcd6d1597cf181428f943"
+  },
+  "BNNMT28.26": {
+    "number": "28/2026/TT-BNNMT",
+    "snapshot": "76a344e34b64d9084acf5eb1d430a49048938baa56483441be25eead73221b02"
+  },
+  "BNNMT44.26": {
+    "number": "44/2026/TT-BNNMT",
+    "snapshot": "a3525c8d1f31f2972485af37445c51c14899c81c5cbb5f43c71999e8424f94b6"
+  },
+  "BNNMT52.26": {
+    "number": "52/2026/TT-BNNMT",
+    "snapshot": "d655b37b4cfc9e3086890a606abff7055b862c129e91eca1f4f55f2303b7b912"
+  },
+  "BNNMT63.26": {
+    "number": "63/2026/TT-BNNMT",
+    "snapshot": "147b6b966bccc4b70dab2a44b1c123536c0a274254ed724a3a7ddaeaaba12948"
+  },
+  "BNNMT75.25": {
+    "number": "75/2025/TT-BNNMT",
+    "snapshot": "4dc8563d6df4e0a2bf9e2ff7d8fb9675c587c1bb2a02b6531e1f75168bc7090b"
+  },
+  "BNNPTNT01.24": {
+    "number": "01/2024/TT-BNNPTNT",
+    "snapshot": "1da4fbe185f49c9ffceb1f6ba1f71a037e52b4044c6906b3f3c56b2dd1dc93eb"
+  },
+  "BNNPTNT14.24": {
+    "number": "14/2024/TT-BNNPTNT",
+    "snapshot": "9073db4148d48c318296c3de2e8077c82788c88513a36acccbcd7883e65aeb4e"
+  },
+  "BNNPTNT16.22": {
+    "number": "16/2022/TT-BNNPTNT",
+    "snapshot": "ea95a1ab4a095b0532ba591c0d2f3c342581e9ad04f82b7b4fdccdac1e4043a6"
+  },
+  "BNNPTNT18.24": {
+    "number": "18/2024/TT-BNNPTNT",
+    "snapshot": "9248255147e9581593f0af57aff0ef91615b903371b90b26c6f31c0ed18505fe"
+  },
+  "BNNPTNT22.23": {
+    "number": "22/2023/TT-BNNPTNT",
+    "snapshot": "9c660b2d39f64771d3c37decb45324042cc81b17b36022be12cf0c04483bb8f5"
+  },
+  "BNNPTNT33.14": {
+    "number": "33/2014/TT-BNNPTNT",
+    "snapshot": "55596f8559b3061b08bd847add962a3bf5d200fae29134f31e46733acf871388"
+  },
+  "BTC121.25": {
+    "number": "121/2025/TT-BTC",
+    "snapshot": "87141e002026f2edcae6750657b67679f4b483178a810de593e11b1fecac7e36"
+  },
+  "BTC124.26": {
+    "number": "124/2026/TT-BTC",
+    "snapshot": "dab24da624d41d2168a6f5c255ed9e1742d67e25f8e987dc23d19863a868ac3f"
+  },
+  "BTC142.26": {
+    "number": "142/2026/TT-BTC",
+    "snapshot": "d5fa3285ba0245f1d80f9b52baf7d1ece28450c88c5feb710d24db049cc4a0b3"
+  },
+  "BTC154.26": {
+    "number": "154/2026/TT-BTC",
+    "snapshot": "e188a7ff2642ef870f2c258391bc20958aff67da68396d0cb42d0026b3e94396"
+  },
+  "BTC176.26": {
+    "number": "176/2026/TT-BTC",
+    "snapshot": "2d9c316174db032f52c886374f1dd9a2cc4b85f4ac07b6301432dc0b4c06b99a"
+  },
+  "BTC31.22": {
+    "number": "31/2022/TT-BTC",
+    "snapshot": "0f782af41a31f17fe57544995247dff1bf0f1c4110d6512cfba37c96cc003daf"
+  },
+  "BTC33.23": {
+    "number": "33/2023/TT-BTC",
+    "snapshot": "bcbfd142ad9dac3c2d50853af7ab45d3c5c145c4dfca439441f9652ccb070104"
+  },
+  "BTC38.15": {
+    "number": "38/2015/TT-BTC",
+    "snapshot": "0fe679d1075b08a840c0ac0a89b707aa7edd01af628e903c00641cac0e5de9b3"
+  },
+  "BTC39.18": {
+    "number": "39/2018/TT-BTC",
+    "snapshot": "fdbcefa8dc5c9e299ac6f8238484161488dbd01bcd2f646fb03415eadeaf4d07"
+  },
+  "BTC72.22": {
+    "number": "72/2022/TT-BTC",
+    "snapshot": "b8b8fae06e8f0bf0b2168cb160f72b9fc4fd160a16c05c88dc214223543da745"
+  },
+  "BTC85.26": {
+    "number": "85/2026/TT-BTC",
+    "snapshot": "bbb20dec43b8a865291d06ad926fee00d449267c2e02081bd03d1be7d220d9b1"
+  },
+  "BTC86.26": {
+    "number": "86/2026/TT-BTC",
+    "snapshot": "f4a3dabb36cb8d276b37b0c836b8fa4f3a98112ba590e9db28d02ff9a6e4c821"
+  },
+  "BTC91.26": {
+    "number": "91/2026/TT-BTC",
+    "snapshot": "9cc8ff243a31abc033d645260b607ac457854e9e98ea823431432df7ccc9f868"
+  },
+  "BTNMT43.24": {
+    "number": "43/2024/TT-BTNMT",
+    "snapshot": "5d301013dd5a88fe6c0fcc37f6edf18af314f49c550d226372935e99ae7f9c1e"
+  },
+  "BTTTT11.18": {
+    "number": "11/2018/TT-BTTTT",
+    "snapshot": "aeefd4c502f15aca2e72878aa662c9a067e25bdefe7c2b132421d33f692726ef"
+  },
+  "BXD04.23": {
+    "number": "04/2023/TT-BXD",
+    "snapshot": "c3d04d6ed6b5442c5411592f45fdea415bee316e0104142717194e14a3de1243"
+  },
+  "BXD10.24": {
+    "number": "10/2024/TT-BXD",
+    "snapshot": "ba5741673ad4c2bb6b9415828ff1f4854d8dba71c5a5186c9cfbd53f98598b1c"
+  },
+  "BXD41.26": {
+    "number": "41/2026/TT-BXD",
+    "snapshot": "74e077ae08e706a3cf618dc7fab77463f39229aa58f52059db04a44d3c1f1667"
+  },
+  "BXD45.26": {
+    "number": "45/2026/TT-BXD",
+    "snapshot": "d2b2291ffe008493b2ecd4b15df63ece79c773bc268a16b11d21c3f3df60cde8"
+  },
+  "BXD49.26": {
+    "number": "49/2026/TT-BXD",
+    "snapshot": "d54a2054a9364aecc2321e09801687b166297a6ac798e905b0897399329eb9d7"
+  },
+  "BXD69.25": {
+    "number": "69/2025/TT-BXD",
+    "snapshot": "fc65e991f2c043202fff82adc11fb1be058c370e695f1b5a713787393bc02885"
+  },
+  "BXD71.25": {
+    "number": "71/2025/TT-BXD",
+    "snapshot": "373f6c63b1f6838cd01896158554028c12c779a84681eb20ab73bb0b597dfa72"
+  },
+  "BXD81.26": {
+    "number": "81/2026/TT-BXD",
+    "snapshot": "cf7f776b36f3212617942dea7299eac75ade461397702049a2c175608d989b57"
+  },
+  "BXD89.26": {
+    "number": "89/2026/TT-BXD",
+    "snapshot": "e202c9f3461e044e13451d9e717c6967d78d56e8458d712ad9c854e060fa6b23"
+  },
+  "BYT06.11": {
+    "number": "06/2011/TT-BYT",
+    "snapshot": "5a589d48cd3726cb8e865495c1b69da7d694942133f7960dd5495d14a6051662"
+  },
+  "BYT08.25": {
+    "number": "08/2025/TT-BYT",
+    "snapshot": "85e0ba668357ea8c864bd074f41279866ec3d5b995e6d5cfa628b774baf7fe12"
+  },
+  "BYT09.24": {
+    "number": "09/2024/TT-BYT",
+    "snapshot": "353ce6492b4d48ae2acbd6a8b59f240cc05889ef16fa9c00176fc563c58ef11a"
+  },
+  "BYT15.24": {
+    "number": "15/2024/TT-BYT",
+    "snapshot": "3ec32615ea1698e25a41e4592ffce313109d247a64656fc9dfb9b10c240694aa"
+  },
+  "BYT16.24": {
+    "number": "16/2024/TT-BYT",
+    "snapshot": "189ed4bf6cc98bd06b7a6b81206313953b9fa292288343ed76818adf375dfbd6"
+  },
+  "BYT19.24": {
+    "number": "19/2024/TT-BYT",
+    "snapshot": "fbc4b0fa775a721db69aedcb2063dd5832eee3e2e4ad4a7690c3eeceda0f28f0"
+  },
+  "BYT27.26": {
+    "number": "27/2026/TT-BYT",
+    "snapshot": "df236c9ef436d445280f3f454898debabf84e1e671b0c0f9596b13156e8bbd0d"
+  },
+  "BYT34.25": {
+    "number": "34/2025/TT-BYT",
+    "snapshot": "6a05fe90707353479878414e856f5f0c69e5a6ed704f6cb8bf823d43fda87d07"
+  },
+  "HNBCT138.26": {
+    "number": "138/2026/VBHN-TT-BCT",
+    "snapshot": "1c791343b99637d849184f309ba16ce80e3bc5b7b56d4f5407ce41fbf4b3bcab"
+  },
+  "HNBCT139.26": {
+    "number": "139/2026/VBHN-TT-BCT",
+    "snapshot": "20d157365d851dd0ac7228383175e894af061e19fa6d21cb7e7ad27581eaa590"
+  },
+  "HNBCT143": {
+    "number": "143/VBHN-TT-BCT",
+    "snapshot": "1e85062a94275594e2878efe56f6e5bebcf8e35921ae556392b97eacc9ea2b3c"
+  },
+  "HNBCT144.26": {
+    "number": "144/2026/VBHN-TT-BCT",
+    "snapshot": "f6229ea5861f1d4cb7aa18df7556482935848ef7c3fd1bd7fb7b332de6e03027"
+  },
+  "HNBCT145.26": {
+    "number": "145/2026/VBHN-TT-BCT",
+    "snapshot": "0cda9dab8807951490c6adb36bc0cddd4f1f0dfce5c0a824868507774a8df251"
+  },
+  "HNBCT73.26": {
+    "number": "73/2026/VBHN-TT-BCT",
+    "snapshot": "0145c52e043737fe0f8f1baef4d6aa29330ca2da8f9b798312de73d0f14ba8fc"
+  },
+  "HNBCT74.26": {
+    "number": "74/2026/VBHN-TT-BCT",
+    "snapshot": "a2da995b56a2b7fa5a823ff5aeda3943e09708a566f153a5831d96721bb35d31"
+  },
+  "HNBNNMT125.26": {
+    "number": "125/2026/VBHN-TT-BNNMT",
+    "snapshot": "9bbd31280bf1a0e689d63c214c6bfc197073ba824f497afdefb6aa56d05ff6d6"
+  },
+  "HNBXD80.26": {
+    "number": "80/2026/VBHN-TT-BXD",
+    "snapshot": "45919bf7d833c19cf362efcf361bfe7a58a7c47d6a7b7cb798a3cd0af682890f"
+  },
+  "HNVPQH156.26": {
+    "number": "156/2026/VBHN-LQ-VPQH",
+    "snapshot": "1db6d7fd109703f156a98d12f0c59d604e848533f4e31c5e9085e33f1f993bf1"
+  },
+  "ND04.25": {
+    "number": "04/2025/NĐ-CP",
+    "snapshot": "31be97739bc6bb825e5a58dac5264dd2234382978ebfd71fda71489ae44087ee"
+  },
+  "ND05.25": {
+    "number": "05/2025/NĐ-CP",
+    "snapshot": "b9ae8305985192b2af9f57a6140094b4e352adb5d152eac6036deb85965a8002"
+  },
+  "ND07.23": {
+    "number": "07/2023/NĐ-CP",
+    "snapshot": "b3f7fd0318af506b9b957340db000f65f8205f31a658b13aed767acb025494d6"
+  },
+  "ND08.15": {
+    "number": "08/2015/NĐ-CP",
+    "snapshot": "f584885ff84bed144062cd497939cc45566f95719060a7c59a89f4008678506a"
+  },
+  "ND08.22": {
+    "number": "08/2022/NĐ-CP",
+    "snapshot": "587889e356e21f186483aae248b0b7eadae8b3f9c25d10ebedfdc3efedd9ab98"
+  },
+  "ND108.25": {
+    "number": "108/2025/NĐ-CP",
+    "snapshot": "3f3a8462a2b86ce2637db0614ecdde4a15a84a244604106b4639cb61c5824b58"
+  },
+  "ND110.26": {
+    "number": "110/2026/NĐ-CP",
+    "snapshot": "05207899d95a439e8469da694de45c38723c267ba3e59a0b1b0b595414495b26"
+  },
+  "ND119.26": {
+    "number": "119/2026/NĐ-CP",
+    "snapshot": "6273e2b23b6c62c6abf749669c52c347c2dc07b9501bbdb37a47ed88844803e0"
+  },
+  "ND126.22": {
+    "number": "126/2022/NĐ-CP",
+    "snapshot": "f0bd587352f890af78635e9cb338c4d35b75f654e0df320ad65830773303008e"
+  },
+  "ND134.16": {
+    "number": "134/2016/NĐ-CP",
+    "snapshot": "d745ac0dfa6858bb7724af59a8143e9255917c6802ba62b106cbfa5a87e5c31e"
+  },
+  "ND144.24": {
+    "number": "144/2024/NĐ-CP",
+    "snapshot": "86d66c1e54c3b2135b8cd652e5e5abf5a3792898ac26546afa8177cecc4eb53e"
+  },
+  "ND144.26": {
+    "number": "144/2026/NĐ-CP",
+    "snapshot": "7d64f0507d78d9d1364f9e521e29ddb0b84b097adc5ed0c06bfb6209b7af6e7d"
+  },
+  "ND15.18": {
+    "number": "15/2018/NĐ-CP",
+    "snapshot": "12187656563d2511ffe2f7d355b2d875c7bc89f87685218e04cf5d8a3eb22b70"
+  },
+  "ND163.25": {
+    "number": "163/2025/NĐ-CP",
+    "snapshot": "0c7e4b11ddc1687eb9012273b474259b0de2743ec63102d5446f89dce9873011"
+  },
+  "ND167.25": {
+    "number": "167/2025/NĐ-CP",
+    "snapshot": "721aa76de443afd22c79a6a0ac429d6b40e5bf0b7265eaa5587b3aba43fe6297"
+  },
+  "ND174.25": {
+    "number": "174/2025/NĐ-CP",
+    "snapshot": "f896aa5cc657ad7944fa5e4ab7104e98d334352524e513f3af007e00f484efa7"
+  },
+  "ND18.21": {
+    "number": "18/2021/NĐ-CP",
+    "snapshot": "9f685b6d995507d073076735fc8f1934c8dd4c068bd5d0e0131ef6f9133fa608"
+  },
+  "ND181.25": {
+    "number": "181/2025/NĐ-CP",
+    "snapshot": "d2963f1be4295fdbae4d1171dcf4e38c3b37f700179996a886c301f66f514398"
+  },
+  "ND182.25": {
+    "number": "182/2025/NĐ-CP",
+    "snapshot": "d68780792d9127494095188258264f9b4c86271488da53833a52363f430b9eb7"
+  },
+  "ND199.25": {
+    "number": "199/2025/NĐ-CP",
+    "snapshot": "2ba4d12d69040d561c82c0175d18916e872b3456a99721aee5220b6d2975e1f4"
+  },
+  "ND201.26": {
+    "number": "201/2026/NĐ-CP",
+    "snapshot": "85e2739457cec4127edb88536acb4afecd674c306d8b8655acb08414abf8c0d8"
+  },
+  "ND206.25": {
+    "number": "206/2025/NĐ-CP",
+    "snapshot": "52e4235828f587f40a434e00656ee1555a8c2126a544a26c7c78846c2249d7e0"
+  },
+  "ND24.26": {
+    "number": "24/2026/NĐ-CP",
+    "snapshot": "91e2dda826549295a5fd473dfb3c00ba2cb60ed29193f5c2217efd843a0cb3ea"
+  },
+  "ND254.26": {
+    "number": "254/2026/NĐ-CP",
+    "snapshot": "a19579752f9652dd82cb9fab6b0f55b6f99061bd2cc1a8d7a32fcb78f1a77980"
+  },
+  "ND26.23": {
+    "number": "26/2023/NĐ-CP",
+    "snapshot": "b0f8094850a120e77d02b1e0eb317a55ba9ec1b4019bb020e707eeb2bb153926"
+  },
+  "ND26.26": {
+    "number": "26/2026/NĐ-CP",
+    "snapshot": "d6c34bbfc2e018933bca6ed1a68541a131023f140f74f7d2e93c9d6e5c9ee41d"
+  },
+  "ND292.26": {
+    "number": "292/2026/NĐ-CP",
+    "snapshot": "7b0202df1ead2a523d62202cb7fd5be3af5d0fd83f9735bc21ccb5a140a1e83a"
+  },
+  "ND30.26": {
+    "number": "30/2026/NĐ-CP",
+    "snapshot": "06c57539b92fc3cc84dd2efb229fc9c80ee3d468ec14f71ab43e72bce31179dd"
+  },
+  "ND31.18": {
+    "number": "31/2018/NĐ-CP",
+    "snapshot": "4cbb7672989828b362ce234375f4bea0b033e8d7d6e38e05a0667795514be960"
+  },
+  "ND313.25": {
+    "number": "313/2025/NĐ-CP",
+    "snapshot": "8aefaaf883ac4a2b2a3c2f15fc9724fd39f752c6dc7f69fe1100769a034ca4e9"
+  },
+  "ND359.25": {
+    "number": "359/2025/NĐ-CP",
+    "snapshot": "c07256b9750d0fa24ed5bb55a6d856dc825c6a16a711650212c9dccbcb670e50"
+  },
+  "ND37.26": {
+    "number": "37/2026/NĐ-CP",
+    "snapshot": "a5620a1a90c6dd4d0c7db37d4a805bc46413c1207f21ca461a96b2d62e24de66"
+  },
+  "ND417.26": {
+    "number": "417/2026/NĐ-CP",
+    "snapshot": "711fd925312d3720d7283c020effc1db4582cf4be8b1d8d9cd3c3fcc22639f16"
+  },
+  "ND421.26": {
+    "number": "421/2026/NĐ-CP",
+    "snapshot": "c804d2681b750d1b43d94a55d4f2bfd1c03a913751c027718cd0a9c92aa932a2"
+  },
+  "ND46.26": {
+    "number": "46/2026/NĐ-CP",
+    "snapshot": "ea48582a10be098a2e631e9702251a092f4469d6e7070992923feea6870d8c1c"
+  },
+  "ND59.18": {
+    "number": "59/2018/NĐ-CP",
+    "snapshot": "fddfa2be2283c9e5a9e7eaf1c370a2271960c1f957ae54cfa4c397fe0686e008"
+  },
+  "ND69.18": {
+    "number": "69/2018/NĐ-CP",
+    "snapshot": "ceaac103574e4c6ff8dc3cb12dba12b9e0fd87198aa88021fbaa974c92ea2654"
+  },
+  "ND70.25": {
+    "number": "70/2025/NĐ-CP",
+    "snapshot": "9146ea7a2cc25a99f77b2715fb224b0c661d151ae74079aa4820f3fd0aa5a252"
+  },
+  "ND72.26": {
+    "number": "72/2026/NĐ-CP",
+    "snapshot": "9a990e9827da86617a852847164243346160e680b217d5743147f4c9d7c6da0f"
+  },
+  "ND73.25": {
+    "number": "73/2025/NĐ-CP",
+    "snapshot": "cde3317ddc6e5f2e41a07175496f392b939eef25a913a2d1b0c3424dda474717"
+  },
+  "ND86.25": {
+    "number": "86/2025/NĐ-CP",
+    "snapshot": "3e4bbe98ede9d5bd0fbedee4a0544784e795c2a6ba4b22a3ed2ae7ac0fcff50a"
+  },
+  "ND98.21": {
+    "number": "98/2021/NĐ-CP",
+    "snapshot": "aa806d7572070e1fa8cae0106e3ec14c4a5ae9378c2c380917bd98691d9bbbe9"
+  },
+  "NQ15.26": {
+    "number": "15/2026/NQ-CP",
+    "snapshot": "daecf8b3cd10593e5e74216282998272893fab5ca8787fc709b168609edaabd8"
+  },
+  "NQ25.26": {
+    "number": "25/2026/NQ-CP",
+    "snapshot": "5ff2fa1e1217b8205bfa7862bb22019b0b5b78f40599b992ed38ec8ab74b420a"
+  },
+  "NQ49.26": {
+    "number": "49/2026/NQ-CP",
+    "snapshot": "1b666fcf164696e08b9c5847e374ec43b8950e32a83f97611b4e9013d7847bfc"
+  },
+  "QDBCT1959": {
+    "number": "1959/QĐ-BCT",
+    "snapshot": "4ea8acf09ccbcdc11c74c5b8b5ac94f34a4fb387abd0c81d272b8d5d58ae6eaf"
+  },
+  "QDBCT2948": {
+    "number": "2948/QĐ-BCT",
+    "snapshot": "4199eb9f940c36610530e49ebf6fe89dd75b904962fb6ac4608fd94d2d4a866f"
+  },
+  "QDBCT3334": {
+    "number": "3334/QĐ-BCT",
+    "snapshot": "7b6bfd9b1ea73e63c2717d8baf0190a69c9f83f848c52155944cd6223d00a0bd"
+  },
+  "QDBCT3352": {
+    "number": "3352/QĐ-BCT",
+    "snapshot": "24230756e9c61d852c7b807de1bd0b74ef5a9188feaefeded7d62f99ededf0f6"
+  },
+  "QDBYT988": {
+    "number": "988/QĐ-BYT",
+    "snapshot": "0f76daaa405926cabfbc814d8f07bea529bc9e50a9e09ab5e630fda17fa9d994"
+  },
+  "QDTTG01.25": {
+    "number": "01/2025/QĐ-TTg",
+    "snapshot": "5b31dec5daeb8dde6a075430463f163acc422f1472bc0e0df595232e8ccd7a03"
+  },
+  "QDTTG13.23": {
+    "number": "13/2023/QĐ-TTg",
+    "snapshot": "ccfd09e8a0b971642ff953f467fda11f9d330e4ccae3cba573b0b7e1e4fbd4f7"
+  },
+  "QDTTG18.19": {
+    "number": "18/2019/QĐ-TTg",
+    "snapshot": "170e2c5bfedca540e4526166647c47dbd1427451e3d6cb5c71eb5d146e4bec8d"
+  },
+  "QDTTG28.22": {
+    "number": "28/2022/QĐ-TTg",
+    "snapshot": "fd8fe17220c7a3e77eff4e3569c423d0e1fe019b24aba3a788102773ab53d924"
+  },
+  "QDTTG31.26": {
+    "number": "31/2026/QĐ-TTg",
+    "snapshot": "5b7f750f6614de00f0c094295c73d100673ef18aadda1bb0a56a613e4153dc7f"
+  },
+  "QH05.17": {
+    "number": "05/2017/QH14",
+    "snapshot": "822febe024cacda728320eea118cf5e00b0605491184188b5b88d18f283109ba"
+  },
+  "QH107.16": {
+    "number": "107/2016/QH13",
+    "snapshot": "6a5bcd5c405808a07a796bcfe6075483f62b5de601556e173be8859066f99699"
+  },
+  "QH108.25": {
+    "number": "108/2025/QH15",
+    "snapshot": "0f3391f6bfd471c39347467839c4bada7b17b52f248fc907bbb91d21ecfc8b79"
+  },
+  "QH11.26": {
+    "number": "11/2026/QH16",
+    "snapshot": "a10d332d11c41dc64fde8655c9f33439241e7663b764dce02fb308b0572e0152"
+  },
+  "QH133.25": {
+    "number": "133/2025/QH15",
+    "snapshot": "ef073f910024540d7a9f5c655901cc58332f7ed5576287ae98762dbaed888c25"
+  },
+  "QH41.13": {
+    "number": "41/2013/QH13",
+    "snapshot": "d24fc442be3f9db6b1dae992cbbd99f82004095b78814634e9904772e2cc86af"
+  },
+  "QH48.24": {
+    "number": "48/2024/QH15",
+    "snapshot": "5004bf27c58b0bb4c2f3896b232636a48383c5b1cbb59133c71767dc4588082a"
+  },
+  "QH54.14": {
+    "number": "54/2014/QH13",
+    "snapshot": "17790bcf3d60fd3c4156fa8b24bacfde2764ccc5d12bda7a38e827b306a5dce3"
+  },
+  "QH55.10": {
+    "number": "55/2010/QH12",
+    "snapshot": "8f35e94b6ad15b1ae44217fe4190af1ca1b5b23084ba930d42dd2e84bedd63a7"
+  },
+  "QH66.25": {
+    "number": "66/2025/QH15",
+    "snapshot": "1743a951f51e04480228e9efec0ac999f38e18b038a2c4644b22c94a29ca80c9"
+  },
+  "QH69.25": {
+    "number": "69/2025/QH15",
+    "snapshot": "4d1f85f406a2558bc67c05d7836804b8ca07db8beb70e0bd0e0eba4bd95cf172"
+  },
+  "QH72.20": {
+    "number": "72/2020/QH14",
+    "snapshot": "7b3ec811a53b82df6e45c8134674605a042bce572de14796e628a2942a6ae00c"
+  },
+  "QH78.25": {
+    "number": "78/2025/QH15",
+    "snapshot": "b1ad58b76d46b10976dcffb119402e811fdd3cb464bd7436f126cd33cb995afe"
+  },
+  "QH79.15": {
+    "number": "79/2015/QH13",
+    "snapshot": "a28f6ae6f20af918d63040b6b1ab0df8f68564717e346829369804e89861074a"
+  },
+  "QH90.25": {
+    "number": "90/2025/QH15",
+    "snapshot": "0e475e5afb165a430f4b2b04cbfa269737074f0befd2bed97af106a1637dd80d"
+  }
+}

@@ -1,0 +1,24 @@
+GAZETTE	Công báo điện tử	VPCP	https://congbao.chinhphu.vn/van-ban-dang-cong-bao.htm	OFFICIAL_PUBLICATION	Quy phạm và phụ lục	HTML,DOC,DOCX,PDF	Chỉ mục cập nhật theo số Công báo. Lấy từng tệp, kiểm tra mọi tập và bản đính chính. Ghi nhận ngày số Công báo riêng.
+VANBAN	Cổng văn bản Chính phủ	VPCP	https://vanban.chinhphu.vn/	OFFICIAL_REPOSITORY	Văn bản và bản ký	HTML,PDF	Đối chiếu số ký hiệu, cơ quan, ngày và chữ ký. Có tệp quét và phụ lục tách rời.
+VBPL	Cơ sở dữ liệu quốc gia về văn bản pháp luật	BTP	https://vbpl.vn/	OFFICIAL_REPOSITORY	Toàn văn, lược đồ và hiệu lực	HTML,PDF	Xem lịch sử và lược đồ từng văn bản. Tải tệp có đường dẫn công khai đã xác định, không suy đoán API.
+CUSTOMS	Cổng thông tin Hải quan	HQ	https://www.customs.gov.vn/	OFFICIAL_GUIDANCE	Hải quan và hướng dẫn nghiệp vụ	HTML	Hướng dẫn thực hiện cần xác định phạm vi, đối chiếu văn bản quy phạm.
+VNTR	Cổng thông tin thương mại Việt Nam	BCT	https://vntr.moit.gov.vn/	OFFICIAL_GUIDANCE	Biện pháp phi thuế, biểu thuế, hiệp định	HTML	Dùng để phát hiện biện pháp, xác minh lại tại phụ lục pháp lý. Xin phép lấy dữ liệu theo lô.
+MOF	Bộ Tài chính	BTC	https://mof.gov.vn/	ISSUER	Thuế, phân loại, hải quan	HTML	Đối chiếu thông tư và nội dung giải đáp. Cần xác định ngày áp dụng thực tế.
+MOIT	Bộ Công Thương	BCT	https://moit.gov.vn/	ISSUER	Quản lý ngoại thương, hóa chất, phòng vệ	HTML,PDF	Theo dõi văn bản và quyết định theo vụ việc. Không suy rộng thông báo khởi xướng thành thuế.
+VNSW	Cổng thông tin một cửa quốc gia	HQ	https://vnsw.gov.vn/	ADMINISTRATIVE	Quy trình, chứng từ điện tử	HTML	Chỉ khảo sát khu vực công khai. Dịch vụ nghiệp vụ có xác thực, không truy cập hồ sơ.
+DVC	Cổng Dịch vụ công quốc gia	VPCP	https://dichvucong.gov.vn/	ADMINISTRATIVE	Hồ sơ thủ tục hành chính	HTML	Đối chiếu thủ tục, mã và thành phần. Đăng nhập riêng nếu được cấp phép thực hiện thủ tục.
+MST	Bộ Khoa học và Công nghệ	BKHCN	https://mst.gov.vn/	ISSUER	Quy chuẩn, chất lượng, thiết bị và công nghệ	HTML	Đối chiếu QCVN theo phiên bản và điều khoản chuyển tiếp.
+MAE	Bộ Nông nghiệp và Môi trường	BNNMT	https://mae.gov.vn/	ISSUER	Kiểm dịch, chất lượng, môi trường	HTML	Tách danh mục và thủ tục, kiểm tra sửa đổi từng dòng.
+MOH	Bộ Y tế	BYT	https://moh.gov.vn/	ISSUER	Thực phẩm, y tế, dược và mỹ phẩm	HTML	Đối chiếu văn bản gốc và phân loại sản phẩm.
+MOC	Bộ Xây dựng	BXD	https://moc.gov.vn/	ISSUER	Phương tiện, phụ tùng và vật liệu	HTML	Kiểm tra đúng đối tượng áp dụng của quy chuẩn và danh mục.
+TRAV	Cục Phòng vệ thương mại	CPVTM	https://pvtm.gov.vn/	OFFICIAL_GUIDANCE	Điều tra, biện pháp và miễn trừ	HTML,PDF	Theo dõi theo vụ, quốc gia, nhà sản xuất và quyết định gốc.
+DAV	Cục Quản lý Dược	CD	https://dav.gov.vn/	OFFICIAL_GUIDANCE	Đăng ký lưu hành dược	HTML	Xác định trạng thái đăng ký theo thời điểm, đối chiếu quyết định và tài liệu kỹ thuật.
+VFA	Cục An toàn thực phẩm	CATTP	https://vfa.gov.vn/	OFFICIAL_GUIDANCE	An toàn thực phẩm	HTML	Đối chiếu thông báo và danh mục cơ quan kiểm tra.
+FTA	Cổng thông tin FTA Việt Nam	BCT	https://fta.gov.vn/	OFFICIAL_GUIDANCE	Cam kết và xuất xứ	HTML	Đối chiếu văn kiện từng hiệp định, phiên bản quy tắc xuất xứ và văn bản thực thi.
+ATR	ASEAN Trade Repository	ASEAN	https://atr.asean.org/	INTERGOVERNMENTAL	Biện pháp thương mại ASEAN	HTML	Tham chiếu cam kết và kho quốc gia. Không tự thay thế biểu nội luật.
+WCO	Bảng tương quan HS 2017 và 2022	WCO	https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition/correlation-tables-hs-2017-2022.aspx	INTERGOVERNMENTAL	Đối chiếu HS 6 số	HTML,PDF	Tham khảo chuyển đổi quốc tế, không đủ để xác nhận tương đương dòng Việt Nam 8 số. Kiểm tra quyền riêng.
+VTP	Cổng thông tin thương mại Việt Nam của hải quan	HQ	https://www.vietnamtradeportal.gov.vn/	OFFICIAL_GUIDANCE	Thủ tục và biện pháp theo hàng hóa	HTML	Kiểm tra thời điểm cập nhật từng biện pháp, dẫn trở lại văn bản.
+TVPL	Thư Viện Pháp Luật	TVPL	https://thuvienphapluat.vn/	COMMERCIAL	Khám phá số văn bản và dịch vụ pháp lý	HTML	Không thu thập nội dung. Chỉ xem điều kiện dịch vụ và đề nghị báo giá, phạm vi API, tái sử dụng nếu được ủy quyền.
+QUACERT	Trung tâm Chứng nhận Phù hợp (QUACERT)	QUACERT	https://quacert.gov.vn/static/string/2025/02/21/QCVN%2008%202020%20BCT.pdf	PUBLIC_REPOSITORY_COPY	Bản ký Thông tư 51/2020/TT-BCT	PDF	Đối chiếu bản chụp, mã băm và số hiệu. Chỉ theo dõi đúng tệp đã xác định.
+CHEM	Cục Hóa chất	CHC	https://www.cuchoachat.gov.vn/van-ban/thong-tu-ban-hanh-quy-chuan-ky-thuat-quoc-gia-ve-gioi-han-ham-luong-chi-trong-son.html	MINISTRY_AGENCY	Quy chuẩn hóa chất	HTML	Đối chiếu văn bản gốc và văn bản đính chính. Cần kiểm tra lại khi truy cập ổn định.
+SKDS	Báo Sức khỏe và Đời sống, bản sao y	SKDS	https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2024/7/25/thong-tu-09-2024-tt-byt-17218926792951076409205.pdf	PUBLIC_REPOSITORY_COPY	Thông tư 09/2024/TT-BYT, bản sao y của Bộ Y tế	PDF	Bản lưu trên máy chủ của báo. Đối chiếu ảnh và điều khoản gốc, kiểm tra lại lịch sử trên cơ sở dữ liệu pháp luật.

@@ -1,0 +1,684 @@
+Project zeikan_regulations {
+  database_type: 'PostgreSQL'
+  Note: 'Nghiên cứu tính áp dụng theo từng phiên bản. Mọi khoảng thời gian dùng đầu đóng, cuối mở. Chỉ chuyên gia mới phê duyệt quy tắc.'
+}
+
+Table regulatory_authorities {
+  authority_id text [pk, not null, note: 'Khóa cơ quan, đơn vị hoặc tổ chức quản lý nguồn.']
+  authority_name_vi text [not null, note: 'Tên cơ quan theo văn bản hoặc hồ sơ nguồn.']
+  Note: 'Cơ quan tại thời điểm ban hành hoặc chủ thể quản lý nguồn. Chức năng hiện hành cần rà soát riêng.'
+}
+
+Table regulatory_sources {
+  source_id text [pk, not null, note: 'Mã nguồn theo bộ dữ liệu tương ứng.']
+  source_name_vi text [not null, note: 'Tên cổng, kho hoặc nguồn tham khảo.']
+  authority_id text [not null, note: 'Khóa cơ quan, đơn vị hoặc tổ chức quản lý nguồn.']
+  url text [not null, note: 'Địa chỉ tra cứu công khai.']
+  authority_class text [not null, note: 'Loại nguồn và vai trò của đơn vị công bố.']
+  scope_vi text [not null, note: 'Phạm vi được mô tả, cần kiểm tra theo ngữ cảnh.']
+  formats text [not null, note: 'Định dạng đã nhận diện hoặc cần kiểm tra.']
+  strategy_vi text [not null, note: 'Phương thức tra cứu được đề xuất.']
+  api_status text [not null, note: 'Tình trạng giao diện lấy dữ liệu.']
+  authentication text [not null, note: 'Điều kiện truy cập đã quan sát.']
+  frequency_vi text [not null, note: 'Tần suất công bố nếu có thông tin.']
+  automated_access text [not null, note: 'Tình trạng xác nhận quyền thu thập tự động.']
+  redistribution text [not null, note: 'Giới hạn chia sẻ lại dữ liệu.']
+  commercial_use text [not null, note: 'Tình trạng quyền sử dụng thương mại.']
+  rate_limit_vi text [not null, note: 'Giới hạn tần suất và chính sách nội bộ.']
+  completeness_vi text [not null, note: 'Giới hạn về mức đầy đủ.']
+  reliability_vi text [not null, note: 'Bằng chứng và giới hạn độ tin cậy.']
+  history_vi text [not null, note: 'Khả năng truy vấn lịch sử.']
+  integration text [not null, note: 'Mức tích hợp kỹ thuật thực tế.']
+  access_method text [not null, note: 'Cách truy cập đã thử.']
+  checked_at timestamptz [not null, note: 'Lần kiểm tra kỹ thuật gần nhất, không chứng nhận hiệu lực.']
+  availability text [not null, note: 'Trạng thái truy cập tại lần quan sát.']
+  http_status integer [note: 'Mã phản hồi HTTP khi có.']
+  observations_vi text [note: 'Kết quả quan sát kỹ thuật.']
+  signals text [note: 'Chỉ dấu để tìm tiếp, chưa xác nhận nghĩa vụ.']
+  access_evidence_json jsonb [note: 'Đường dẫn chứng cứ về điều kiện truy cập hoặc kênh dữ liệu.']
+  indexes {
+    url [unique]
+    authority_id
+  }
+  Note: 'Nguồn tra cứu, tình trạng truy cập và giới hạn quyền sử dụng.'
+}
+
+Table regulatory_domains {
+  domain_id text [pk, not null, note: 'Khóa lĩnh vực rà soát.']
+  domain_name_vi text [not null, note: 'Tên lĩnh vực nghiệp vụ.']
+  scope_vi text [not null, note: 'Phạm vi được mô tả, cần kiểm tra theo ngữ cảnh.']
+  Note: 'Lĩnh vực độc lập để rà soát theo chiều giao dịch.'
+}
+
+Table domain_authorities {
+  link_id text [pk, not null, note: 'Định danh duy nhất của liên kết.']
+  domain_id text [not null, note: 'Khóa lĩnh vực rà soát.']
+  authority_id text [not null, note: 'Khóa cơ quan, đơn vị hoặc tổ chức quản lý nguồn.']
+  indexes {
+    (domain_id, authority_id) [unique]
+    authority_id
+  }
+  Note: 'Cơ quan cần đối chiếu trong từng lĩnh vực.'
+}
+
+Table hs_reference {
+  record_id text [pk, not null, note: 'Khóa gốc Phase 2A giữ nguyên số 0 đầu.']
+  hs_code text [not null, note: 'Mã hàng hóa tám chữ số theo đúng danh mục.']
+  nomenclature_version text [not null, note: 'Ký hiệu phiên bản danh mục gốc.']
+  node_id text [not null, note: 'Khóa nút phân loại từ Phase 2A.']
+  section_id text [not null, note: 'Khóa phần của danh mục.']
+  chapter_code text [not null, note: 'Mã chương hai chữ số.']
+  heading_code text [not null, note: 'Nhóm bốn chữ số.']
+  subheading_code text [not null, note: 'Phân nhóm sáu chữ số.']
+  effective_from date [not null, note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  effective_to date [note: 'Ngày chấm dứt loại trừ, chưa xác định để trống.']
+  source_id text [not null, note: 'Mã nguồn theo bộ dữ liệu tương ứng.']
+  indexes {
+    (nomenclature_version, hs_code) [unique]
+    (nomenclature_version, node_id) [unique]
+    chapter_code
+    heading_code
+    subheading_code
+  }
+  // CHECK (effective_to IS NULL OR effective_from IS NULL OR effective_to > effective_from)
+  // CHECK (hs_code ~ '^[0-9]{8}$')
+  Note: 'Khóa nối Phase 2A. Mô tả và toàn bộ phân cấp được đọc tại nguồn chuẩn.'
+}
+
+Table phase1_attributes {
+  attribute_id text [pk, not null, note: 'Khóa ATTR của Phase 1.']
+  table_name text [not null, note: 'Tên bảng của bộ từ điển tờ khai.']
+  column_name text [not null, note: 'Tên cột của bộ từ điển tờ khai.']
+  business_name_vi text [not null, note: 'Nhãn tiếng Việt theo Phase 1.']
+  indexes {
+    (table_name, column_name) [unique]
+  }
+  Note: 'Khóa từ điển Phase 1 và trường đích dùng để phân tích tác động.'
+}
+
+Table legal_documents {
+  document_id text [pk, not null, note: 'Định danh văn bản ổn định qua các lần thu thập.']
+  document_number text [not null, note: 'Số và ký hiệu văn bản.']
+  issuing_authority_id text [not null, note: 'Khóa cơ quan ban hành tại thời điểm ký.']
+  document_type text [not null, note: 'Loại văn bản.']
+  legal_character text [not null, note: 'Tính chất của căn cứ, gồm cả văn bản hợp nhất và quyết định cá biệt.']
+  indexes {
+    (document_number, issuing_authority_id) [unique]
+    issuing_authority_id
+  }
+  Note: 'Định danh văn bản trong phạm vi cơ quan, số ký hiệu và năm.'
+}
+
+Table legal_document_versions {
+  document_version_id text [pk, not null, note: 'Bản thu thập gắn với tổ hợp siêu dữ liệu và tệp.']
+  document_id text [not null, note: 'Định danh văn bản ổn định qua các lần thu thập.']
+  source_id text [not null, note: 'Mã nguồn theo bộ dữ liệu tương ứng.']
+  title_vi text [not null, note: 'Tên hoặc trích yếu của phiên bản.']
+  source_url text [not null, note: 'Trang chứa văn bản hoặc liên kết tệp trực tiếp.']
+  signed_on date [note: 'Ngày ký theo hồ sơ nguồn.']
+  published_on date [note: 'Ngày công bố khi có căn cứ độc lập.']
+  reported_start date [note: 'Mốc bắt đầu do nguồn cung cấp trước đối chiếu.']
+  effective_from date [note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  effective_to date [note: 'Ngày chấm dứt loại trừ, chưa xác định để trống.']
+  temporal_status text [not null, note: 'Trạng thái thời gian sơ bộ tại mốc rà soát.']
+  temporal_note_vi text [not null, note: 'Căn cứ hoặc giới hạn diễn giải thời gian.']
+  publication_details_json jsonb [not null, note: 'Các số Công báo hoặc thông tin công bố đi kèm.']
+  metadata_hash text [not null, note: 'Dấu băm các thuộc tính nhận diện nội dung.']
+  raw_page_hash text [not null, note: 'Dấu băm trang gốc đã nhận.']
+  snapshot_hash text [not null, note: 'Dấu băm tổ hợp thuộc tính và băm các tệp theo thứ tự.']
+  normalized_hash text [not null, note: 'Dấu băm chuỗi nội dung sau chuẩn hóa.']
+  known_from timestamptz [not null, note: 'Thời điểm hệ thống thu nhận bằng chứng.']
+  known_to timestamptz [note: 'Thời điểm ngừng sử dụng phiên bản trong hệ thống.']
+  checked_at timestamptz [not null, note: 'Lần kiểm tra kỹ thuật gần nhất, không chứng nhận hiệu lực.']
+  parser_version text [not null, note: 'Phiên bản bộ đọc và tách cấu trúc.']
+  acquisition_status text [not null, note: 'Trạng thái thu nhận, có thể còn trang chưa đọc.']
+  rights_class text [not null, note: 'Mức giới hạn sử dụng của bản dữ liệu.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (document_id, snapshot_hash) [unique]
+    (source_id, checked_at)
+    (effective_from, effective_to)
+  }
+  // CHECK (effective_to IS NULL OR effective_from IS NULL OR effective_to > effective_from)
+  // CHECK (known_to IS NULL OR known_from IS NULL OR known_to > known_from)
+  Note: 'Bản quan sát gồm siêu dữ liệu và tệp gốc. Ngày công báo và ngày hiệu lực có ý nghĩa riêng.'
+}
+
+Table source_assets {
+  asset_id text [pk, not null, note: 'Khóa tệp trong đúng phiên bản.']
+  document_version_id text [not null, note: 'Bản thu thập gắn với tổ hợp siêu dữ liệu và tệp.']
+  ordinal integer [not null, note: 'Số thứ tự từ một trong bản ghi cha.']
+  file_name text [not null, note: 'Tên tệp công bố hoặc nhãn liên kết.']
+  direct_url text [not null, note: 'Địa chỉ được dùng khi tải tệp.']
+  resolved_url text [not null, note: 'Địa chỉ cuối sau chuyển hướng hợp lệ.']
+  file_type text [not null, note: 'Định dạng thực tế đã tiếp nhận.']
+  file_bytes bigint [not null, note: 'Số byte của tệp.']
+  sha256 text [not null, note: 'Mã kiểm tra SHA-256 của tệp gốc.']
+  http_status integer [not null, note: 'Mã phản hồi HTTP khi có.']
+  http_etag text [note: 'Thẻ phiên bản HTTP để kiểm tra có điều kiện.']
+  last_modified text [note: 'Mốc sửa đổi do máy chủ trả về.']
+  retrieved_at timestamptz [not null, note: 'Thời điểm đầu tiên nhận nội dung này từ nguồn.']
+  checked_at timestamptz [not null, note: 'Lần kiểm tra kỹ thuật gần nhất, không chứng nhận hiệu lực.']
+  is_primary boolean [not null, note: 'Tệp dùng làm nguồn chính cho bộ đọc.']
+  source_pages integer [note: 'Số trang đo được của tệp chính có phân trang.']
+  ocr_pages integer [not null, note: 'Số trang được nhận dạng cục bộ.']
+  scan_gaps integer [not null, note: 'Số trang chưa có bản đọc hoặc xác nhận.']
+  indexes {
+    (document_version_id, ordinal) [unique]
+    sha256
+  }
+  Note: 'Tệp theo từng phần của văn bản, nhận diện bằng SHA-256 và số thứ tự.'
+}
+
+Table document_domains {
+  link_id text [pk, not null, note: 'Định danh duy nhất của liên kết.']
+  document_version_id text [not null, note: 'Bản thu thập gắn với tổ hợp siêu dữ liệu và tệp.']
+  domain_id text [not null, note: 'Khóa lĩnh vực rà soát.']
+  indexes {
+    (document_version_id, domain_id) [unique]
+    domain_id
+  }
+  Note: 'Một phiên bản văn bản có thể điều chỉnh nhiều lĩnh vực.'
+}
+
+Table legal_provisions {
+  provision_version_id text [pk, not null, note: 'Khóa nút trong bản văn và phiên bản bộ tách.']
+  provision_id text [not null, note: 'Khóa logic dựa vào vị trí cấu trúc, cần đối chiếu nếu đổi số.']
+  document_version_id text [not null, note: 'Bản thu thập gắn với tổ hợp siêu dữ liệu và tệp.']
+  asset_id text [not null, note: 'Khóa tệp trong đúng phiên bản.']
+  parent_version_id text [note: 'Nút cha trực tiếp trong cùng bản tài liệu.']
+  ordinal integer [not null, note: 'Số thứ tự từ một trong bản ghi cha.']
+  provision_type text [not null, note: 'Loại nút văn bản, bảng hoặc nội dung bổ trợ.']
+  article_number text [note: 'Số điều nếu nhận diện được.']
+  clause_number text [note: 'Số khoản trong ngữ cảnh điều.']
+  point_number text [note: 'Ký hiệu điểm trong khoản.']
+  subpoint_number text [note: 'Ký hiệu cấp dưới điểm.']
+  appendix_number text [note: 'Ký hiệu phụ lục trong ngữ cảnh.']
+  chapter_number text [note: 'Ký hiệu chương văn bản.']
+  section_number text [note: 'Ký hiệu mục của văn bản.']
+  table_number text [note: 'Bảng hoặc danh mục được nhận diện.']
+  row_number integer [note: 'Số thứ tự dòng theo bộ đọc.']
+  heading_vi text [note: 'Tiêu đề hoặc ngữ cảnh gần nhất.']
+  original_text_vi text [not null, note: 'Bản đọc của tệp nguồn, có thể chứa lỗi OCR hoặc mất bố cục.']
+  normalized_text_vi text [not null, note: 'Văn bản chuẩn hóa cho tra cứu và so sánh.']
+  source_page integer [note: 'Số trang vật lý của tệp khi xác định được.']
+  source_location text [not null, note: 'Địa chỉ trong bản gốc. Số đầu là chỉ mục tệp từ 1.']
+  domain_id text [not null, note: 'Khóa lĩnh vực rà soát.']
+  context_json jsonb [note: 'Tiêu đề, ô gộp, trích dẫn và đường dẫn thông tin bổ trợ.']
+  signals text [note: 'Chỉ dấu để tìm tiếp, chưa xác nhận nghĩa vụ.']
+  content_hash text [not null, note: 'Dấu băm nội dung chuẩn hóa của nút.']
+  extraction_method text [not null, note: 'Phương pháp tạo bản đọc hoặc trích dẫn.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (document_version_id, ordinal) [unique]
+    (document_version_id, source_location) [unique]
+    provision_id
+    parent_version_id
+    (document_version_id, article_number, clause_number)
+    (document_version_id, appendix_number)
+    domain_id
+    asset_id
+  }
+  Note: 'Một nút cấu trúc theo bản đọc. Ngày mặc định, nguồn và quyền qua khóa phiên bản văn bản và tệp.'
+}
+
+Table legal_relationships {
+  relationship_id text [pk, not null, note: 'Khóa quan hệ có chứng cứ.']
+  source_version_id text [not null, note: 'Bản văn chứa căn cứ của quan hệ.']
+  evidence_id text [not null, note: 'Nút văn bản ghi nhận quan hệ.']
+  target_document_id text [not null, note: 'Văn bản chịu tác động hoặc được viện dẫn.']
+  target_provision_version_id text [note: 'Nút đích khi có địa chỉ xác định.']
+  relationship_type text [not null, note: 'Loại tác động hoặc viện dẫn.']
+  relationship_level text [not null, note: 'Quan hệ ở cấp văn bản hoặc cấp nội dung.']
+  scope_vi text [not null, note: 'Phạm vi được mô tả, cần kiểm tra theo ngữ cảnh.']
+  effective_from date [note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  effective_to date [note: 'Ngày chấm dứt loại trừ, chưa xác định để trống.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (source_version_id, evidence_id, target_document_id, relationship_type) [unique]
+    (target_document_id, relationship_type)
+    evidence_id
+    target_provision_version_id
+  }
+  // CHECK (effective_to IS NULL OR effective_from IS NULL OR effective_to > effective_from)
+  Note: 'Quan hệ liên văn bản có địa chỉ chứng cứ. REFERENCES chỉ đánh dấu dẫn chiếu.'
+}
+
+Table legal_time_markers {
+  marker_id text [pk, not null, note: 'Khóa dấu hiệu về thời gian.']
+  provision_version_id text [not null, note: 'Khóa nút trong bản văn và phiên bản bộ tách.']
+  marker_type text [not null, note: 'Loại dấu hiệu, kể cả chuyển tiếp.']
+  effective_from date [note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  effective_to date [note: 'Ngày chấm dứt loại trừ, chưa xác định để trống.']
+  scope_vi text [not null, note: 'Phạm vi được mô tả, cần kiểm tra theo ngữ cảnh.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (provision_version_id, marker_type) [unique]
+  }
+  // CHECK (effective_to IS NULL OR effective_from IS NULL OR effective_to > effective_from)
+  Note: 'Căn cứ thời gian và chuyển tiếp theo đoạn. Không tự suy ngày cụ thể khi chưa có bằng chứng.'
+}
+
+Table scope_expressions {
+  scope_id text [pk, not null, note: 'Khóa phạm vi hàng hóa có dẫn chiếu.']
+  group_code text [not null, note: 'Nhóm phạm vi được dùng chung.']
+  provision_version_id text [not null, note: 'Khóa nút trong bản văn và phiên bản bộ tách.']
+  original_expression_vi text [not null, note: 'Dòng mô tả hoặc biểu thức phạm vi theo nguồn.']
+  original_code text [note: 'Biểu diễn mã trước khi mở rộng.']
+  expression_type text [not null, note: 'Loại biểu thức hoặc trạng thái chưa thể giải.']
+  expression_json jsonb [not null, note: 'Thành phần, điều kiện, căn cứ và phần loại trừ.']
+  referenced_nomenclature text [not null, note: 'Danh mục nêu trong văn bản hoặc tình trạng chưa rõ.']
+  target_nomenclature text [not null, note: 'Danh mục được dùng để đối chiếu.']
+  alignment_status text [not null, note: 'Mức xác nhận tương thích phiên bản.']
+  expansion_basis text [not null, note: 'Cơ sở mở rộng hoặc dừng đối chiếu.']
+  candidate_count integer [not null, note: 'Số ứng viên trong phạm vi của dòng, chưa phê duyệt.']
+  review_note_vi text [not null, note: 'Việc cần rà lại tại dòng nguồn.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (group_code, provision_version_id) [unique]
+    expression_type
+    provision_version_id
+  }
+  Note: 'Mệnh đề gốc và điều kiện khai triển theo phiên bản danh mục, kể cả dòng không thể nối mã.'
+}
+
+Table hs_code_crosswalks {
+  crosswalk_id text [pk, not null, note: 'Khóa yêu cầu tương quan mã.']
+  scope_id text [not null, note: 'Khóa phạm vi hàng hóa có dẫn chiếu.']
+  source_version text [not null, note: 'Danh mục ban đầu.']
+  source_code text [not null, note: 'Mã cần đối chiếu, giữ số 0 đầu.']
+  target_version text [not null, note: 'Phiên bản đích để xác định tương quan.']
+  record_id text [note: 'Khóa gốc Phase 2A giữ nguyên số 0 đầu.']
+  correspondence_type text [not null, note: 'Quan hệ tương ứng nếu có căn cứ.']
+  evidence_url text [note: 'Liên kết bằng chứng.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  notes_vi text [not null, note: 'Lưu ý hoặc lý do chưa xác định.']
+  indexes {
+    (scope_id, source_code, record_id) [unique]
+    (source_version, source_code)
+    record_id
+  }
+  Note: 'Quan hệ giữa mã nguồn và đích. Mỗi dòng là một cạnh, cho phép tách hoặc gộp. Để trống đích khi thiếu bằng chứng.'
+}
+
+Table chemical_identifiers {
+  chemical_id text [pk, not null, note: 'Khóa định danh hóa chất ở một dòng.']
+  provision_version_id text [not null, note: 'Khóa nút trong bản văn và phiên bản bộ tách.']
+  cas_number text [not null, note: 'Số đăng ký CAS theo bản đọc.']
+  checksum_valid boolean [not null, note: 'Kiểm tra chữ số cuối, không chứng minh cùng hóa chất.']
+  list_name_vi text [note: 'Danh mục hoặc phụ lục tương ứng.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (provision_version_id, cas_number) [unique]
+    cas_number
+  }
+  Note: 'Mã CAS theo dòng phụ lục. Dùng để định danh ứng viên và tra nhóm quản lý, không tự gán mã HS.'
+}
+
+Table regulatory_rules {
+  rule_version_id text [pk, not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  rule_id text [not null, note: 'Định danh logic của quy tắc.']
+  rule_code text [not null, note: 'Ký hiệu tra cứu nghiệp vụ bằng tiếng Anh.']
+  rule_name_vi text [not null, note: 'Tên quy tắc nghiệp vụ.']
+  domain_id text [not null, note: 'Khóa lĩnh vực rà soát.']
+  authority_id text [not null, note: 'Khóa cơ quan, đơn vị hoặc tổ chức quản lý nguồn.']
+  trade_direction text [not null, note: 'Chiều giao dịch, BOTH khi xét cả hai chiều.']
+  commodity_scope text [not null, note: 'Phạm vi chung hoặc theo danh mục.']
+  requirement_type text [not null, note: 'Loại yêu cầu hoặc bước cần xác minh.']
+  action_vi text [not null, note: 'Hướng dẫn rà soát theo phạm vi đã xác định.']
+  business_stage text [not null, note: 'Giai đoạn nghiệp vụ cần xem xét.']
+  effective_from date [note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  effective_to date [note: 'Ngày chấm dứt loại trừ, chưa xác định để trống.']
+  temporal_status text [not null, note: 'Trạng thái thời gian sơ bộ tại mốc rà soát.']
+  known_from timestamptz [not null, note: 'Thời điểm hệ thống thu nhận bằng chứng.']
+  known_to timestamptz [note: 'Thời điểm ngừng sử dụng phiên bản trong hệ thống.']
+  rule_hash text [not null, note: 'Dấu băm nội dung và các phiên bản căn cứ.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (rule_id, rule_hash) [unique]
+    (domain_id, trade_direction, effective_from)
+    rule_code
+    authority_id
+  }
+  // CHECK (effective_to IS NULL OR effective_from IS NULL OR effective_to > effective_from)
+  // CHECK (known_to IS NULL OR known_from IS NULL OR known_to > known_from)
+  // CHECK (trade_direction IN ('IMPORT','EXPORT','BOTH'))
+  Note: 'Một phiên bản yêu cầu nghiệp vụ theo căn cứ tại thời điểm biết.'
+}
+
+Table rule_sources {
+  link_id text [pk, not null, note: 'Định danh duy nhất của liên kết.']
+  rule_version_id text [not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  provision_version_id text [not null, note: 'Khóa nút trong bản văn và phiên bản bộ tách.']
+  evidence_role text [not null, note: 'Vai trò của đoạn trong lập luận.']
+  indexes {
+    (rule_version_id, provision_version_id, evidence_role) [unique]
+    provision_version_id
+  }
+  Note: 'Cầu nối nhiều căn cứ cho nhiều quy tắc.'
+}
+
+Table rule_conditions {
+  condition_id text [pk, not null, note: 'Khóa biểu thức gắn với phiên bản quy tắc.']
+  rule_version_id text [not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  condition_role text [not null, note: 'Kích hoạt, ngoại lệ hoặc điều kiện của chứng từ.']
+  schema_version text [not null, note: 'Phiên bản cấu trúc biểu thức.']
+  condition_json jsonb [not null, note: 'Biểu thức khai báo theo condition.schema.json.']
+  fields_json jsonb [not null, note: 'Danh sách dữ kiện cần xét.']
+  indexes {
+    (rule_version_id, condition_role, condition_id) [unique]
+  }
+  Note: 'Cây JSON có kiểm tra lược đồ. Không chạy mã trong nội dung.'
+}
+
+Table rule_attribute_links {
+  link_id text [pk, not null, note: 'Định danh duy nhất của liên kết.']
+  rule_version_id text [not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  attribute_id text [not null, note: 'Khóa ATTR của Phase 1.']
+  reason_vi text [not null, note: 'Căn cứ liên hệ với thông tin khai báo.']
+  indexes {
+    (rule_version_id, attribute_id) [unique]
+    attribute_id
+  }
+  Note: 'Quan hệ phụ thuộc tới dữ kiện khai báo. Dùng để phân tích ảnh hưởng, không tự điền trường.'
+}
+
+Table rule_scopes {
+  link_id text [pk, not null, note: 'Định danh duy nhất của liên kết.']
+  rule_version_id text [not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  scope_id text [not null, note: 'Khóa phạm vi hàng hóa có dẫn chiếu.']
+  indexes {
+    (rule_version_id, scope_id) [unique]
+    scope_id
+  }
+  Note: 'Nối quy tắc với từng mệnh đề phụ lục, gồm cả phạm vi chưa có mã.'
+}
+
+Table rule_hs_mappings {
+  mapping_id text [pk, not null, note: 'Khóa liên kết giữa quy tắc, phạm vi và mã hàng.']
+  rule_version_id text [not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  scope_id text [not null, note: 'Khóa phạm vi hàng hóa có dẫn chiếu.']
+  record_id text [not null, note: 'Khóa gốc Phase 2A giữ nguyên số 0 đầu.']
+  mapping_type text [not null, note: 'Phương thức hình thành liên kết ứng viên.']
+  effective_from date [note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  effective_to date [note: 'Ngày chấm dứt loại trừ, chưa xác định để trống.']
+  last_verified timestamptz [note: 'Chỉ điền khi có bản ghi thẩm định áp dụng.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (rule_version_id, scope_id, record_id) [unique]
+    (record_id, effective_from)
+    scope_id
+  }
+  // CHECK (effective_to IS NULL OR effective_from IS NULL OR effective_to > effective_from)
+  Note: 'Một ứng viên theo quy tắc, dòng nguồn và mã Phase 2A. Hai dòng khác căn cứ có thể cùng mã.'
+}
+
+Table rule_exceptions {
+  exception_id text [pk, not null, note: 'Định danh nhánh ngoại lệ.']
+  rule_version_id text [not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  condition_id text [not null, note: 'Khóa biểu thức gắn với phiên bản quy tắc.']
+  provision_version_id text [not null, note: 'Khóa nút trong bản văn và phiên bản bộ tách.']
+  description_vi text [not null, note: 'Diễn giải ngoại lệ bằng tiếng Việt.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (rule_version_id, condition_id, provision_version_id) [unique]
+    condition_id
+    provision_version_id
+  }
+  Note: 'Ngoại lệ trong phạm vi một quy tắc cụ thể.'
+}
+
+Table document_types {
+  type_code text [pk, not null, note: 'Mã loại chứng từ.']
+  name_vi text [not null, note: 'Tên loại chứng từ.']
+  Note: 'Loại chứng từ nghiệp vụ.'
+}
+
+Table document_requirements {
+  requirement_id text [pk, not null, note: 'Khóa quan hệ giữa quy tắc và chứng từ.']
+  rule_version_id text [not null, note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  type_code text [not null, note: 'Mã loại chứng từ.']
+  provision_version_id text [not null, note: 'Khóa nút trong bản văn và phiên bản bộ tách.']
+  condition_id text [note: 'Khóa biểu thức gắn với phiên bản quy tắc.']
+  requirement_role text [not null, note: 'Mục đích nộp, xuất trình, chứng minh hoặc lưu giữ.']
+  document_scope text [not null, note: 'Cấp chứng từ theo lô, dòng, sản phẩm hoặc thủ tục.']
+  issuer_vi text [not null, note: 'Chủ thể ban hành, cấp hoặc lập.']
+  alternative_vi text [note: 'Hình thức hoặc chứng cứ thay thế cần xem xét.']
+  electronic_vi text [not null, note: 'Khả năng nộp hoặc chia sẻ điện tử.']
+  timing_vi text [not null, note: 'Thời điểm nộp, xuất trình hoặc lưu.']
+  validity_vi text [not null, note: 'Điều kiện thời hạn và phạm vi của chứng từ.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (rule_version_id, type_code, provision_version_id) [unique]
+    type_code
+    provision_version_id
+    condition_id
+  }
+  Note: 'Mối liên hệ giữa yêu cầu và chứng từ, có điều kiện, phạm vi, thời điểm và lựa chọn thay thế.'
+}
+
+Table regulatory_change_events {
+  change_event_id text [pk, not null, note: 'Khóa sự kiện phát hiện thay đổi.']
+  document_id text [not null, note: 'Định danh văn bản ổn định qua các lần thu thập.']
+  previous_version_id text [note: 'Phiên bản trước nếu đã quan sát.']
+  new_version_id text [not null, note: 'Phiên bản mới làm căn cứ.']
+  target_document_id text [note: 'Văn bản chịu tác động hoặc được viện dẫn.']
+  change_type text [not null, note: 'Loại biến động hoặc mốc quan sát ban đầu.']
+  old_reference text [note: 'Tham chiếu trước biến động.']
+  new_reference text [not null, note: 'Tham chiếu sau biến động.']
+  affected_provisions_json jsonb [not null, note: 'Các địa chỉ liên quan đến thay đổi.']
+  effective_from date [note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  detected_at timestamptz [not null, note: 'Thời điểm phát hiện trong hệ thống.']
+  interpretation_status text [not null, note: 'Trạng thái thẩm định ý nghĩa pháp lý.']
+  review_priority text [not null, note: 'Ưu tiên thẩm định.']
+  evidence_url text [not null, note: 'Liên kết bằng chứng.']
+  indexes {
+    (document_id, detected_at)
+    target_document_id
+    previous_version_id
+    new_version_id
+  }
+  Note: 'Sự kiện được quan sát. Ngày thay đổi pháp lý tách khỏi thời gian phát hiện.'
+}
+
+Table regulatory_update_impacts {
+  impact_id text [pk, not null, note: 'Khóa một tác động cần xử lý.']
+  change_event_id text [not null, note: 'Khóa sự kiện phát hiện thay đổi.']
+  entity_type text [not null, note: 'Loại bản ghi hoặc đối tượng chịu tác động.']
+  entity_id text [not null, note: 'Định danh theo loại đối tượng, có thể là khóa nhóm.']
+  previous_state text [not null, note: 'Trạng thái trước khi xem xét.']
+  proposed_state text [not null, note: 'Trạng thái đề xuất sau khi rà soát.']
+  severity text [not null, note: 'Mức độ cần chú ý.']
+  action_vi text [not null, note: 'Hướng dẫn rà soát theo phạm vi đã xác định.']
+  effective_from date [note: 'Ngày bắt đầu bao gồm, không mặc nhiên là ngày ký.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  indexes {
+    (change_event_id, entity_type, entity_id) [unique]
+    (entity_type, entity_id)
+  }
+  Note: 'Đối tượng chịu tác động hoặc cần đánh giá lại, có thể trỏ qua một tập quy tắc.'
+}
+
+Table source_sync_history {
+  sync_id text [pk, not null, note: 'Khóa lượt thu thập theo nguồn.']
+  source_id text [not null, note: 'Mã nguồn theo bộ dữ liệu tương ứng.']
+  attempted_at timestamptz [not null, note: 'Thời điểm bắt đầu lần thử.']
+  completed_at timestamptz [note: 'Thời điểm hoàn tất nếu có.']
+  mode text [not null, note: 'Chế độ chạy.']
+  status text [not null, note: 'Trạng thái của lần xử lý hoặc vấn đề.']
+  requests integer [not null, note: 'Số phản hồi đã gán cho lần thu thập.']
+  documents integer [not null, note: 'Số văn bản nhận được hoặc dùng lại.']
+  failures integer [not null, note: 'Số lỗi ghi nhận.']
+  details_vi text [note: 'Giải thích giới hạn của kết quả.']
+  indexes {
+    (source_id, attempted_at)
+  }
+  Note: 'Quan sát đồng bộ theo nguồn, kể cả thất bại.'
+}
+
+Table verification_records {
+  verification_id text [pk, not null, note: 'Khóa biên bản kiểm tra.']
+  entity_type text [not null, note: 'Loại bản ghi hoặc đối tượng chịu tác động.']
+  entity_id text [not null, note: 'Định danh theo loại đối tượng, có thể là khóa nhóm.']
+  check_type text [not null, note: 'Loại kiểm tra.']
+  check_result text [not null, note: 'Kết quả theo phạm vi kiểm tra.']
+  method_vi text [not null, note: 'Phương pháp đã sử dụng.']
+  evidence_reference text [not null, note: 'Khóa hoặc địa chỉ chứng cứ kiểm tra.']
+  reviewed_at timestamptz [not null, note: 'Thời điểm thực hiện kiểm tra.']
+  reviewer text [not null, note: 'Chủ thể kiểm tra hoặc mã tác vụ kỹ thuật.']
+  verification_scope text [not null, note: 'Phân loại kiểm tra kỹ thuật và thẩm định pháp lý.']
+  indexes {
+    (entity_type, entity_id)
+  }
+  Note: 'Kiểm tra kỹ thuật và duyệt nghiệp vụ được ghi thành sự kiện độc lập.'
+}
+
+Table review_queue {
+  issue_id text [pk, not null, note: 'Khóa câu hỏi cần chuyên gia.']
+  priority text [not null, note: 'Ưu tiên xử lý câu hỏi.']
+  record_id text [note: 'Khóa gốc Phase 2A giữ nguyên số 0 đầu.']
+  document_id text [note: 'Định danh văn bản ổn định qua các lần thu thập.']
+  domain_id text [note: 'Khóa lĩnh vực rà soát.']
+  rule_version_id text [note: 'Khóa phiên bản quy tắc theo nội dung và chứng cứ.']
+  conflict_type text [not null, note: 'Nhóm vướng mắc nghiệp vụ.']
+  problem_vi text [not null, note: 'Hiện tượng quan sát hoặc vấn đề chưa giải quyết.']
+  ambiguity_vi text [not null, note: 'Nội dung chưa thể xác quyết.']
+  impact_vi text [not null, note: 'Hệ quả có thể xảy ra.']
+  interpretations_vi text [not null, note: 'Các cách hiểu cần phân biệt.']
+  resolution_vi text [not null, note: 'Hướng xác minh đề xuất.']
+  question_vi text [not null, note: 'Câu hỏi cụ thể cho người có thẩm quyền.']
+  supporting_url text [note: 'Đường dẫn căn cứ cần xem.']
+  status text [not null, note: 'Trạng thái của lần xử lý hoặc vấn đề.']
+  indexes {
+    (priority, status)
+    record_id
+    document_id
+    domain_id
+    rule_version_id
+  }
+  Note: 'Câu hỏi cần xác nhận và các nhóm công việc có thể tiếp tục.'
+}
+
+Table hs_regulatory_coverage {
+  coverage_id text [pk, not null, note: 'Khóa của ô độ phủ tại ngày rà soát.']
+  record_id text [not null, note: 'Khóa gốc Phase 2A giữ nguyên số 0 đầu.']
+  domain_id text [not null, note: 'Khóa lĩnh vực rà soát.']
+  trade_direction text [not null, note: 'Chiều giao dịch, BOTH khi xét cả hai chiều.']
+  reference_date date [not null, note: 'Ngày tham chiếu theo giờ Việt Nam.']
+  research_status text [not null, note: 'Mức nghiên cứu đã thực hiện.']
+  candidate_count integer [not null, note: 'Số ứng viên trong phạm vi của dòng, chưa phê duyệt.']
+  applicable_count integer [not null, note: 'Số quy tắc đã xác minh áp dụng trong phạm vi.']
+  candidate_rules_json jsonb [not null, note: 'Các khóa phiên bản ứng viên trực tiếp.']
+  applicable_rules_json jsonb [not null, note: 'Khóa phiên bản có kết luận áp dụng đã duyệt.']
+  unresolved_conditions_json jsonb [not null, note: 'Dữ kiện của ứng viên còn phải xác minh.']
+  last_research_on date [note: 'Ngày rà soát gần nhất khi có căn cứ.']
+  verification_status text [not null, note: 'Trạng thái chứng cứ, tách xác nhận pháp lý với kiểm tra kỹ thuật.']
+  gap_vi text [not null, note: 'Phần còn thiếu hoặc bước kiểm tra tiếp theo.']
+  indexes {
+    (record_id, domain_id, trade_direction, reference_date) [unique]
+    (domain_id, trade_direction, research_status)
+  }
+  // CHECK (trade_direction IN ('IMPORT','EXPORT'))
+  // CHECK (applicable_count >= 0 AND candidate_count >= 0)
+  Note: 'Kết quả nghiên cứu theo từng mã, lĩnh vực, chiều và mốc. Không có ứng viên vẫn cần kiểm tra.'
+}
+
+TableGroup Registry {
+  regulatory_authorities
+  regulatory_sources
+  regulatory_domains
+  domain_authorities
+  hs_reference
+  phase1_attributes
+}
+
+TableGroup Law {
+  legal_documents
+  legal_document_versions
+  source_assets
+  document_domains
+  legal_provisions
+  legal_relationships
+  legal_time_markers
+}
+
+TableGroup Scope {
+  scope_expressions
+  hs_code_crosswalks
+  chemical_identifiers
+}
+
+TableGroup Rules {
+  regulatory_rules
+  rule_sources
+  rule_conditions
+  rule_attribute_links
+  rule_scopes
+  rule_hs_mappings
+  rule_exceptions
+  document_types
+  document_requirements
+}
+
+TableGroup Operations {
+  regulatory_change_events
+  regulatory_update_impacts
+  source_sync_history
+  verification_records
+  review_queue
+  hs_regulatory_coverage
+}
+
+Ref: regulatory_sources.authority_id > regulatory_authorities.authority_id [delete: restrict, update: restrict]
+Ref: domain_authorities.domain_id > regulatory_domains.domain_id [delete: restrict, update: restrict]
+Ref: domain_authorities.authority_id > regulatory_authorities.authority_id [delete: restrict, update: restrict]
+Ref: legal_documents.issuing_authority_id > regulatory_authorities.authority_id [delete: restrict, update: restrict]
+Ref: legal_document_versions.document_id > legal_documents.document_id [delete: restrict, update: restrict]
+Ref: legal_document_versions.source_id > regulatory_sources.source_id [delete: restrict, update: restrict]
+Ref: source_assets.document_version_id > legal_document_versions.document_version_id [delete: restrict, update: restrict]
+Ref: document_domains.document_version_id > legal_document_versions.document_version_id [delete: restrict, update: restrict]
+Ref: document_domains.domain_id > regulatory_domains.domain_id [delete: restrict, update: restrict]
+Ref: legal_provisions.document_version_id > legal_document_versions.document_version_id [delete: restrict, update: restrict]
+Ref: legal_provisions.asset_id > source_assets.asset_id [delete: restrict, update: restrict]
+Ref: legal_provisions.parent_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: legal_provisions.domain_id > regulatory_domains.domain_id [delete: restrict, update: restrict]
+Ref: legal_relationships.source_version_id > legal_document_versions.document_version_id [delete: restrict, update: restrict]
+Ref: legal_relationships.evidence_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: legal_relationships.target_document_id > legal_documents.document_id [delete: restrict, update: restrict]
+Ref: legal_relationships.target_provision_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: legal_time_markers.provision_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: scope_expressions.provision_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: hs_code_crosswalks.scope_id > scope_expressions.scope_id [delete: restrict, update: restrict]
+Ref: hs_code_crosswalks.record_id > hs_reference.record_id [delete: restrict, update: restrict]
+Ref: chemical_identifiers.provision_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: regulatory_rules.domain_id > regulatory_domains.domain_id [delete: restrict, update: restrict]
+Ref: regulatory_rules.authority_id > regulatory_authorities.authority_id [delete: restrict, update: restrict]
+Ref: rule_sources.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: rule_sources.provision_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: rule_conditions.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: rule_attribute_links.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: rule_attribute_links.attribute_id > phase1_attributes.attribute_id [delete: restrict, update: restrict]
+Ref: rule_scopes.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: rule_scopes.scope_id > scope_expressions.scope_id [delete: restrict, update: restrict]
+Ref: rule_hs_mappings.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: rule_hs_mappings.scope_id > scope_expressions.scope_id [delete: restrict, update: restrict]
+Ref: rule_hs_mappings.record_id > hs_reference.record_id [delete: restrict, update: restrict]
+Ref: rule_exceptions.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: rule_exceptions.condition_id > rule_conditions.condition_id [delete: restrict, update: restrict]
+Ref: rule_exceptions.provision_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: document_requirements.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: document_requirements.type_code > document_types.type_code [delete: restrict, update: restrict]
+Ref: document_requirements.provision_version_id > legal_provisions.provision_version_id [delete: restrict, update: restrict]
+Ref: document_requirements.condition_id > rule_conditions.condition_id [delete: restrict, update: restrict]
+Ref: regulatory_change_events.document_id > legal_documents.document_id [delete: restrict, update: restrict]
+Ref: regulatory_change_events.previous_version_id > legal_document_versions.document_version_id [delete: restrict, update: restrict]
+Ref: regulatory_change_events.new_version_id > legal_document_versions.document_version_id [delete: restrict, update: restrict]
+Ref: regulatory_change_events.target_document_id > legal_documents.document_id [delete: restrict, update: restrict]
+Ref: regulatory_update_impacts.change_event_id > regulatory_change_events.change_event_id [delete: restrict, update: restrict]
+Ref: source_sync_history.source_id > regulatory_sources.source_id [delete: restrict, update: restrict]
+Ref: review_queue.record_id > hs_reference.record_id [delete: restrict, update: restrict]
+Ref: review_queue.document_id > legal_documents.document_id [delete: restrict, update: restrict]
+Ref: review_queue.domain_id > regulatory_domains.domain_id [delete: restrict, update: restrict]
+Ref: review_queue.rule_version_id > regulatory_rules.rule_version_id [delete: restrict, update: restrict]
+Ref: hs_regulatory_coverage.record_id > hs_reference.record_id [delete: restrict, update: restrict]
+Ref: hs_regulatory_coverage.domain_id > regulatory_domains.domain_id [delete: restrict, update: restrict]

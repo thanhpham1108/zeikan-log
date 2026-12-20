@@ -1,0 +1,34 @@
+{
+  "137acc4e920a3ad930dea7841ab5ad06482b368d836c4551adf5d263640b48ec": {
+    "30": {
+      "source": "144/2026/VBHN-TT-BCT",
+      "page": 30,
+      "observation_vi": "Chỉ dấu mờ, không có nội dung quy phạm.",
+      "heading": null
+    }
+  },
+  "131a9c8173855ff92230c20b84f165395dcb057786034d2451bcf89e4f3489b0": {
+    "6": {
+      "source": "63/2026/TT-BNNMT",
+      "page": 6,
+      "observation_vi": "Chỉ số trang 6.",
+      "heading": null
+    }
+  },
+  "49503f7ff5fd4c2bdafc154e0618140d462e0cd8597feb2f82d33953f720563f": {
+    "17": {
+      "source": "63/2026/TT-BNNMT",
+      "page": 17,
+      "observation_vi": "Chỉ số trang 17.",
+      "heading": null
+    }
+  },
+  "0bbadf2c4a8f41f16985cebab47aec0dff9a8cc708c51afb52c9c87eee7b5809": {
+    "32": {
+      "source": "89/2026/TT-BXD",
+      "page": 32,
+      "observation_vi": "Bìa phụ lục, tiêu đề đầu trang QCVN 16:2026/BXD.",
+      "heading": "PHỤ LỤC"
+    }
+  }
+}

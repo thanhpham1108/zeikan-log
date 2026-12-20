@@ -1,0 +1,8 @@
+# Mẫu thủ công cho cron có hỗ trợ CRON_TZ. Tệp này không tự cài lịch.
+# Đặt đường dẫn tuyệt đối vào ZEIKAN_PIPE và PYTHON_BIN, giữ dấu nháy khi đường dẫn có khoảng trắng.
+CRON_TZ=Asia/Ho_Chi_Minh
+TZ=Asia/Ho_Chi_Minh
+ZEIKAN_PIPE=/srv/zeikan/phase_2b/deliverables/Regulatory_Update_Pipeline
+PYTHON_BIN=/srv/zeikan/phase_2b/deliverables/Regulatory_Update_Pipeline/.venv/bin/python
+15 6 * * * cd "$ZEIKAN_PIPE" && "$PYTHON_BIN" -m scheduling.calendar_job --run
+

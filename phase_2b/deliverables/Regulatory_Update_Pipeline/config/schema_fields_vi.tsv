@@ -1,0 +1,207 @@
+column	meaning_vi
+authority_id	Khóa cơ quan, đơn vị hoặc tổ chức quản lý nguồn.
+authority_name_vi	Tên cơ quan theo văn bản hoặc hồ sơ nguồn.
+source_id	Mã nguồn theo bộ dữ liệu tương ứng.
+source_name_vi	Tên cổng, kho hoặc nguồn tham khảo.
+url	Địa chỉ tra cứu công khai.
+authority_class	Loại nguồn và vai trò của đơn vị công bố.
+scope_vi	Phạm vi được mô tả, cần kiểm tra theo ngữ cảnh.
+formats	Định dạng đã nhận diện hoặc cần kiểm tra.
+strategy_vi	Phương thức tra cứu được đề xuất.
+api_status	Tình trạng giao diện lấy dữ liệu.
+authentication	Điều kiện truy cập đã quan sát.
+frequency_vi	Tần suất công bố nếu có thông tin.
+automated_access	Tình trạng xác nhận quyền thu thập tự động.
+redistribution	Giới hạn chia sẻ lại dữ liệu.
+commercial_use	Tình trạng quyền sử dụng thương mại.
+rate_limit_vi	Giới hạn tần suất và chính sách nội bộ.
+completeness_vi	Giới hạn về mức đầy đủ.
+reliability_vi	Bằng chứng và giới hạn độ tin cậy.
+history_vi	Khả năng truy vấn lịch sử.
+integration	Mức tích hợp kỹ thuật thực tế.
+access_method	Cách truy cập đã thử.
+availability	Trạng thái truy cập tại lần quan sát.
+http_status	Mã phản hồi HTTP khi có.
+observations_vi	Kết quả quan sát kỹ thuật.
+signals	Chỉ dấu để tìm tiếp, chưa xác nhận nghĩa vụ.
+access_evidence_json	Đường dẫn chứng cứ về điều kiện truy cập hoặc kênh dữ liệu.
+domain_id	Khóa lĩnh vực rà soát.
+domain_name_vi	Tên lĩnh vực nghiệp vụ.
+link_id	Định danh duy nhất của liên kết.
+hs_code	Mã hàng hóa tám chữ số theo đúng danh mục.
+nomenclature_version	Ký hiệu phiên bản danh mục gốc.
+node_id	Khóa nút phân loại từ Phase 2A.
+section_id	Khóa phần của danh mục.
+chapter_code	Mã chương hai chữ số.
+heading_code	Nhóm bốn chữ số.
+subheading_code	Phân nhóm sáu chữ số.
+table_name	Tên bảng của bộ từ điển tờ khai.
+column_name	Tên cột của bộ từ điển tờ khai.
+business_name_vi	Nhãn tiếng Việt theo Phase 1.
+document_id	Định danh văn bản ổn định qua các lần thu thập.
+document_number	Số và ký hiệu văn bản.
+issuing_authority_id	Khóa cơ quan ban hành tại thời điểm ký.
+document_type	Loại văn bản.
+legal_character	Tính chất của căn cứ, gồm cả văn bản hợp nhất và quyết định cá biệt.
+document_version_id	Bản thu thập gắn với tổ hợp siêu dữ liệu và tệp.
+title_vi	Tên hoặc trích yếu của phiên bản.
+source_url	Trang chứa văn bản hoặc liên kết tệp trực tiếp.
+signed_on	Ngày ký theo hồ sơ nguồn.
+published_on	Ngày công bố khi có căn cứ độc lập.
+reported_start	Mốc bắt đầu do nguồn cung cấp trước đối chiếu.
+temporal_status	Trạng thái thời gian sơ bộ tại mốc rà soát.
+temporal_note_vi	Căn cứ hoặc giới hạn diễn giải thời gian.
+publication_details_json	Các số Công báo hoặc thông tin công bố đi kèm.
+metadata_hash	Dấu băm các thuộc tính nhận diện nội dung.
+raw_page_hash	Dấu băm trang gốc đã nhận.
+snapshot_hash	Dấu băm tổ hợp thuộc tính và băm các tệp theo thứ tự.
+normalized_hash	Dấu băm chuỗi nội dung sau chuẩn hóa.
+parser_version	Phiên bản bộ đọc và tách cấu trúc.
+acquisition_status	Trạng thái thu nhận, có thể còn trang chưa đọc.
+rights_class	Mức giới hạn sử dụng của bản dữ liệu.
+asset_id	Khóa tệp trong đúng phiên bản.
+ordinal	Số thứ tự từ một trong bản ghi cha.
+file_name	Tên tệp công bố hoặc nhãn liên kết.
+direct_url	Địa chỉ được dùng khi tải tệp.
+resolved_url	Địa chỉ cuối sau chuyển hướng hợp lệ.
+file_type	Định dạng thực tế đã tiếp nhận.
+file_bytes	Số byte của tệp.
+sha256	Mã kiểm tra SHA-256 của tệp gốc.
+http_etag	Thẻ phiên bản HTTP để kiểm tra có điều kiện.
+last_modified	Mốc sửa đổi do máy chủ trả về.
+retrieved_at	Thời điểm đầu tiên nhận nội dung này từ nguồn.
+is_primary	Tệp dùng làm nguồn chính cho bộ đọc.
+source_pages	Số trang đo được của tệp chính có phân trang.
+ocr_pages	Số trang được nhận dạng cục bộ.
+scan_gaps	Số trang chưa có bản đọc hoặc xác nhận.
+provision_version_id	Khóa nút trong bản văn và phiên bản bộ tách.
+provision_id	Khóa logic dựa vào vị trí cấu trúc, cần đối chiếu nếu đổi số.
+parent_version_id	Nút cha trực tiếp trong cùng bản tài liệu.
+provision_type	Loại nút văn bản, bảng hoặc nội dung bổ trợ.
+article_number	Số điều nếu nhận diện được.
+clause_number	Số khoản trong ngữ cảnh điều.
+point_number	Ký hiệu điểm trong khoản.
+subpoint_number	Ký hiệu cấp dưới điểm.
+appendix_number	Ký hiệu phụ lục trong ngữ cảnh.
+chapter_number	Ký hiệu chương văn bản.
+section_number	Ký hiệu mục của văn bản.
+table_number	Bảng hoặc danh mục được nhận diện.
+row_number	Số thứ tự dòng theo bộ đọc.
+heading_vi	Tiêu đề hoặc ngữ cảnh gần nhất.
+normalized_text_vi	Văn bản chuẩn hóa cho tra cứu và so sánh.
+source_page	Số trang vật lý của tệp khi xác định được.
+content_hash	Dấu băm nội dung chuẩn hóa của nút.
+extraction_method	Phương pháp tạo bản đọc hoặc trích dẫn.
+relationship_id	Khóa quan hệ có chứng cứ.
+source_version_id	Bản văn chứa căn cứ của quan hệ.
+evidence_id	Nút văn bản ghi nhận quan hệ.
+target_document_id	Văn bản chịu tác động hoặc được viện dẫn.
+target_provision_version_id	Nút đích khi có địa chỉ xác định.
+relationship_type	Loại tác động hoặc viện dẫn.
+relationship_level	Quan hệ ở cấp văn bản hoặc cấp nội dung.
+marker_id	Khóa dấu hiệu về thời gian.
+marker_type	Loại dấu hiệu, kể cả chuyển tiếp.
+scope_id	Khóa phạm vi hàng hóa có dẫn chiếu.
+group_code	Nhóm phạm vi được dùng chung.
+original_expression_vi	Dòng mô tả hoặc biểu thức phạm vi theo nguồn.
+original_code	Biểu diễn mã trước khi mở rộng.
+expression_type	Loại biểu thức hoặc trạng thái chưa thể giải.
+expression_json	Thành phần, điều kiện, căn cứ và phần loại trừ.
+referenced_nomenclature	Danh mục nêu trong văn bản hoặc tình trạng chưa rõ.
+target_nomenclature	Danh mục được dùng để đối chiếu.
+alignment_status	Mức xác nhận tương thích phiên bản.
+expansion_basis	Cơ sở mở rộng hoặc dừng đối chiếu.
+review_note_vi	Việc cần rà lại tại dòng nguồn.
+crosswalk_id	Khóa yêu cầu tương quan mã.
+source_version	Danh mục ban đầu.
+source_code	Mã cần đối chiếu, giữ số 0 đầu.
+target_version	Phiên bản đích để xác định tương quan.
+correspondence_type	Quan hệ tương ứng nếu có căn cứ.
+evidence_url	Liên kết bằng chứng.
+notes_vi	Lưu ý hoặc lý do chưa xác định.
+chemical_id	Khóa định danh hóa chất ở một dòng.
+cas_number	Số đăng ký CAS theo bản đọc.
+checksum_valid	Kiểm tra chữ số cuối, không chứng minh cùng hóa chất.
+list_name_vi	Danh mục hoặc phụ lục tương ứng.
+rule_version_id	Khóa phiên bản quy tắc theo nội dung và chứng cứ.
+rule_id	Định danh logic của quy tắc.
+rule_code	Ký hiệu tra cứu nghiệp vụ bằng tiếng Anh.
+rule_name_vi	Tên quy tắc nghiệp vụ.
+trade_direction	Chiều giao dịch, BOTH khi xét cả hai chiều.
+commodity_scope	Phạm vi chung hoặc theo danh mục.
+requirement_type	Loại yêu cầu hoặc bước cần xác minh.
+action_vi	Hướng dẫn rà soát theo phạm vi đã xác định.
+business_stage	Giai đoạn nghiệp vụ cần xem xét.
+rule_hash	Dấu băm nội dung và các phiên bản căn cứ.
+evidence_role	Vai trò của đoạn trong lập luận.
+condition_id	Khóa biểu thức gắn với phiên bản quy tắc.
+condition_role	Kích hoạt, ngoại lệ hoặc điều kiện của chứng từ.
+schema_version	Phiên bản cấu trúc biểu thức.
+fields_json	Danh sách dữ kiện cần xét.
+reason_vi	Căn cứ liên hệ với thông tin khai báo.
+mapping_id	Khóa liên kết giữa quy tắc, phạm vi và mã hàng.
+mapping_type	Phương thức hình thành liên kết ứng viên.
+exception_id	Định danh nhánh ngoại lệ.
+description_vi	Diễn giải ngoại lệ bằng tiếng Việt.
+type_code	Mã loại chứng từ.
+name_vi	Tên loại chứng từ.
+requirement_id	Khóa quan hệ giữa quy tắc và chứng từ.
+requirement_role	Mục đích nộp, xuất trình, chứng minh hoặc lưu giữ.
+document_scope	Cấp chứng từ theo lô, dòng, sản phẩm hoặc thủ tục.
+issuer_vi	Chủ thể ban hành, cấp hoặc lập.
+alternative_vi	Hình thức hoặc chứng cứ thay thế cần xem xét.
+electronic_vi	Khả năng nộp hoặc chia sẻ điện tử.
+timing_vi	Thời điểm nộp, xuất trình hoặc lưu.
+validity_vi	Điều kiện thời hạn và phạm vi của chứng từ.
+change_event_id	Khóa sự kiện phát hiện thay đổi.
+previous_version_id	Phiên bản trước nếu đã quan sát.
+new_version_id	Phiên bản mới làm căn cứ.
+change_type	Loại biến động hoặc mốc quan sát ban đầu.
+old_reference	Tham chiếu trước biến động.
+new_reference	Tham chiếu sau biến động.
+affected_provisions_json	Các địa chỉ liên quan đến thay đổi.
+detected_at	Thời điểm phát hiện trong hệ thống.
+interpretation_status	Trạng thái thẩm định ý nghĩa pháp lý.
+review_priority	Ưu tiên thẩm định.
+impact_id	Khóa một tác động cần xử lý.
+entity_type	Loại bản ghi hoặc đối tượng chịu tác động.
+entity_id	Định danh theo loại đối tượng, có thể là khóa nhóm.
+previous_state	Trạng thái trước khi xem xét.
+proposed_state	Trạng thái đề xuất sau khi rà soát.
+severity	Mức độ cần chú ý.
+sync_id	Khóa lượt thu thập theo nguồn.
+attempted_at	Thời điểm bắt đầu lần thử.
+completed_at	Thời điểm hoàn tất nếu có.
+mode	Chế độ chạy.
+status	Trạng thái của lần xử lý hoặc vấn đề.
+requests	Số phản hồi đã gán cho lần thu thập.
+documents	Số văn bản nhận được hoặc dùng lại.
+failures	Số lỗi ghi nhận.
+details_vi	Giải thích giới hạn của kết quả.
+verification_id	Khóa biên bản kiểm tra.
+check_type	Loại kiểm tra.
+check_result	Kết quả theo phạm vi kiểm tra.
+method_vi	Phương pháp đã sử dụng.
+evidence_reference	Khóa hoặc địa chỉ chứng cứ kiểm tra.
+reviewed_at	Thời điểm thực hiện kiểm tra.
+reviewer	Chủ thể kiểm tra hoặc mã tác vụ kỹ thuật.
+verification_scope	Phân loại kiểm tra kỹ thuật và thẩm định pháp lý.
+issue_id	Khóa câu hỏi cần chuyên gia.
+priority	Ưu tiên xử lý câu hỏi.
+conflict_type	Nhóm vướng mắc nghiệp vụ.
+problem_vi	Hiện tượng quan sát hoặc vấn đề chưa giải quyết.
+ambiguity_vi	Nội dung chưa thể xác quyết.
+impact_vi	Hệ quả có thể xảy ra.
+interpretations_vi	Các cách hiểu cần phân biệt.
+resolution_vi	Hướng xác minh đề xuất.
+question_vi	Câu hỏi cụ thể cho người có thẩm quyền.
+supporting_url	Đường dẫn căn cứ cần xem.
+coverage_id	Khóa của ô độ phủ tại ngày rà soát.
+reference_date	Ngày tham chiếu theo giờ Việt Nam.
+research_status	Mức nghiên cứu đã thực hiện.
+applicable_count	Số quy tắc đã xác minh áp dụng trong phạm vi.
+candidate_rules_json	Các khóa phiên bản ứng viên trực tiếp.
+applicable_rules_json	Khóa phiên bản có kết luận áp dụng đã duyệt.
+unresolved_conditions_json	Dữ kiện của ứng viên còn phải xác minh.
+last_research_on	Ngày rà soát gần nhất khi có căn cứ.
+gap_vi	Phần còn thiếu hoặc bước kiểm tra tiếp theo.
