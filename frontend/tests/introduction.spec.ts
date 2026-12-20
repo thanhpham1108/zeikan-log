@@ -32,6 +32,10 @@ test('Trang giới thiệu mở được khi máy chủ nghiệp vụ ngoại tu
 test('Hướng dẫn công khai · phát theo chương, không tải video trước khi xem', async ({ page }) => {
   const apiRequests: string[] = []
   const videos: string[] = []
+  // Reproduce a static host that sends the entire clip even for byte range requests.
+  await page.route('**/huong-dan.mp4', (route) =>
+    route.fulfill({ status: 200, contentType: 'video/mp4', path: 'public/huong-dan.mp4' }),
+  )
   page.on('request', (request) => {
     if (request.url().includes('/api/v1/')) apiRequests.push(request.url())
     if (request.url().endsWith('.mp4')) videos.push(request.url())
@@ -49,6 +53,10 @@ test('Hướng dẫn công khai · phát theo chương, không tải video trư�
   await expect(guide.locator('[aria-current=step]')).toContainText('Tra cứu mã HS')
   await guide.getByRole('button', { name: /Kiểm tra chứng từ/ }).click()
   await expect(guide.locator('[aria-current=step]')).toContainText('Kiểm tra chứng từ')
+  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(11.2)
+  await guide.getByRole('button', { name: /Hoàn tất bản nháp/ }).click()
+  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(39.2)
+  expect(videos).toHaveLength(1)
   await guide.locator('summary').click()
   await expect(guide.locator('dl')).toContainText('DEMO-BL-10')
   expect(apiRequests).toEqual([])

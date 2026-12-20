@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
-import { ArrowUpRight, CirclePlay, Play, ChevronDown } from '@lucide/vue'
+import { nextTick, onBeforeUnmount, ref } from 'vue'
+import { ArrowUpRight, CirclePlay, Play, ChevronDown, LoaderCircle } from '@lucide/vue'
 
 const chapters = [
   {
@@ -26,26 +26,51 @@ const chapters = [
 ]
 
 const player = ref<HTMLVideoElement>()
-const started = ref(false)
+const clip = ref('')
+const loading = ref(false)
 const failed = ref(false)
 const active = ref(-1)
+const controller = new AbortController()
 let pendingTime = 0
 
-function playFrom(time: number) {
+onBeforeUnmount(() => {
+  controller.abort()
+  if (clip.value) URL.revokeObjectURL(clip.value)
+})
+
+async function playFrom(time: number) {
   const video = player.value
   if (!video) return
   pendingTime = time
-  if (!started.value || failed.value) video.src = '/huong-dan.mp4'
-  started.value = true
-  failed.value = false
-  if (video.readyState >= 1) video.currentTime = time
-  video.play().catch((error) => {
-    if (error.name !== 'AbortError') failed.value = true
-  })
-  nextTick(() => {
+  if (video.getBoundingClientRect().top < 96) video.scrollIntoView({ block: 'center' })
+  if (loading.value) return
+  try {
+    if (!clip.value || failed.value) {
+      // Pages can return the whole MP4 for byte ranges, leaving only second 0 seekable.
+      // Load this small, silent clip once on demand so all chapters work offline afterwards.
+      loading.value = true
+      failed.value = false
+      const response = await fetch('/huong-dan.mp4', { signal: controller.signal })
+      if (!response.ok || !response.headers.get('Content-Type')?.startsWith('video/mp4')) {
+        throw new Error('Không tải được video')
+      }
+      const body = await response.blob()
+      if (controller.signal.aborted) return
+      if (clip.value) URL.revokeObjectURL(clip.value)
+      clip.value = URL.createObjectURL(body)
+      video.src = clip.value
+      loading.value = false
+      await nextTick()
+    }
+    if (video.readyState >= 1) video.currentTime = pendingTime
     video.focus({ preventScroll: true })
-    if (video.getBoundingClientRect().top < 96) video.scrollIntoView({ block: 'center' })
-  })
+    await video.play()
+  } catch (error) {
+    loading.value = false
+    if (!controller.signal.aborted && !(error instanceof DOMException && error.name === 'AbortError')) {
+      failed.value = true
+    }
+  }
 }
 
 function syncChapter() {
@@ -64,8 +89,9 @@ function syncChapter() {
           <div class="guide-screen">
             <video
               ref="player"
-              :controls="started"
+              :controls="!!clip && !failed"
               playsinline
+              muted
               preload="none"
               aria-label="Hướng dẫn tạo hồ sơ mẫu, tra mã HS và hoàn tất bản nháp"
               aria-describedby="guide-steps"
@@ -74,18 +100,25 @@ function syncChapter() {
               @error="failed = true"
             />
             <button
-              v-if="!started || failed"
+              v-if="!clip || failed || loading"
               class="guide-cover"
               type="button"
-              :aria-label="failed ? 'Thử phát lại video' : 'Phát video hướng dẫn, 50 giây'"
+              :disabled="loading"
+              :aria-label="
+                loading ? 'Đang tải video' : failed ? 'Thử phát lại video' : 'Phát video hướng dẫn, 50 giây'
+              "
               @click="playFrom(0)"
             >
               <img src="/huong-dan.webp" loading="lazy" alt="" width="1280" height="720" />
-              <span class="play-icon"><Play :size="30" fill="currentColor" /></span>
+              <span class="play-icon">
+                <LoaderCircle v-if="loading" class="spin" :size="30" />
+                <Play v-else :size="30" fill="currentColor" />
+              </span>
               <span class="duration">00:50</span>
             </button>
           </div>
-          <p v-if="failed" class="guide-note" role="status">
+          <p v-if="loading" class="guide-note" role="status">Đang tải video hướng dẫn…</p>
+          <p v-else-if="failed" class="guide-note" role="status">
             Video chưa phát được. Bạn có thể <a href="/huong-dan.mp4" download>tải video</a> hoặc đọc hướng
             dẫn từng bước.
           </p>
