@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from sqlalchemy import func, select
 
-from zeikan.config import ROOT, STATE
+from zeikan.config import ROOT, STATE, settings
 from zeikan.db import session
 from zeikan.domain import record
 from zeikan.ingest import ingest, notify_worker
@@ -59,6 +59,9 @@ def extract_limited(name, data):
         if k in ("PATH", "LANG", "TESSDATA_PREFIX", "TMPDIR", "LC_ALL")
     }
     env.update(PYTHONPATH=str(ROOT / "backend"), OMP_THREAD_LIMIT="1", OPENBLAS_NUM_THREADS="1")
+    engine = settings().get("ZEIKAN_OCR")
+    if engine in ("paddle-1.8", "paddle-mlx-6bit"):
+        env["ZEIKAN_OCR"] = engine
     proc = subprocess.Popen(
         [sys.executable, "-m", "zeikan.reader"],
         stdin=subprocess.PIPE,

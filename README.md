@@ -88,7 +88,7 @@ curl --fail --location https://raw.githubusercontent.com/tesseract-ocr/tessdata_
 TESSDATA_PREFIX="$PWD/.local/tessdata" tesseract --list-langs
 ```
 
-Dữ liệu tiếng Việt dùng [mô hình tessdata_fast của Tesseract](https://github.com/tesseract-ocr/tessdata_fast). Không chạy macro trong Excel. PDF có văn bản dùng PyMuPDF, ảnh và trang quét dùng Tesseract. Tệp `.msg` do người dùng tải lên được đọc cùng tệp đính kèm. Hệ thống không kết nối hộp thư.
+Dữ liệu tiếng Việt dùng [mô hình tessdata_fast của Tesseract](https://github.com/tesseract-ocr/tessdata_fast). Không chạy macro trong Excel. PDF có văn bản dùng PyMuPDF, ảnh và trang quét dùng PaddleOCR-VL-1.8 khi bật cấu hình bên dưới. Tệp `.msg` do người dùng tải lên được đọc cùng tệp đính kèm. Hệ thống không kết nối hộp thư.
 
 ### Cơ sở dữ liệu phát triển
 
@@ -122,4 +122,19 @@ Lệnh đầu tạo PostgreSQL tạm trên Unix socket riêng và Miniflare cụ
 
 ## Công cụ AI và phạm vi nghiệp vụ
 
-OpenAI Codex và các trợ lý lập trình của Codex được dùng để phân tích, xây dựng, kiểm thử và rà soát mã. Khi vận hành, Tesseract thực hiện OCR cục bộ, bộ quy tắc ánh xạ và đối chiếu, trình tra cứu tìm từ khóa và ngữ cảnh trong [danh mục HS ngoại tuyến](backend/zeikan/hs/README.md). Người lập xác nhận mã cho từng dòng. Không có LLM trả phí, tính thuế hay truyền tờ khai tới Hải quan. Các điều kiện bắt buộc trong hồ sơ là quy tắc mô phỏng hai tình huống của đề bài.
+OpenAI Codex và các trợ lý lập trình của Codex được dùng để phân tích, xây dựng, kiểm thử và rà soát mã. Khi vận hành, PaddleOCR-VL-1.8 hoặc Tesseract thực hiện OCR cục bộ, bộ quy tắc ánh xạ và đối chiếu, trình tra cứu tìm từ khóa và ngữ cảnh trong [danh mục HS ngoại tuyến](backend/zeikan/hs/README.md). Người lập xác nhận mã cho từng dòng. Không có LLM trả phí, tính thuế hay truyền tờ khai tới Hải quan. Các điều kiện bắt buộc trong hồ sơ là quy tắc mô phỏng hai tình huống của đề bài.
+
+## PaddleOCR-VL-1.8 trên Mac
+
+Trên Mac dùng Apple Silicon, chạy lệnh sau từ thư mục gốc để cài [bản MLX 6-bit của cộng đồng](https://huggingface.co/mlx-community/PaddleOCR-VL-1.8-6bit). Trình cài tạo môi trường Python 3.12 riêng trong `.local/paddle-mlx-env`, tải tệp theo phiên bản cố định vào `.local/paddle-mlx-6bit` và kiểm tra SHA-256.
+
+```sh
+.venv/bin/python scripts/install_paddle.py --mlx-6bit
+ZEIKAN_TEST_MLX=1 .venv/bin/python -m pytest -q backend/tests/test_paddle.py
+```
+
+Đặt một dòng `ZEIKAN_OCR=paddle-mlx-6bit` trong `.local/settings.env` và khởi động lại máy chủ bằng chế độ kết nối đang dùng. Kiểm tra trên hồ sơ mới với ảnh hoặc PDF quét. Nguồn chứng từ sẽ ghi `paddleocr-vl-1.8-mlx-6bit`. Tệp trùng trong cùng hồ sơ giữ kết quả cũ. Excel và trang PDF có lớp chữ rõ được đọc trực tiếp.
+
+Worker chạy Spotting ngoại tuyến trong tiến trình riêng cho mỗi trang cần OCR. MLX dùng ngưỡng bộ nhớ mềm 3 GiB và kiểm tra kích thước đầu vào trước khi suy luận. Tọa độ dùng để ghép hàng và cột. Điểm tin cậy để trống vì mô hình không trả điểm theo từ. Chưa tích hợp PP-DocLayout. Nếu kết quả bị cắt, không hợp lệ hoặc quá hạn, worker thử Tesseract (`ocr`) khi còn đủ thời gian và ghi cảnh báo. Kiểm tra lại mã hàng, số tiền và cột bảng trước khi xác nhận.
+
+Để quay lại [bản Transformers](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8), chạy `.venv/bin/python scripts/install_paddle.py` nếu chưa cài, đổi dòng cấu hình thành `ZEIKAN_OCR=paddle-1.8` và khởi động lại. Để chỉ dùng Tesseract, bỏ dòng này và khởi động lại.

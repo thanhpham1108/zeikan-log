@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import math
+import os
 import re
+import subprocess
+import time
 import warnings
 from dataclasses import dataclass
 from email import policy
 from email.parser import BytesParser
 from io import BytesIO
-from pathlib import PurePath
+from pathlib import Path, PurePath
 from zipfile import ZipFile
 
 MAX_FILE = 30 * 1024 * 1024
@@ -184,7 +187,99 @@ def layout_rows(
     return rows
 
 
-def _ocr(image, locator: str, notices: list[str]) -> list[list[Cell]]:
+PADDLE = "paddleocr-vl-1.8"
+PADDLE_MLX = "paddleocr-vl-1.8-mlx-6bit"
+PADDLE_ENGINES = {
+    "paddle-1.8": (PADDLE, "paddle-env", "paddle_infer.py"),
+    "paddle-mlx-6bit": (PADDLE_MLX, "paddle-mlx-env", "paddle_mlx.py"),
+}
+PADDLE_WARNING = "PaddleOCR-VL-1.8 không đọc đủ trang. Đã thử Tesseract dự phòng, cần kiểm tra lại."
+LOCATIONS = re.compile(r"(?:<\|LOC_\d{1,4}\|>){8}$")
+
+
+def _spotting(text, width, height):
+    words = []
+    for line in text.strip().splitlines():
+        if not line.strip():
+            continue
+        match = LOCATIONS.search(line)
+        if not match or match.start() == 0 or "<|LOC_" in line[: match.start()]:
+            return []
+        coords = [int(n) for n in re.findall(r"\d+", match[0])]
+        if max(coords) > 1000:
+            return []
+        xs = [x * width / 1000 for x in coords[::2]]
+        ys = [y * height / 1000 for y in coords[1::2]]
+        label = line[: match.start()].strip()
+        if not label or min(xs) >= max(xs) or min(ys) >= max(ys):
+            return []
+        words.append((min(xs), min(ys), max(xs), max(ys), label, None))
+    return words
+
+
+def _paddle(image, locator, notices, timeout, runtime, script):
+    root = Path(__file__).resolve().parents[3]
+    # Keep a margin around ink on scans with large white borders.
+    box = image.convert("L").point(lambda p: 255 if p < 225 else 0).getbbox()
+    if not box:
+        return []
+    x, y, right, bottom = box
+    image = image.crop(
+        (
+            max(0, x - 32),
+            max(0, y - 32),
+            min(image.width, right + 32),
+            min(image.height, bottom + 32),
+        )
+    )
+    if max(image.size) > 12 * min(image.size):
+        return []
+    buf = BytesIO()
+    image.convert("RGB").save(buf, format="PNG")
+    env = {k: os.environ[k] for k in ("PATH", "TMPDIR", "LANG", "LC_ALL") if k in os.environ}
+    env.update(
+        HF_HUB_OFFLINE="1",
+        HF_HUB_DISABLE_TELEMETRY="1",
+        PYTORCH_ENABLE_MPS_FALLBACK="1",
+        TOKENIZERS_PARALLELISM="false",
+        OMP_NUM_THREADS="2",
+    )
+    result = subprocess.run(
+        [root / ".local" / runtime / "bin/python", "-I", root / "backend/zeikan" / script],
+        input=buf.getvalue(),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        env=env,
+        timeout=timeout,
+        check=True,
+    )
+    words = _spotting(result.stdout.decode("utf-8"), *image.size)
+    if not words:
+        return []
+    h = sorted(w[3] - w[1] for w in words)[len(words) // 2]
+    return layout_rows(words, locator, max(2, h * 0.45), max(3, h * 0.55), notices)
+
+
+def _ocr(image, locator, notices, deadline):
+    selected = PADDLE_ENGINES.get(os.environ.get("ZEIKAN_OCR", ""))
+    if selected:
+        method, runtime, script = selected
+        left = deadline - time.monotonic()
+        if left > 16:
+            try:
+                rows = _paddle(image, locator, notices, min(92, left - 14), runtime, script)
+                if rows:
+                    return rows, method
+            except (OSError, subprocess.SubprocessError, UnicodeError):
+                pass
+        if deadline - time.monotonic() < 13:
+            note_limit(notices)
+            return [], "ocr"
+        notices.append(PADDLE_WARNING)
+    return _tesseract(image, locator, notices), "ocr"
+
+
+def _tesseract(image, locator: str, notices: list[str]) -> list[list[Cell]]:
     import pytesseract
     from PIL import ImageOps
 
@@ -232,6 +327,7 @@ def _pdf(data: bytes, notices: list[str]) -> list[Source]:
     from PIL import Image
 
     sources = []
+    deadline = time.monotonic() + 140
     ocr_pages = 0
     with pymupdf.open(stream=data, filetype="pdf") as pdf:
         if pdf.needs_pass:
@@ -264,9 +360,9 @@ def _pdf(data: bytes, notices: list[str]) -> list[Source]:
                         matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csRGB, alpha=False
                     )
                     image = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
-                    recognized = _ocr(image, locator, notices)
+                    recognized, engine = _ocr(image, locator, notices, deadline)
                     if recognized:
-                        rows, method = recognized, "ocr"
+                        rows, method = recognized, engine
                     else:
                         notices.append(OCR_WARNING)
             sources.append(Source(locator, "", method, rows))
@@ -281,10 +377,12 @@ def _image(data: bytes, notices: list[str]) -> list[Source]:
             raise ExtractionError("Ảnh vượt giới hạn kích thước để nhận dạng.")
         if getattr(image, "n_frames", 1) > 1:
             note_limit(notices)
-        rows = _ocr(ImageOps.exif_transpose(image), "image:1", notices)
+        rows, engine = _ocr(
+            ImageOps.exif_transpose(image), "image:1", notices, time.monotonic() + 140
+        )
     if not rows:
         notices.append(OCR_WARNING)
-    return [Source("image:1", "", "ocr", rows)]
+    return [Source("image:1", "", engine, rows)]
 
 
 def _text_rows(body: str, locator: str, notices: list[str]) -> list[list[Cell]]:
