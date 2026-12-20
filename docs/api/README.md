@@ -1,6 +1,6 @@
 # Hợp đồng API v1
 
-Dùng [Swagger](https://zeikan-api.thanhpham1108-work.workers.dev/docs) để gọi trực tiếp hoặc nhập [openapi.json](openapi.json) vào công cụ phát triển. Dữ liệu ví dụ trong tài liệu này là dữ liệu giả. Các đường dẫn nghiệp vụ bên dưới có tiền tố `/api/v1`.
+Dùng [Swagger trên máy phát triển](http://127.0.0.1:8021/docs) để gọi trực tiếp hoặc nhập [openapi.json](openapi.json) vào công cụ phát triển. Dữ liệu ví dụ trong tài liệu này là dữ liệu giả. Các đường dẫn nghiệp vụ bên dưới có tiền tố `/api/v1`.
 
 ## Phiên đăng nhập
 

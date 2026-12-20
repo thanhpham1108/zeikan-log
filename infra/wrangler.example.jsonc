@@ -10,7 +10,7 @@
   "vpc_services": [
     {
       "binding": "API",
-      "service_id": "01a28df6-e514-7bb0-a738-bf8c965e03f9"
+      "service_id": "YOUR_VPC_SERVICE_ID"
     }
   ]
 }

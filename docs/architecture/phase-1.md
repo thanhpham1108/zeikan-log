@@ -1,8 +1,8 @@
 # Kiến trúc vận hành giai đoạn 1
 
-**Địa chỉ thử nghiệm** — [ZEIKAN API](https://zeikan-api.thanhpham1108-work.workers.dev/docs) · [OpenAPI](../api/openapi.json) · [Ánh xạ và quy tắc](mapping.md) · [Nhật ký thiết lập](setup-changes.md)
+[Giao diện thử nghiệm](https://zeikan-preview.pages.dev/) · [OpenAPI](../api/openapi.json) · [Ánh xạ và quy tắc](mapping.md) · [Vận hành](../development.md)
 
-Mục tiêu của giai đoạn này là nhận chứng từ, tạo bản nháp có thể kiểm tra, tra cứu HS độc lập và lưu quyết định của người lập. Phạm vi dừng ở trạng thái nội bộ. Dashboard, trình xem chứng từ và hội thoại trực quan là công việc của giai đoạn 2.
+Bản thử nhận chứng từ, tạo bản nháp, hỗ trợ tra cứu HS và lưu quyết định của người lập. Trang giới thiệu và video dùng dữ liệu mẫu, chạy độc lập trên Cloudflare Pages. Không gian làm việc yêu cầu đăng nhập. Luồng nghiệp vụ dừng ở bản nháp nội bộ.
 
 ## Thành phần đang chạy
 
@@ -25,7 +25,7 @@ flowchart LR
 
 | Lớp | Thành phần | Ranh giới |
 | --- | --- | --- |
-| HTTPS | [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/), `infra/gateway.mjs` | Chỉ chuyển tiếp API, tài liệu và health. Bỏ cookie, giới hạn phương thức và dung lượng. Không lưu cache phản hồi nghiệp vụ |
+| HTTPS | [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/), `infra/gateway.mjs` | Chỉ chuyển tiếp API và health. Swagger và lược đồ API ở máy phát triển. Bỏ cookie, giới hạn phương thức và dung lượng. Không lưu cache phản hồi nghiệp vụ |
 | Đường kết nối | [Workers VPC Service](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/) và cloudflared | Binding `API` cố định vào dịch vụ `zeikan-dev-api` trên `127.0.0.1:8021`. Không có tuyến trực tiếp tới PostgreSQL hoặc cổng kho tệp |
 | HTTP | FastAPI, Pydantic, SQLAlchemy 2 | Xác thực, phân quyền theo đơn vị, kiểm tra dữ liệu, ghi giao dịch và trả hợp đồng JSON |
 | Tác vụ nền | Tiến trình Python riêng, hàng đợi PostgreSQL | Đọc tệp, phân nhóm trang hoặc sheet, OCR, giữ nguồn, tạo tác vụ tệp đính kèm |
@@ -65,8 +65,8 @@ Hai bản migration [0001](../../backend/migrations/versions/0001_zeikan_core.py
 
 ## Vận hành an toàn
 
-- Xem [README](../../README.md) để chạy, dừng và kiểm tra. Trình quản lý chờ kho tệp, API, worker và kết nối Tunnel. Không chạy hai máy chung nhánh nhưng dùng hai kho tệp riêng.
-- Token máy chủ, chuỗi kết nối, mật khẩu ban đầu và dữ liệu runtime nằm ngoài Git. Mật khẩu đăng nhập lưu trong DB dưới dạng Argon2. Tài khoản `manager` có vai trò `editor`. Chưa có giao diện cấp tài khoản, khôi phục mật khẩu hoặc MFA.
+- Xem [hướng dẫn vận hành](../development.md) để chạy, dừng và kiểm tra. Trình quản lý chờ kho tệp, API, worker và kết nối Tunnel. Không chạy hai máy chung nhánh nhưng dùng hai kho tệp riêng.
+- Token máy chủ, chuỗi kết nối, mật khẩu ban đầu và dữ liệu runtime nằm ngoài Git. Mật khẩu đăng nhập lưu trong DB dưới dạng Argon2. Tài khoản khởi tạo có vai trò `editor`. Chưa có giao diện cấp tài khoản, khôi phục mật khẩu hoặc MFA.
 - Khi đổi máy, dừng ghi, sao lưu riêng dữ liệu quan hệ và `.local/r2` theo cùng mốc thời gian. Giữ token và cấu hình trong kênh riêng, khôi phục rồi đối chiếu tệp theo digest. Hiện chưa có lịch sao lưu tự động hoặc diễn tập khôi phục ngoài máy.
 - Khi API chậm, kiểm tra `/health` trước, sau đó `/api/v1/ready` bằng phiên hợp lệ. Xem `.local/stack.log` trên máy. Nếu URL có lỗi 503, kiểm tra `scripts/serve.py status` và kết nối mạng của Mac. Cấm đưa nhật ký hoặc chứng từ vào kho mã công khai.
-- Giai đoạn 2 có thể gọi API cùng origin hoặc đặt danh sách origin cụ thể qua `ZEIKAN_ALLOWED_ORIGINS` phân tách bằng dấu phẩy. Không dùng wildcard. Hiện chưa triển khai Vue hoặc Pages.
+- Cấu hình đúng origin của giao diện trong `ZEIKAN_ALLOWED_ORIGINS`, phân tách bằng dấu phẩy nếu có nhiều địa chỉ. Không dùng wildcard. Trang giới thiệu hoạt động ngay cả khi máy chủ API tạm dừng.

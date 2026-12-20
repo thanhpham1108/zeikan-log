@@ -19,8 +19,40 @@ Thumbs.db
 docs/**/*.rar
 docs/**/*.zip
 
+# Per-machine tools and deployed resource identifiers
+/.codex/config.toml
+/.agents/skills/neon/
+/.agents/skills/neon-*/
+/infra/wrangler.jsonc
+**/.dev.vars
+**/.dev.vars.*
+!**/.dev.vars.example
+*.local.env
+*.env.local
+
+# Credentials, database snapshots and document intake
+login.json
+credentials.json
+*.token
+*.pem
+*.p12
+*.pfx
+*.key
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.bak
+*.msg
+*.eml
+/backups/
+/uploads/
+/secrets/
+
 # Internal shipment records, unredacted workbooks and research scratch files
 /docs/research/DE_TAI_01_ZEIKAN_CUSTOMS_DOCUMENT_PROCESSING_SYSTEM/
+/docs/architecture/setup-changes.md
+/docs/architecture/outputs/
 /docs/architecture/zeikan-output-tkx-tkn.html
 /docs/architecture/zeikan-output-tkx-tkn.xlsx
 /docs/architecture/zeikan-truong-dau-ra.xlsx
