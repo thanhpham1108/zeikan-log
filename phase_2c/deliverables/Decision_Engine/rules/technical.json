@@ -1,0 +1,2917 @@
+[
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0003",
+      "ATTR-0005",
+      "ATTR-0006",
+      "ATTR-0007",
+      "ATTR-0008",
+      "ATTR-0009",
+      "ATTR-0010",
+      "ATTR-0011",
+      "ATTR-0012",
+      "ATTR-0013",
+      "ATTR-0014",
+      "ATTR-0018",
+      "ATTR-0019",
+      "ATTR-0022",
+      "ATTR-0023",
+      "ATTR-0024",
+      "ATTR-0027",
+      "ATTR-0028",
+      "ATTR-0029",
+      "ATTR-0030",
+      "ATTR-0031",
+      "ATTR-0032",
+      "ATTR-0033",
+      "ATTR-0034",
+      "ATTR-0037",
+      "ATTR-0038",
+      "ATTR-0041",
+      "ATTR-0043",
+      "ATTR-0044",
+      "ATTR-0045",
+      "ATTR-0048",
+      "ATTR-0049",
+      "ATTR-0054",
+      "ATTR-0058",
+      "ATTR-0059",
+      "ATTR-0064",
+      "ATTR-0068",
+      "ATTR-0075",
+      "ATTR-0077",
+      "ATTR-0078",
+      "ATTR-0079",
+      "ATTR-0080",
+      "ATTR-0081",
+      "ATTR-0082",
+      "ATTR-0083",
+      "ATTR-0084",
+      "ATTR-0085",
+      "ATTR-0086",
+      "ATTR-0087",
+      "ATTR-0088",
+      "ATTR-0089",
+      "ATTR-0090",
+      "ATTR-0097",
+      "ATTR-0100",
+      "ATTR-0101",
+      "ATTR-0102",
+      "ATTR-0105",
+      "ATTR-0109",
+      "ATTR-0110",
+      "ATTR-0112",
+      "ATTR-0113",
+      "ATTR-0114",
+      "ATTR-0116",
+      "ATTR-0119",
+      "ATTR-0123",
+      "ATTR-0124",
+      "ATTR-0125",
+      "ATTR-0126",
+      "ATTR-0127",
+      "ATTR-0128",
+      "ATTR-0131",
+      "ATTR-0132",
+      "ATTR-0137",
+      "ATTR-0140",
+      "ATTR-0141",
+      "ATTR-0142",
+      "ATTR-0143",
+      "ATTR-0145",
+      "ATTR-0147",
+      "ATTR-0149",
+      "ATTR-0151",
+      "ATTR-0154",
+      "ATTR-0156",
+      "ATTR-0160",
+      "ATTR-0163",
+      "ATTR-0164",
+      "ATTR-0165",
+      "ATTR-0166",
+      "ATTR-0167",
+      "ATTR-0169",
+      "ATTR-0171",
+      "ATTR-0172",
+      "ATTR-0175",
+      "ATTR-0176",
+      "ATTR-0177",
+      "ATTR-0178",
+      "ATTR-0179",
+      "ATTR-0180",
+      "ATTR-0183",
+      "ATTR-0188",
+      "ATTR-0192",
+      "ATTR-0195",
+      "ATTR-0198",
+      "ATTR-0200",
+      "ATTR-0201",
+      "ATTR-0203",
+      "ATTR-0205",
+      "ATTR-0207",
+      "ATTR-0208",
+      "ATTR-0209",
+      "ATTR-0210",
+      "ATTR-0211",
+      "ATTR-0214",
+      "ATTR-0215",
+      "ATTR-0217",
+      "ATTR-0220",
+      "ATTR-0221",
+      "ATTR-0223",
+      "ATTR-0225",
+      "ATTR-0226",
+      "ATTR-0227",
+      "ATTR-0228",
+      "ATTR-0229",
+      "ATTR-0230",
+      "ATTR-0231"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Giữ chuỗi, số 0 đầu và dấu tiếng Việt. Không nhận số, NUL hay khoảng trắng thay nội dung.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Giá trị không phù hợp kiểu text của chỉ tiêu.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "12 kiểu số",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "0012",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Chuỗi Unicode và mã dạng chữ",
+    "primary_ids": [],
+    "pseudocode": "Giữ chuỗi, số 0 đầu và dấu tiếng Việt. Không nhận số, NUL hay khoảng trắng thay nội dung.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "source_value"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-TEXT",
+    "rule_type": "FORMAT_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0020",
+      "ATTR-0021",
+      "ATTR-0052",
+      "ATTR-0074",
+      "ATTR-0093",
+      "ATTR-0157"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Kiểm tra khoảng số nguyên có dấu 32 bit, tách giá trị logic.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Giá trị không phù hợp kiểu integer của chỉ tiêu.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "2147483648",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "2147483647",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Số nguyên 32 bit",
+    "primary_ids": [],
+    "pseudocode": "Kiểm tra khoảng số nguyên có dấu 32 bit, tách giá trị logic.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "source_value"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-INTEGER",
+    "rule_type": "FORMAT_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0053",
+      "ATTR-0076",
+      "ATTR-0115",
+      "ATTR-0121",
+      "ATTR-0122",
+      "ATTR-0133",
+      "ATTR-0134",
+      "ATTR-0138",
+      "ATTR-0144",
+      "ATTR-0146",
+      "ATTR-0148",
+      "ATTR-0150",
+      "ATTR-0155",
+      "ATTR-0168",
+      "ATTR-0170",
+      "ATTR-0173",
+      "ATTR-0174",
+      "ATTR-0185",
+      "ATTR-0186",
+      "ATTR-0187",
+      "ATTR-0189",
+      "ATTR-0190",
+      "ATTR-0191",
+      "ATTR-0194",
+      "ATTR-0196",
+      "ATTR-0197",
+      "ATTR-0199",
+      "ATTR-0202",
+      "ATTR-0204",
+      "ATTR-0206",
+      "ATTR-0216",
+      "ATTR-0218",
+      "ATTR-0219",
+      "ATTR-0222",
+      "ATTR-0224"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Giữ tối đa 26 chữ số nguyên và 12 chữ số thập phân. Không nhận số dấu phẩy động.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Giá trị không phù hợp kiểu numeric của chỉ tiêu.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "0.0000000000001",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "0.000000000001",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Độ chính xác số thập phân",
+    "primary_ids": [],
+    "pseudocode": "Giữ tối đa 26 chữ số nguyên và 12 chữ số thập phân. Không nhận số dấu phẩy động.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "source_value"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-DECIMAL",
+    "rule_type": "FORMAT_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0017",
+      "ATTR-0050",
+      "ATTR-0051",
+      "ATTR-0057",
+      "ATTR-0063",
+      "ATTR-0065",
+      "ATTR-0069",
+      "ATTR-0070",
+      "ATTR-0091",
+      "ATTR-0092",
+      "ATTR-0094",
+      "ATTR-0111"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Kiểm tra ngày tồn tại, viết đủ năm, tháng và ngày theo ISO.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Giá trị không phù hợp kiểu date của chỉ tiêu.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "2025-02-29",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "2024-02-29",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Ngày lịch",
+    "primary_ids": [],
+    "pseudocode": "Kiểm tra ngày tồn tại, viết đủ năm, tháng và ngày theo ISO.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "source_value"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-DATE",
+    "rule_type": "FORMAT_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0015",
+      "ATTR-0016",
+      "ATTR-0046",
+      "ATTR-0047"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Đọc thời điểm ISO. Trường nguồn chưa ghi múi giờ được giữ nguyên, không tự suy ra giờ UTC.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Giá trị không phù hợp kiểu timestamp của chỉ tiêu.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "2026-12-20T25:00:00",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "2026-12-20T12:00:00",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Thời điểm của bản ghi",
+    "primary_ids": [],
+    "pseudocode": "Đọc thời điểm ISO. Trường nguồn chưa ghi múi giờ được giữ nguyên, không tự suy ra giờ UTC.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "source_value"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-TIME",
+    "rule_type": "FORMAT_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0020",
+      "ATTR-0021",
+      "ATTR-0052",
+      "ATTR-0074",
+      "ATTR-0093",
+      "ATTR-0157"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Áp dụng cho sáu cột có CHECK không âm, kể cả khi giá trị bằng 0.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Chỉ tiêu đếm không được âm.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        -1,
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        0,
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Chỉ tiêu đếm không âm",
+    "primary_ids": [],
+    "pseudocode": "Đánh giá count_field GREATER_OR_EQUAL 0",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "count_field"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-COUNT",
+    "rule_type": "FORMAT_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": {
+      "field": "count_field",
+      "operator": "GREATER_OR_EQUAL",
+      "value": 0
+    },
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0003",
+      "ATTR-0005",
+      "ATTR-0006",
+      "ATTR-0007",
+      "ATTR-0008",
+      "ATTR-0009",
+      "ATTR-0010",
+      "ATTR-0011",
+      "ATTR-0012",
+      "ATTR-0013",
+      "ATTR-0014",
+      "ATTR-0015",
+      "ATTR-0016",
+      "ATTR-0017",
+      "ATTR-0018",
+      "ATTR-0019",
+      "ATTR-0020",
+      "ATTR-0021",
+      "ATTR-0022",
+      "ATTR-0023",
+      "ATTR-0024",
+      "ATTR-0027",
+      "ATTR-0028",
+      "ATTR-0029",
+      "ATTR-0030",
+      "ATTR-0031",
+      "ATTR-0032",
+      "ATTR-0033",
+      "ATTR-0034",
+      "ATTR-0037",
+      "ATTR-0038",
+      "ATTR-0041",
+      "ATTR-0043",
+      "ATTR-0044",
+      "ATTR-0045",
+      "ATTR-0046",
+      "ATTR-0047",
+      "ATTR-0048",
+      "ATTR-0049",
+      "ATTR-0050",
+      "ATTR-0051",
+      "ATTR-0052",
+      "ATTR-0053",
+      "ATTR-0054",
+      "ATTR-0057",
+      "ATTR-0058",
+      "ATTR-0059",
+      "ATTR-0063",
+      "ATTR-0064",
+      "ATTR-0065",
+      "ATTR-0068",
+      "ATTR-0069",
+      "ATTR-0070",
+      "ATTR-0074",
+      "ATTR-0075",
+      "ATTR-0076",
+      "ATTR-0077",
+      "ATTR-0078",
+      "ATTR-0079",
+      "ATTR-0080",
+      "ATTR-0081",
+      "ATTR-0082",
+      "ATTR-0083",
+      "ATTR-0084",
+      "ATTR-0085",
+      "ATTR-0086",
+      "ATTR-0087",
+      "ATTR-0088",
+      "ATTR-0089",
+      "ATTR-0090",
+      "ATTR-0091",
+      "ATTR-0092",
+      "ATTR-0093",
+      "ATTR-0094",
+      "ATTR-0097",
+      "ATTR-0100",
+      "ATTR-0101",
+      "ATTR-0102",
+      "ATTR-0105",
+      "ATTR-0109",
+      "ATTR-0110",
+      "ATTR-0111",
+      "ATTR-0112",
+      "ATTR-0113",
+      "ATTR-0114",
+      "ATTR-0115",
+      "ATTR-0116",
+      "ATTR-0119",
+      "ATTR-0121",
+      "ATTR-0122",
+      "ATTR-0123",
+      "ATTR-0124",
+      "ATTR-0125",
+      "ATTR-0126",
+      "ATTR-0127",
+      "ATTR-0128",
+      "ATTR-0131",
+      "ATTR-0132",
+      "ATTR-0133",
+      "ATTR-0134",
+      "ATTR-0137",
+      "ATTR-0138",
+      "ATTR-0140",
+      "ATTR-0141",
+      "ATTR-0142",
+      "ATTR-0143",
+      "ATTR-0144",
+      "ATTR-0145",
+      "ATTR-0146",
+      "ATTR-0147",
+      "ATTR-0148",
+      "ATTR-0149",
+      "ATTR-0150",
+      "ATTR-0151",
+      "ATTR-0154",
+      "ATTR-0155",
+      "ATTR-0156",
+      "ATTR-0157",
+      "ATTR-0160",
+      "ATTR-0163",
+      "ATTR-0164",
+      "ATTR-0165",
+      "ATTR-0166",
+      "ATTR-0167",
+      "ATTR-0168",
+      "ATTR-0169",
+      "ATTR-0170",
+      "ATTR-0171",
+      "ATTR-0172",
+      "ATTR-0173",
+      "ATTR-0174",
+      "ATTR-0175",
+      "ATTR-0176",
+      "ATTR-0177",
+      "ATTR-0178",
+      "ATTR-0179",
+      "ATTR-0180",
+      "ATTR-0183",
+      "ATTR-0185",
+      "ATTR-0186",
+      "ATTR-0187",
+      "ATTR-0188",
+      "ATTR-0189",
+      "ATTR-0190",
+      "ATTR-0191",
+      "ATTR-0192",
+      "ATTR-0194",
+      "ATTR-0195",
+      "ATTR-0196",
+      "ATTR-0197",
+      "ATTR-0198",
+      "ATTR-0199",
+      "ATTR-0200",
+      "ATTR-0201",
+      "ATTR-0202",
+      "ATTR-0203",
+      "ATTR-0204",
+      "ATTR-0205",
+      "ATTR-0206",
+      "ATTR-0207",
+      "ATTR-0208",
+      "ATTR-0209",
+      "ATTR-0210",
+      "ATTR-0211",
+      "ATTR-0214",
+      "ATTR-0215",
+      "ATTR-0216",
+      "ATTR-0217",
+      "ATTR-0218",
+      "ATTR-0219",
+      "ATTR-0220",
+      "ATTR-0221",
+      "ATTR-0222",
+      "ATTR-0223",
+      "ATTR-0224",
+      "ATTR-0225",
+      "ATTR-0226",
+      "ATTR-0227",
+      "ATTR-0228",
+      "ATTR-0229",
+      "ATTR-0230",
+      "ATTR-0231"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Khóa thuộc tính phải thuộc đúng bảng. Đối chiếu chiều và cấp dòng.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Sai bảng, chiều quan sát hoặc liên kết dòng.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "ATTR-0164 trong shipments",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "ATTR-0164 thuộc declaration_items",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Đúng phạm vi trường nguồn",
+    "primary_ids": [],
+    "pseudocode": "Khóa thuộc tính phải thuộc đúng bảng. Đối chiếu chiều và cấp dòng.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "attribute_owner"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-ROLE",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0044",
+      "ATTR-0054",
+      "ATTR-0125",
+      "ATTR-0166",
+      "ATTR-0226",
+      "ATTR-0227",
+      "ATTR-0228",
+      "ATTR-0229",
+      "ATTR-0230",
+      "ATTR-0231"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PHASE1_ROW",
+    "dependencies": [],
+    "description_vi": "Lưu nguyên chỉ tiêu chưa xác minh và ngăn đưa vào công thức.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần xác nhận ý nghĩa chỉ tiêu gốc.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Dùng hậu tố làm thuế suất",
+        "HUMAN_REVIEW"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Lưu riêng hậu tố",
+        "HUMAN_REVIEW"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Giữ trường chưa rõ nghĩa",
+    "primary_ids": [],
+    "pseudocode": "Lưu nguyên chỉ tiêu chưa xác minh và ngăn đưa vào công thức.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "attribute_uncertain"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "DATA-UNRESOLVED",
+    "rule_type": "HUMAN_REVIEW",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "REQUIRES_EXPERT_REVIEW",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Đổi IMP thành IMPORT và EXP thành EXPORT. Không nhận BOTH ở hồ sơ.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Bổ sung chiều hàng nhập hoặc xuất.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "BOTH",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "IMPORT",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Chiều hàng",
+    "primary_ids": [],
+    "pseudocode": "Đánh giá trade_direction IN ['IMPORT', 'EXPORT']",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "trade_direction"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-DIRECTION",
+    "rule_type": "MANDATORY",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": {
+      "field": "trade_direction",
+      "operator": "IN",
+      "value": [
+        "IMPORT",
+        "EXPORT"
+      ]
+    },
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0015"
+    ],
+    "authority": "TECHNICAL_SPECIFICATION",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Không thay mốc áp dụng bằng ngày chạy chương trình.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần ngày áp dụng để đối chiếu quy định.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "2026-02-30",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "2026-12-20",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Mốc áp dụng",
+    "primary_ids": [],
+    "pseudocode": "Đánh giá legal_effective_date EXISTS",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "legal_effective_date"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-DATE",
+    "rule_type": "MANDATORY",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": {
+      "field": "legal_effective_date",
+      "operator": "EXISTS"
+    },
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0021",
+      "ATTR-0163"
+    ],
+    "authority": "BUSINESS_POLICY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Bản nháp được bổ sung sau. Không suy ra đủ hồ sơ từ tổng số dòng ghi trên tờ khai.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "PRE_SUBMISSION",
+    "error_vi": "Cần ít nhất một dòng hàng cho hồ sơ trước khi gửi.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        0,
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        1,
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Có dòng hàng",
+    "primary_ids": [],
+    "pseudocode": "Đánh giá item_count GREATER_THAN 0",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "item_count"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-ITEMS",
+    "rule_type": "MANDATORY",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": {
+      "field": "item_count",
+      "operator": "GREATER_THAN",
+      "value": 0
+    },
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0163"
+    ],
+    "authority": "BUSINESS_POLICY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Giữ định danh dòng dạng chữ. Không tự sinh lại từ thứ tự danh sách.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "PRE_SUBMISSION",
+    "error_vi": "Bổ sung số dòng khi chuẩn bị gửi.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "   ",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "001",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Số thứ tự dòng",
+    "primary_ids": [],
+    "pseudocode": "Đánh giá line_number EXISTS",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "line_number"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-LINE",
+    "rule_type": "MANDATORY",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": {
+      "field": "line_number",
+      "operator": "EXISTS"
+    },
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0167"
+    ],
+    "authority": "BUSINESS_POLICY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Bắt buộc ở bước kiểm tra nội bộ. Không tự phân loại bằng tên hàng.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "PRE_SUBMISSION",
+    "error_vi": "Bổ sung mô tả trước khi chuyển kiểm tra.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "  ",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Cáp đồng 5 m",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Mô tả hàng",
+    "primary_ids": [],
+    "pseudocode": "Đánh giá description EXISTS",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "description"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-DESCRIPTION",
+    "rule_type": "MANDATORY",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": {
+      "field": "description",
+      "operator": "EXISTS"
+    },
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0164"
+    ],
+    "authority": "TECHNICAL_SPECIFICATION",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Ưu tiên phiên bản của dòng, kiểm tra sự phù hợp với hồ sơ.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần phiên bản danh mục để tra mã.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "  ",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "VN-TT31-2022",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Phiên bản danh mục",
+    "primary_ids": [],
+    "pseudocode": "Đánh giá hs_version EXISTS",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "hs_version"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-HS-VERSION",
+    "rule_type": "MANDATORY",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": {
+      "field": "hs_version",
+      "operator": "EXISTS"
+    },
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0164"
+    ],
+    "authority": "TECHNICAL_SPECIFICATION",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Bỏ đúng dấu chấm ở dạng 4.2.2, kiểm tra chuỗi tám số ASCII và thành viên tại ngày tra.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Mã không đúng định dạng hoặc không xác định được trong phiên bản yêu cầu.",
+    "evidence": "HS-VN-31 · HS-VN-72",
+    "examples": {
+      "invalid": [
+        "1012100",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "01012100",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "REFERENCE_LOOKUP",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [
+      "HS-VN-31",
+      "HS-VN-72"
+    ],
+    "name_vi": "Mã HS quốc gia",
+    "primary_ids": [],
+    "pseudocode": "Bỏ đúng dấu chấm ở dạng 4.2.2, kiểm tra chuỗi tám số ASCII và thành viên tại ngày tra.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "hs_code",
+      "hs_version",
+      "legal_effective_date"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-HS",
+    "rule_type": "REFERENCE_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "PERIODIC"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0033",
+      "ATTR-0177"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "ORIGIN",
+    "dependencies": [],
+    "description_vi": "So mã hai chữ cái với danh mục M49. Mã nghiệp vụ riêng cần xác nhận.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Kiểm tra mã nước, phạm vi và kỳ sử dụng.",
+    "evidence": "REF-COUNTRY",
+    "examples": {
+      "invalid": [
+        "ZZ",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "VN",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "REFERENCE_LOOKUP",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [
+      "REF-COUNTRY"
+    ],
+    "name_vi": "Mã quốc gia hoặc vùng",
+    "primary_ids": [],
+    "pseudocode": "So mã hai chữ cái với danh mục M49. Mã nghiệp vụ riêng cần xác nhận.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "country"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-COUNTRY",
+    "rule_type": "REFERENCE_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "PERIODIC"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0114",
+      "ATTR-0137",
+      "ATTR-0145",
+      "ATTR-0147",
+      "ATTR-0149",
+      "ATTR-0151",
+      "ATTR-0156",
+      "ATTR-0175",
+      "ATTR-0188",
+      "ATTR-0192",
+      "ATTR-0195",
+      "ATTR-0200",
+      "ATTR-0205",
+      "ATTR-0207",
+      "ATTR-0217",
+      "ATTR-0223",
+      "ATTR-0225"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "AMOUNT",
+    "dependencies": [],
+    "description_vi": "Đối chiếu mã với danh sách ISO 4217 và loại mã thử, mã không có tiền tệ.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Đồng tiền chưa được hỗ trợ cho tính toán.",
+    "evidence": "REF-CURRENCY",
+    "examples": {
+      "invalid": [
+        "XXX",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "VND",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "REFERENCE_LOOKUP",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [
+      "REF-CURRENCY"
+    ],
+    "name_vi": "Đơn vị tiền tệ",
+    "primary_ids": [],
+    "pseudocode": "Đối chiếu mã với danh sách ISO 4217 và loại mã thử, mã không có tiền tệ.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "currency"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-CURRENCY",
+    "rule_type": "REFERENCE_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "PERIODIC"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0075",
+      "ATTR-0077",
+      "ATTR-0169",
+      "ATTR-0171",
+      "ATTR-0176",
+      "ATTR-0198",
+      "ATTR-0201"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "QUANTITY",
+    "dependencies": [],
+    "description_vi": "Tra tập mã đơn vị tham khảo. Không tự đổi giữa khối lượng và số chiếc.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Đơn vị cần đối chiếu danh mục theo nghiệp vụ.",
+    "evidence": "REF-UNIT",
+    "examples": {
+      "invalid": [
+        "QZZ",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "KGM",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "REFERENCE_LOOKUP",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [
+      "REF-UNIT"
+    ],
+    "name_vi": "Đơn vị đo",
+    "primary_ids": [],
+    "pseudocode": "Tra tập mã đơn vị tham khảo. Không tự đổi giữa khối lượng và số chiếc.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "unit"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-UNIT",
+    "rule_type": "REFERENCE_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "LOW",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "PERIODIC"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0009"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Sàng lọc ký tự chữ số ASCII và chữ in hoa. Cần bảng mã đúng phiên bản để xác nhận thành viên.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "PRE_SUBMISSION",
+    "error_vi": "Xác nhận mã loại hình với danh mục nghiệp vụ của ngày đăng ký.",
+    "evidence": "HQ-TYPE-GUIDANCE",
+    "examples": {
+      "invalid": [
+        "? ?",
+        "HUMAN_REVIEW"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "A11",
+        "HUMAN_REVIEW"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "REFERENCE_LOOKUP",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [
+      "HQ-TYPE-GUIDANCE"
+    ],
+    "name_vi": "Mã loại hình",
+    "primary_ids": [],
+    "pseudocode": "Sàng lọc ký tự chữ số ASCII và chữ in hoa. Cần bảng mã đúng phiên bản để xác nhận thành viên.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "procedure_code"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-PROCEDURE",
+    "rule_type": "REFERENCE_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "PARTIALLY_VERIFIED",
+    "volatility": "PERIODIC"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0013"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Sàng lọc ký tự chữ số ASCII và chữ in hoa. Cần bảng mã đúng phiên bản để xác nhận thành viên.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "PRE_SUBMISSION",
+    "error_vi": "Xác nhận mã cơ quan hải quan với danh mục nghiệp vụ của ngày đăng ký.",
+    "evidence": "HQ-OFFICE-EXAMPLE",
+    "examples": {
+      "invalid": [
+        "? ?",
+        "HUMAN_REVIEW"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "01XX",
+        "HUMAN_REVIEW"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "REFERENCE_LOOKUP",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [
+      "HQ-OFFICE-EXAMPLE"
+    ],
+    "name_vi": "Mã cơ quan hải quan",
+    "primary_ids": [],
+    "pseudocode": "Sàng lọc ký tự chữ số ASCII và chữ in hoa. Cần bảng mã đúng phiên bản để xác nhận thành viên.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "customs_office"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-OFFICE",
+    "rule_type": "REFERENCE_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "PARTIALLY_VERIFIED",
+    "volatility": "PERIODIC"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0003",
+      "ATTR-0028",
+      "ATTR-0097",
+      "ATTR-0119"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Khi có dữ liệu, giữ nguyên số 0 đầu và không nhận ký tự điều khiển. Không áp mẫu số thuế cho mọi chủ thể.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Định danh trống hoặc có ký tự điều khiển.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Chuỗi chỉ có khoảng trắng",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "00123A",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Định danh chứng từ và chủ thể",
+    "primary_ids": [],
+    "pseudocode": "Khi có dữ liệu, giữ nguyên số 0 đầu và không nhận ký tự điều khiển. Không áp mẫu số thuế cho mọi chủ thể.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "identifier"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-IDENTIFIER",
+    "rule_type": "FORMAT_VALIDATION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "REQUEST_INFORMATION",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0074",
+      "ATTR-0075",
+      "ATTR-0076",
+      "ATTR-0077",
+      "ATTR-0168",
+      "ATTR-0169",
+      "ATTR-0170",
+      "ATTR-0171",
+      "ATTR-0174",
+      "ATTR-0175",
+      "ATTR-0176",
+      "ATTR-0197",
+      "ATTR-0198"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Khi có một thành phần, yêu cầu đủ cặp giá trị và đơn vị hoặc tiền tệ. Không gộp lượng thứ nhất, thứ hai và lượng tính thuế.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Thiếu thành phần để diễn giải số đã khai.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "12 thiếu đơn vị",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "0 KGM",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Số đo đi kèm đơn vị",
+    "primary_ids": [],
+    "pseudocode": "Khi có một thành phần, yêu cầu đủ cặp giá trị và đơn vị hoặc tiền tệ. Không gộp lượng thứ nhất, thứ hai và lượng tính thuế.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "value",
+      "unit"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-PAIR",
+    "rule_type": "CONDITIONAL",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "REQUEST_INFORMATION",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0027",
+      "ATTR-0028",
+      "ATTR-0029"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "PARTY",
+    "dependencies": [],
+    "description_vi": "Với một chủ thể được khai, cần mã hoặc tên. Không đồng nhất người xuất với người nhập.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Bổ sung định danh của bên liên quan.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "EXPORTER chỉ có vai trò",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "IMPORTER, có tên",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Vai trò người khai và đối tác",
+    "primary_ids": [],
+    "pseudocode": "Với một chủ thể được khai, cần mã hoặc tên. Không đồng nhất người xuất với người nhập.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "party_role",
+      "identifier"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "VAL-PARTY",
+    "rule_type": "CONDITIONAL",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0015",
+      "ATTR-0016"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "So sánh hai thời điểm có múi giờ khi có sửa đổi.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Thời gian thay đổi sớm hơn đăng ký.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Sửa trước đăng ký",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Sửa sau đăng ký",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Trật tự đăng ký và sửa đổi",
+    "primary_ids": [],
+    "pseudocode": "So sánh hai thời điểm có múi giờ khi có sửa đổi.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "registered_at",
+      "amended_at"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-DATE",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0021",
+      "ATTR-0163"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "So số dòng duy nhất trong bộ đang xét với tổng khai, có thể là bộ chưa đủ.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Số dòng thực nhận khác số ghi trên hồ sơ.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "2 ≠ 3",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "2 = 2",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Đối chiếu tổng số dòng",
+    "primary_ids": [],
+    "pseudocode": "So số dòng duy nhất trong bộ đang xét với tổng khai, có thể là bộ chưa đủ.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "declared_item_count",
+      "item_count"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-COUNT",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0076",
+      "ATTR-0077"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "SHIPMENT",
+    "dependencies": [],
+    "description_vi": "Chỉ so trên cùng đơn vị và cùng lô. Khối lượng tịnh là dữ kiện bổ sung.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Kiểm tra khối lượng, bao bì và đơn vị đo.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "9 KGM < 12 KGM",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "12 KGM ≥ 9 KGM",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Khối lượng cả bì và tịnh",
+    "primary_ids": [],
+    "pseudocode": "Chỉ so trên cùng đơn vị và cùng lô. Khối lượng tịnh là dữ kiện bổ sung.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "gross_weight",
+      "net_weight"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-WEIGHT",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0168",
+      "ATTR-0169",
+      "ATTR-0170",
+      "ATTR-0171",
+      "ATTR-0173",
+      "ATTR-0174",
+      "ATTR-0175",
+      "ATTR-0176"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "INVOICE_LINE",
+    "dependencies": [],
+    "description_vi": "Đối chiếu khi người cung cấp xác nhận tính trực tiếp, không phụ phí hoặc chiết khấu.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Thành tiền khác tích đơn giá với lượng đúng đơn vị.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "3 × 4 ≠ 15",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "3 × 4 = 12",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Đơn giá và thành tiền",
+    "primary_ids": [],
+    "pseudocode": "Đối chiếu khi người cung cấp xác nhận tính trực tiếp, không phụ phí hoặc chiết khấu.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "price_unit",
+      "value",
+      "currency"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-PRICE",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0114",
+      "ATTR-0115",
+      "ATTR-0173"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "INVOICE",
+    "dependencies": [],
+    "description_vi": "Xét riêng từng hóa đơn đủ dòng, đồng tiền và phạm vi so sánh. Không cộng chéo tiền tệ.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Tổng hóa đơn và tổng dòng cần đối soát.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "10 + 5 ≠ 16",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "10 + 5 = 15",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Tổng hóa đơn",
+    "primary_ids": [],
+    "pseudocode": "Xét riêng từng hóa đơn đủ dòng, đồng tiền và phạm vi so sánh. Không cộng chéo tiền tệ.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "invoice_total",
+      "invoice_lines"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-INVOICE",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0115",
+      "ATTR-0173"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Chỉ đối chiếu khi tất cả hóa đơn liên kết khai đủ và có thể so sánh.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Kiểm tra tiền dòng và các phần thuộc nhiều hóa đơn.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "20 + 80 ≠ 80",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "20 + 80 = 100",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Tiền dòng hàng qua nhiều hóa đơn",
+    "primary_ids": [],
+    "pseudocode": "Chỉ đối chiếu khi tất cả hóa đơn liên kết khai đủ và có thể so sánh.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "item_amount",
+      "invoice_lines"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-ALLOCATED",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0121",
+      "ATTR-0173",
+      "ATTR-0194",
+      "ATTR-0196"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Giữ số khai độc lập, so với trị giá tính được ở cùng cấp và cùng đồng tiền.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Có chênh lệch trị giá. Không tự sửa trị giá đã khai.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "VND 100 ≠ 110",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "VND 100 = 100",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Trị giá khai và ước tính",
+    "primary_ids": [],
+    "pseudocode": "Giữ số khai độc lập, so với trị giá tính được ở cùng cấp và cùng đồng tiền.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "declared_value",
+      "calculated_value"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-VALUE",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "WARNING",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0204",
+      "ATTR-0205"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Đối chiếu thuế xuất hoặc nhập cùng dòng và tiền tệ khi đủ căn cứ.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Kiểm tra chênh lệch thuế khai và ước tính.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "VND 5 ≠ 0",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "VND 5 = 5",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Thuế khai và ước tính",
+    "primary_ids": [],
+    "pseudocode": "Đối chiếu thuế xuất hoặc nhập cùng dòng và tiền tệ khi đủ căn cứ.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "declared_duty",
+      "calculated_duty"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CROSS-DUTY",
+    "rule_type": "CROSS_FIELD",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "MEDIUM",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0163"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Không lặp số dòng trong một tờ khai.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần xử lý xung đột trước khi sử dụng kết quả.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "01, 01",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "01, 02",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Số dòng duy nhất",
+    "primary_ids": [],
+    "pseudocode": "Không lặp số dòng trong một tờ khai.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "line_number"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CONFLICT-DUPLICATE",
+    "rule_type": "CONFLICT_DETECTION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0163",
+      "ATTR-0119"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "SHIPMENT",
+    "dependencies": [],
+    "description_vi": "Xác minh khóa tham chiếu từ hóa đơn, chứng từ, điều chỉnh và dòng bổ sung.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần xử lý xung đột trước khi sử dụng kết quả.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "I9 không tồn tại",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "I1 tồn tại",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Quan hệ giữa các bản ghi",
+    "primary_ids": [],
+    "pseudocode": "Xác minh khóa tham chiếu từ hóa đơn, chứng từ, điều chỉnh và dòng bổ sung.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "item_id"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CONFLICT-LINK",
+    "rule_type": "CONFLICT_DETECTION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0164",
+      "ATTR-0177"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Không cho ghi đè dữ kiện đã định danh hoặc để một xác nhận mô tả dùng cho mọi phạm vi.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần xử lý xung đột trước khi sử dụng kết quả.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Hai xuất xứ cho cùng dữ kiện",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Cùng xuất xứ",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Thông tin khai trái nhau",
+    "primary_ids": [],
+    "pseudocode": "Không cho ghi đè dữ kiện đã định danh hoặc để một xác nhận mô tả dùng cho mọi phạm vi.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "trade_direction",
+      "origin_country"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CONFLICT-FACT",
+    "rule_type": "CONFLICT_DETECTION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0126",
+      "ATTR-0127",
+      "ATTR-0133"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "VALUATION",
+    "dependencies": [],
+    "description_vi": "Xét nhận dạng khoản phí, trạng thái đã gồm và chiều cộng trừ.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần xử lý xung đột trước khi sử dụng kết quả.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Cước đã nằm trong giá lại cộng",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Mỗi phí một lần",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Khoản phí trùng",
+    "primary_ids": [],
+    "pseudocode": "Xét nhận dạng khoản phí, trạng thái đã gồm và chiều cộng trừ.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "expense_ref"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CONFLICT-COST",
+    "rule_type": "CONFLICT_DETECTION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0164",
+      "ATTR-0165",
+      "ATTR-0183"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "ITEM",
+    "dependencies": [],
+    "description_vi": "Giữ mọi nguồn mâu thuẫn, không xếp ưu tiên pháp lý theo ngày hoặc điểm tin cậy.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần xử lý xung đột trước khi sử dụng kết quả.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Đồng thời có cấm và cấp phép",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Không có dấu hiệu trái nhau",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Kiểm soát chồng lấn",
+    "primary_ids": [],
+    "pseudocode": "Giữ mọi nguồn mâu thuẫn, không xếp ưu tiên pháp lý theo ngày hoặc điểm tin cậy.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "regulatory_controls"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CONFLICT-CONTROL",
+    "rule_type": "CONFLICT_DETECTION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0037",
+      "ATTR-0038",
+      "ATTR-0097"
+    ],
+    "authority": "DATA_INTEGRITY",
+    "business_scope": "DOCUMENT",
+    "dependencies": [],
+    "description_vi": "Lưu bản cũ và chặn xác nhận nếu lịch sử thay thế, thời gian hoặc xác nhận mâu thuẫn.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Cần xử lý xung đột trước khi sử dụng kết quả.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Chu trình hoặc hai bản thay cùng bản gốc",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Một bản thay thế",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Lịch sử chứng từ",
+    "primary_ids": [],
+    "pseudocode": "Lưu bản cũ và chặn xác nhận nếu lịch sử thay thế, thời gian hoặc xác nhận mâu thuẫn.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "document_state"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "CONFLICT-DOCUMENT",
+    "rule_type": "CONFLICT_DETECTION",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "BLOCK",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0163",
+      "ATTR-0164"
+    ],
+    "authority": "BUSINESS_POLICY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Giữ bản nháp được bổ sung. Trước khi gửi, lỗi dữ liệu bắt buộc chặn bước nội bộ. Không tự thông quan.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "PRE_SUBMISSION",
+    "error_vi": "Hoàn thành kiểm tra nội bộ trước khi chuyển bước.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Đề nghị gửi khi còn lỗi",
+        "FAIL"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Bản nháp còn thiếu",
+        "PASS"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Kiểm soát chuyển bước",
+    "primary_ids": [],
+    "pseudocode": "Giữ bản nháp được bổ sung. Trước khi gửi, lỗi dữ liệu bắt buộc chặn bước nội bộ. Không tự thông quan.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "stage"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "WORK-REVIEW",
+    "rule_type": "WORKFLOW",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "VERIFIED",
+    "volatility": "STABLE"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": null,
+    "applicable_trade_directions": [
+      "IMPORT",
+      "EXPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0164"
+    ],
+    "authority": "BUSINESS_POLICY",
+    "business_scope": "DECLARATION",
+    "dependencies": [],
+    "description_vi": "Khi chưa có phát hành được duyệt hoặc còn thay đổi, yêu cầu chuyên gia xác nhận.",
+    "domain": null,
+    "effective_from": null,
+    "effective_to": null,
+    "enforcement_stage": "ALL",
+    "error_vi": "Bản nghiên cứu không có quyền phê duyệt pháp lý.",
+    "evidence": "Phase 1 · 02_Data_Dictionary, đặc tả kiểu và khóa",
+    "examples": {
+      "invalid": [
+        "Chỉ có ứng viên",
+        "HUMAN_REVIEW"
+      ],
+      "missing": [
+        "Vắng dữ kiện cần xét",
+        "INSUFFICIENT_INFORMATION"
+      ],
+      "valid": [
+        "Có quyết định đã duyệt",
+        "HUMAN_REVIEW"
+      ]
+    },
+    "exceptions": [],
+    "execution_method": "APPLICATION_CODE",
+    "handler": "validation",
+    "known_from": null,
+    "known_to": null,
+    "legal_reference_ids": [],
+    "name_vi": "Giới hạn chứng cứ",
+    "primary_ids": [],
+    "pseudocode": "Khi chưa có phát hành được duyệt hoặc còn thay đổi, yêu cầu chuyên gia xác nhận.",
+    "reference_strategy": "LOCAL",
+    "required_facts": [
+      "release_status"
+    ],
+    "requirement_type": null,
+    "requirements": [],
+    "rule_id": "WORK-COVERAGE",
+    "rule_type": "HUMAN_REVIEW",
+    "rule_version": "1.0.0",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": null,
+    "status": "ACTIVE",
+    "temporal_status": null,
+    "trigger_id": null,
+    "validation_conditions": null,
+    "verification_status": "REQUIRES_EXPERT_REVIEW",
+    "volatility": "STABLE"
+  }
+]

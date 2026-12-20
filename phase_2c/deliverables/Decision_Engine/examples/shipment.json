@@ -1,0 +1,178 @@
+{
+  "case_id": "DEMO-SHIP",
+  "confirmations": [
+    {
+      "confirmation_id": "CF",
+      "confirmed": true,
+      "item_ids": [
+        "A",
+        "B"
+      ],
+      "kind": "REQUIREMENT",
+      "recorded_at": "2026-12-18T15:00:00+07:00",
+      "reference": "Xác nhận thử",
+      "requirement_id": "REQ-41073ef498267fd6da77",
+      "reviewer": "TEST",
+      "rule_version": "RV-0063e9dd1cbf7151b2e0",
+      "valid_on": "2026-12-14"
+    }
+  ],
+  "declared_item_count": 2,
+  "direction": "EXPORT",
+  "documents": [
+    {
+      "document_id": "D1",
+      "expires_on": "2026-12-31",
+      "issued_on": "2026-11-02",
+      "issuer": "TEST",
+      "links": [
+        {
+          "item_ids": [
+            "A",
+            "B"
+          ],
+          "reference": "TEST",
+          "requirement_id": "REQ-41073ef498267fd6da77",
+          "verified": true
+        }
+      ],
+      "number": "001",
+      "type_code": "commercial_invoice",
+      "verification": "VERIFIED",
+      "verification_ref": "TEST"
+    }
+  ],
+  "domains": [
+    "DOCUMENT_REQUIREMENTS"
+  ],
+  "evaluation_date": "2026-12-20",
+  "facts": {
+    "buyer_must_pay": true,
+    "invoice_before_filing": false,
+    "qualifying_einvoice": false,
+    "standard_customs_dossier": true
+  },
+  "hs_version": "VN-TT31-2022",
+  "invoices": [
+    {
+      "comparable": true,
+      "complete_lines": true,
+      "invoice_id": "F1",
+      "invoice_number": "000012",
+      "lines": [
+        {
+          "amount": {
+            "amount": "31",
+            "currency": "USD"
+          },
+          "item_id": "A",
+          "line_id": "1",
+          "price_unit": "KGM",
+          "quantity": {
+            "unit": "KGM",
+            "value": "2.5"
+          },
+          "simple_price": true,
+          "unit_price": {
+            "amount": "12.40",
+            "currency": "USD"
+          }
+        },
+        {
+          "amount": {
+            "amount": "19",
+            "currency": "USD"
+          },
+          "item_id": "B",
+          "line_id": "2"
+        }
+      ],
+      "total": {
+        "amount": "50",
+        "currency": "USD"
+      }
+    },
+    {
+      "comparable": true,
+      "complete_lines": true,
+      "invoice_id": "F2",
+      "invoice_number": "000013",
+      "lines": [
+        {
+          "amount": {
+            "amount": "33",
+            "currency": "EUR"
+          },
+          "item_id": "B",
+          "line_id": "1"
+        }
+      ],
+      "total": {
+        "amount": "33",
+        "currency": "EUR"
+      }
+    }
+  ],
+  "items": [
+    {
+      "description": "Mật ong tự nhiên",
+      "hs_code": "04090000",
+      "invoice_amount": {
+        "amount": "31",
+        "currency": "USD"
+      },
+      "item_id": "A",
+      "line_number": "01",
+      "origin_country": "VN",
+      "quantity_1": {
+        "unit": "KGM",
+        "value": "12"
+      },
+      "quantity_2": {
+        "unit": "H87",
+        "value": "13"
+      }
+    },
+    {
+      "description": "Áo sơ mi nam dệt thoi bằng bông",
+      "hs_code": "62052090",
+      "item_id": "B",
+      "line_number": "02",
+      "origin_country": "TH",
+      "quantity_1": {
+        "unit": "H87",
+        "value": "300"
+      }
+    }
+  ],
+  "legal_effective_date": "2026-12-14",
+  "mode": "SYNTHETIC",
+  "parties": [
+    {
+      "code": "000014",
+      "country": "JP",
+      "party_id": "P01",
+      "role": "IMPORTER"
+    },
+    {
+      "code": "000072",
+      "country": "VN",
+      "party_id": "P02",
+      "role": "EXPORTER"
+    }
+  ],
+  "shipment": {
+    "destination_country": "JP",
+    "exporting_country": "VN",
+    "gross_weight": {
+      "unit": "KGM",
+      "value": "128"
+    },
+    "net_weight": {
+      "unit": "KGM",
+      "value": "120"
+    },
+    "package_count": 11,
+    "package_unit": "BOX"
+  }
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": {
+      "conditions": [
+        {
+          "field": "trade_direction",
+          "operator": "EQUALS",
+          "value": "IMPORT"
+        },
+        {
+          "field": "mfn_regime",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "field": "matches_legal_description",
+          "operator": "EQUALS",
+          "value": true
+        }
+      ],
+      "operator": "AND"
+    },
+    "applicable_trade_directions": [
+      "IMPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0015",
+      "ATTR-0164",
+      "ATTR-0167"
+    ],
+    "authority": "LEGAL_REQUIREMENT",
+    "business_scope": "MAPPED_OR_LIST",
+    "dependencies": [],
+    "description_vi": "Đối chiếu Điều 1 của Nghị quyết 34/2026/NQ-CP và dòng biểu gốc trước khi chọn mức ưu đãi. Gia hạn không xác nhận hàng hóa đáp ứng mô tả.",
+    "domain": "TARIFF_POLICY",
+    "effective_from": "2026-07-01",
+    "effective_to": "2026-10-01",
+    "enforcement_stage": "TAX",
+    "error_vi": "Chưa đủ căn cứ pháp lý để kết luận. Đối chiếu phạm vi và điều kiện còn thiếu.",
+    "evidence": "TAX-FUEL-01-EXT-JUL · Điều 1 và 72/2026/NĐ-CP · 1.p16",
+    "examples": {},
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "regulatory",
+    "known_from": "2026-12-20T13:11:24.804265+00:00",
+    "known_to": null,
+    "legal_reference_ids": [
+      "TAX-FUEL-01-EXT-JUL",
+      "PV-0c0ccde549096c1876fe",
+      "PV-4f8facac75dd822714c2",
+      "PV-da12fb4eb7537e4ac0ca",
+      "PV-35b464a3eb043e1a5f1f",
+      "PV-d7f2b6b2bc12cc9d75ba",
+      "PV-ae453bfe8699db016bce"
+    ],
+    "name_vi": "Biểu tạm thời đối với một số mặt hàng xăng dầu",
+    "primary_ids": [
+      "TAX-FUEL-01-EXT-JUL",
+      "PV-0c0ccde549096c1876fe"
+    ],
+    "pseudocode": "Chọn đúng chiều, kỳ hiệu lực và phạm vi. Xét điều kiện, loại từng ngoại lệ, kiểm tra điều kiện của từng chứng từ. Kết quả chỉ dùng rà soát.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "matches_legal_description",
+      "mfn_regime",
+      "trade_direction"
+    ],
+    "requirement_type": "RATE_SOURCE",
+    "requirements": [],
+    "rule_id": "VN-R-IMPORT-72",
+    "rule_type": "REGULATORY_APPLICABILITY",
+    "rule_version": "2C.2026.Q3.1",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": "RV-8533387cdf75530dd270",
+    "status": "PENDING",
+    "temporal_status": "EXTENSION_CANDIDATE",
+    "trigger_id": "COND-cf592a20add113460e43",
+    "validation_conditions": null,
+    "verification_status": "REQUIRES_EXPERT_REVIEW",
+    "volatility": "DYNAMIC"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": {
+      "conditions": [
+        {
+          "field": "trade_direction",
+          "operator": "EQUALS",
+          "value": "IMPORT"
+        },
+        {
+          "field": "mfn_regime",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "field": "matches_legal_description",
+          "operator": "EQUALS",
+          "value": true
+        }
+      ],
+      "operator": "AND"
+    },
+    "applicable_trade_directions": [
+      "IMPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0015",
+      "ATTR-0164",
+      "ATTR-0167"
+    ],
+    "authority": "LEGAL_REQUIREMENT",
+    "business_scope": "MAPPED_OR_LIST",
+    "dependencies": [],
+    "description_vi": "Đối chiếu Điều 1 của Nghị quyết 43/2026/NQ-CP và dòng biểu gốc trước khi chọn mức ưu đãi. Gia hạn không xác nhận hàng hóa đáp ứng mô tả.",
+    "domain": "TARIFF_POLICY",
+    "effective_from": "2026-10-01",
+    "effective_to": "2027-01-01",
+    "enforcement_stage": "TAX",
+    "error_vi": "Chưa đủ căn cứ pháp lý để kết luận. Đối chiếu phạm vi và điều kiện còn thiếu.",
+    "evidence": "TAX-FUEL-01-EXT-OCT · Điều 1 và 72/2026/NĐ-CP · 1.p16",
+    "examples": {},
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "regulatory",
+    "known_from": "2026-12-20T13:11:24.804265+00:00",
+    "known_to": null,
+    "legal_reference_ids": [
+      "TAX-FUEL-01-EXT-OCT",
+      "PV-0c0ccde549096c1876fe",
+      "PV-4f8facac75dd822714c2",
+      "PV-da12fb4eb7537e4ac0ca",
+      "PV-35b464a3eb043e1a5f1f",
+      "PV-d7f2b6b2bc12cc9d75ba",
+      "PV-ae453bfe8699db016bce"
+    ],
+    "name_vi": "Biểu tạm thời đối với một số mặt hàng xăng dầu",
+    "primary_ids": [
+      "TAX-FUEL-01-EXT-OCT",
+      "PV-0c0ccde549096c1876fe"
+    ],
+    "pseudocode": "Chọn đúng chiều, kỳ hiệu lực và phạm vi. Xét điều kiện, loại từng ngoại lệ, kiểm tra điều kiện của từng chứng từ. Kết quả chỉ dùng rà soát.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "matches_legal_description",
+      "mfn_regime",
+      "trade_direction"
+    ],
+    "requirement_type": "RATE_SOURCE",
+    "requirements": [],
+    "rule_id": "VN-R-IMPORT-72",
+    "rule_type": "REGULATORY_APPLICABILITY",
+    "rule_version": "2C.2026.Q4.1",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": "RV-8533387cdf75530dd270",
+    "status": "PENDING",
+    "temporal_status": "EXTENSION_CANDIDATE",
+    "trigger_id": "COND-cf592a20add113460e43",
+    "validation_conditions": null,
+    "verification_status": "REQUIRES_EXPERT_REVIEW",
+    "volatility": "DYNAMIC"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": {
+      "conditions": [
+        {
+          "field": "trade_direction",
+          "operator": "EQUALS",
+          "value": "IMPORT"
+        },
+        {
+          "field": "mfn_regime",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "field": "matches_legal_description",
+          "operator": "EQUALS",
+          "value": true
+        }
+      ],
+      "operator": "AND"
+    },
+    "applicable_trade_directions": [
+      "IMPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0015",
+      "ATTR-0164",
+      "ATTR-0167"
+    ],
+    "authority": "LEGAL_REQUIREMENT",
+    "business_scope": "MAPPED_OR_LIST",
+    "dependencies": [],
+    "description_vi": "Đối chiếu Điều 1 của Nghị quyết 34/2026/NQ-CP và dòng biểu gốc trước khi chọn mức ưu đãi. Gia hạn không xác nhận hàng hóa đáp ứng mô tả.",
+    "domain": "TARIFF_POLICY",
+    "effective_from": "2026-07-01",
+    "effective_to": "2026-10-01",
+    "enforcement_stage": "TAX",
+    "error_vi": "Chưa đủ căn cứ pháp lý để kết luận. Đối chiếu phạm vi và điều kiện còn thiếu.",
+    "evidence": "TAX-FUEL-01-EXT-JUL · Điều 1 và 25/2026/NQ-CP · 1.p17",
+    "examples": {},
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "regulatory",
+    "known_from": "2026-12-20T13:11:24.804265+00:00",
+    "known_to": null,
+    "legal_reference_ids": [
+      "TAX-FUEL-01-EXT-JUL",
+      "PV-b7457af71cb0836af1f2",
+      "PV-5c36788844538bb4d7d9",
+      "PV-d7f2b6b2bc12cc9d75ba",
+      "PV-ae453bfe8699db016bce"
+    ],
+    "name_vi": "Một số nguyên liệu sản xuất xăng dầu tháng 5 và 6/2026",
+    "primary_ids": [
+      "TAX-FUEL-01-EXT-JUL",
+      "PV-b7457af71cb0836af1f2"
+    ],
+    "pseudocode": "Chọn đúng chiều, kỳ hiệu lực và phạm vi. Xét điều kiện, loại từng ngoại lệ, kiểm tra điều kiện của từng chứng từ. Kết quả chỉ dùng rà soát.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "matches_legal_description",
+      "mfn_regime",
+      "trade_direction"
+    ],
+    "requirement_type": "RATE_SOURCE",
+    "requirements": [],
+    "rule_id": "VN-R-FUEL-25",
+    "rule_type": "REGULATORY_APPLICABILITY",
+    "rule_version": "2C.2026.Q3.1",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": "RV-eb999f7a58d484f86146",
+    "status": "PENDING",
+    "temporal_status": "EXTENSION_CANDIDATE",
+    "trigger_id": "COND-6dfa27fea3dbd47b9946",
+    "validation_conditions": null,
+    "verification_status": "REQUIRES_EXPERT_REVIEW",
+    "volatility": "DYNAMIC"
+  },
+  {
+    "action": "HUMAN_REVIEW",
+    "applicability_conditions": {
+      "conditions": [
+        {
+          "field": "trade_direction",
+          "operator": "EQUALS",
+          "value": "IMPORT"
+        },
+        {
+          "field": "mfn_regime",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "field": "matches_legal_description",
+          "operator": "EQUALS",
+          "value": true
+        }
+      ],
+      "operator": "AND"
+    },
+    "applicable_trade_directions": [
+      "IMPORT"
+    ],
+    "attribute_ids": [
+      "ATTR-0002",
+      "ATTR-0015",
+      "ATTR-0164",
+      "ATTR-0167"
+    ],
+    "authority": "LEGAL_REQUIREMENT",
+    "business_scope": "MAPPED_OR_LIST",
+    "dependencies": [],
+    "description_vi": "Đối chiếu Điều 1 của Nghị quyết 43/2026/NQ-CP và dòng biểu gốc trước khi chọn mức ưu đãi. Gia hạn không xác nhận hàng hóa đáp ứng mô tả.",
+    "domain": "TARIFF_POLICY",
+    "effective_from": "2026-10-01",
+    "effective_to": "2027-01-01",
+    "enforcement_stage": "TAX",
+    "error_vi": "Chưa đủ căn cứ pháp lý để kết luận. Đối chiếu phạm vi và điều kiện còn thiếu.",
+    "evidence": "TAX-FUEL-01-EXT-OCT · Điều 1 và 25/2026/NQ-CP · 1.p17",
+    "examples": {},
+    "exceptions": [],
+    "execution_method": "STRUCTURED_RULE",
+    "handler": "regulatory",
+    "known_from": "2026-12-20T13:11:24.804265+00:00",
+    "known_to": null,
+    "legal_reference_ids": [
+      "TAX-FUEL-01-EXT-OCT",
+      "PV-b7457af71cb0836af1f2",
+      "PV-5c36788844538bb4d7d9",
+      "PV-d7f2b6b2bc12cc9d75ba",
+      "PV-ae453bfe8699db016bce"
+    ],
+    "name_vi": "Một số nguyên liệu sản xuất xăng dầu tháng 5 và 6/2026",
+    "primary_ids": [
+      "TAX-FUEL-01-EXT-OCT",
+      "PV-b7457af71cb0836af1f2"
+    ],
+    "pseudocode": "Chọn đúng chiều, kỳ hiệu lực và phạm vi. Xét điều kiện, loại từng ngoại lệ, kiểm tra điều kiện của từng chứng từ. Kết quả chỉ dùng rà soát.",
+    "reference_strategy": "VERSIONED_LOCAL",
+    "required_facts": [
+      "matches_legal_description",
+      "mfn_regime",
+      "trade_direction"
+    ],
+    "requirement_type": "RATE_SOURCE",
+    "requirements": [],
+    "rule_id": "VN-R-FUEL-25",
+    "rule_type": "REGULATORY_APPLICABILITY",
+    "rule_version": "2C.2026.Q4.1",
+    "schema_version": "1.0",
+    "severity": "HIGH",
+    "source_version_id": "RV-eb999f7a58d484f86146",
+    "status": "PENDING",
+    "temporal_status": "EXTENSION_CANDIDATE",
+    "trigger_id": "COND-6dfa27fea3dbd47b9946",
+    "validation_conditions": null,
+    "verification_status": "REQUIRES_EXPERT_REVIEW",
+    "volatility": "DYNAMIC"
+  }
+]

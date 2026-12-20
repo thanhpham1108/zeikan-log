@@ -1,0 +1,10 @@
+[
+  {
+    "event_id": "SIM-PARTIAL",
+    "reason_vi": "Tình huống giả lập sửa đổi một phần",
+    "rule_ids": [
+      "VN-R-EX-INVOICE"
+    ],
+    "state": "PARTIAL_REPEAL"
+  }
+]

@@ -1,0 +1,2276 @@
+[
+  {
+    "seconds": "0.522",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[validate_declaration]"
+  },
+  {
+    "seconds": "0.134",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[validate_item]"
+  },
+  {
+    "seconds": "0.129",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[evaluate_rules]"
+  },
+  {
+    "seconds": "0.142",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[get_applicable_regulations]"
+  },
+  {
+    "seconds": "0.142",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[get_required_documents]"
+  },
+  {
+    "seconds": "0.139",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[get_missing_information]"
+  },
+  {
+    "seconds": "0.131",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[evaluate_exemptions]"
+  },
+  {
+    "seconds": "0.144",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[calculate_customs_value]"
+  },
+  {
+    "seconds": "0.137",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[estimate_taxes]"
+  },
+  {
+    "seconds": "0.136",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[detect_conflicts]"
+  },
+  {
+    "seconds": "0.035",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[explain_decision]"
+  },
+  {
+    "seconds": "0.126",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[evaluate_shipment]"
+  },
+  {
+    "seconds": "0.045",
+    "status": "PASS",
+    "suite": "integration.test_contracts",
+    "test": "test_contract[supplement_case]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_actual"
+  },
+  {
+    "seconds": "0.010",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_phase1"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_hs_versions[0101.21.00-VN-TT31-2022-2022-12-30-MATCH]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_hs_versions[01012100-VN-TT31-2022-2022-12-29-OUT_OF_PERIOD]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_hs_versions[01012100-NEW-2026-12-01-UNSUPPORTED_VERSION]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_hs_versions[0101-VN-TT31-2022-2026-12-01-INVALID_FORMAT]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_hs_versions[00000000-VN-TT31-2022-2026-12-01-NOT_IN_SNAPSHOT]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_historical"
+  },
+  {
+    "seconds": "0.008",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_traces"
+  },
+  {
+    "seconds": "0.016",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_documents"
+  },
+  {
+    "seconds": "0.005",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_alt_doc"
+  },
+  {
+    "seconds": "0.007",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_replacements"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_exception"
+  },
+  {
+    "seconds": "0.112",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_incremental_history"
+  },
+  {
+    "seconds": "0.006",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_partial"
+  },
+  {
+    "seconds": "0.055",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_fixture"
+  },
+  {
+    "seconds": "0.007",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_integrity"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_absence"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_conflicting"
+  },
+  {
+    "seconds": "0.005",
+    "status": "PASS",
+    "suite": "integration.test_flow",
+    "test": "test_fuel"
+  },
+  {
+    "seconds": "0.171",
+    "status": "PASS",
+    "suite": "integration.test_selection",
+    "test": "test_real_selection_matrix"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-ENTRY@RV-6ac5f2379e55f6fd70bb]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-INVOICE@RV-0063e9dd1cbf7151b2e0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-LICENSE@RV-69f4fd4fbcfc1f744501]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-INSPECTION@RV-768308f83c8782709bb6]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-ELIGIBILITY@RV-f4e1d05c154b3a75f074]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-AGENCY@RV-cf564ca4895a232e1f7a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-ABSENT@RV-74edbd8a96bf2ce5882c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EX-FDI@RV-168cf8b528563ab810e7]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-ENTRY@RV-e4225dac650deb9e452d]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-INVOICE@RV-125e79d4aa5079fb62bc]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-LICENSE@RV-91daafa575a57bca3886]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-INSPECTION@RV-5e3d755bcbc36a1d5726]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-ELIGIBILITY@RV-5618f4af86e12fa42948]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-AGENCY@RV-9916c6e7b4140bf47124]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-ABSENT@RV-09277e014b52b636d593]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-FDI@RV-21cf2cb750984e1daf9a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-TRANSPORT@RV-63e89d131232e20b3e14]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-MANIFEST@RV-2022c5b1ccc90051b4d8]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-VALUE@RV-f7f3ea3ad6a5f6589e3a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IM-COMPLEX@RV-a9594d84635bc68be2f6]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ORIGIN-EXPORT@RV-700d82ba6c24d01176f6]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ORIGIN-PREFERENCE@RV-82a804e777961df963bf]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ORIGIN-SANCTIONS@RV-fd77a39ea1ccd619c14f]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ORIGIN-CONTROL@RV-da83762431505a3f6f9a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ORIGIN-NOTICE@RV-d1a633b28481ab1d3645]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ORIGIN-REMEDY@RV-c7bfce706b4a5596e96a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ORIGIN-RETAIN@RV-edea89c4968d81f5791c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-ENTRUSTMENT@RV-a8443f8ff286af7267b8]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-TENDER@RV-7c297fb9740290b87b1a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-PETROLEUM@RV-076dabd47ffc34aae3a7]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-FINANCIAL-LEASE@RV-9a0d8754b823d5d5d00a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-TRANSFER@RV-138c24258d35b3171155]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-PAPER-EXEMPTION@RV-6fb6a80ba33ad11aea2c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-PM-EXEMPTION@RV-bf0a29ac322565b1e561]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TAX-VEHICLE-STATEMENT@RV-df2d3438c1889ff1c268]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MFN@RV-8645ce3a030818a960b1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-BASE@RV-bcbb9efc2bada2c3f5e7]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-CHAPTER98@RV-3700f8292724024174a0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-VEHICLES@RV-f6bbbfdf087da755d056]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BEYOND-QUOTA@RV-ab3ce6aeb6e33d705f59]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-144@RV-e4355626289c7f5f1b3d]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-144@RV-f340db6ad7f654f1a116]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-199@RV-433a45089198bbd7944c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-199@RV-3822dc5be8348ad69467]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-201@RV-77a5338d613672bcce05]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-108@RV-a2b1d5fc6412930ff7a9]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ATIGA@RV-51ae994badf4f0238b91]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-VAT-EXCLUSION@RV-45e889c9b52296af953e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-BAN-LIST@RV-e65a5969c3e3989a47ee]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-PERMIT-LIST@RV-1ab69a982e471ad815fe]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-COND-LIST@RV-5b264f48314842f595bc]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-BAN-LIST@RV-76ce0e9d6cd00d9b8727]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-PERMIT-LIST@RV-9da649e0c3b28bfd9487]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EXPORT-COND-LIST@RV-28b31dd3172f3af8c11b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-SPECIAL-BAN-APPLICATION@RV-219913ac644bcb748637]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-DESIGNATED-IMPORT@RV-2fc9845437a024d79738]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-CFS-LIST@RV-0f83219f1793e28841ad]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TRANSIT-BAN@RV-28d25603ed94c293ff63]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-UNIFORM@RV-472fd2fa28f4cb657a77]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-USED-CONSUMER@RV-f2cf466cebb1d2785789]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-USED-VEHICLE@RV-d25fab2ab6f035f673f2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-USED-PARTS@RV-bc5a0d5f24583d387f40]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-USED-MEDICAL@RV-76d5ac99541754a56621]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-CONFLICT-DIAMOND@RV-844b68eb9ffd688b2eff]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-KP-MEMBER@RV-15592be29d9980c1d529]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-KP-PACK@RV-5825d50779a225d12bba]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-KP-PRESENT@RV-f64ee5720a64bc21b812]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-KP-CONFIRMATION@RV-f167417674f17976dbd4]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-KP-ISSUE@RV-8855874c5a7a0fef8814]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-WTO@RV-013a2cec5f9ac2f198c7]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-CPTPP@RV-ac4a80ea7b6e63a617f0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-EVFTA@RV-318d33601b7607c17e87]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-UKVFTA@RV-9a24f3a8e5cc2546df71]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-VIFTA@RV-dca4591c117a8ace3d0c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-EAEU@RV-355a8af36fa09bda0be3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-AANZFTA@RV-e548838e06eda6946247]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-ACFTA@RV-5863070f790d9ad31c7f]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-AJFTA@RV-0a975935febdd2a79768]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-VCFTA@RV-0babc3950d4c18a4be4e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-VJEPA@RV-29984b5849cdd64e567e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-LAOS@RV-44a1d37e663cb355a35c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUOTA-CAMBODIA@RV-9e852b71c98d836a837d]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-73@RV-c7da2853ad9856f4cfa3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-CHEMICAL-DECLARATION@RV-c0aa099fde0672d45d31]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-CHEMICAL-PERMIT@RV-fb24c0cd0de432758bd8]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BIOCIDE-LIST@RV-90b752dc482ff27d4164]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MST-HIGH@RV-e755d3cb460c298fd16f]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MST-MEDIUM@RV-f3a1124311f2c2b2145b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MAE-MEDIUM@RV-9b3863d4f6170c4ba399]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MAE-HIGH@RV-2d373bd4a486879010a2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MAE-HIGH-VET@RV-da3bc1d668c4d10cc820]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TRANSPORT-HIGH@RV-4d0aeed6392f4e07f96d]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TRANSPORT-MEDIUM@RV-75c31f85446fcecd04d5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MOIT-QUALITY@RV-3dee66a8ec8c5afe3e27]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ICT-SCOPE@RV-0c3680d42f90569a22e3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ICT-INTEGRATED@RV-e81d7edbe1028b3be4b0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ICT-LITHIUM-PHONE@RV-715d102fbee98e76e2fd]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-WIFI-24-POWER@RV-de83b09e27cbc8314cc1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-WIFI-5-POWER@RV-be4a1f3d7d7465b3a814]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-TELECOM@RV-3948cc671564b99fbe6f]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MAE-VET-AMEND@RV-0ff57662974b1505c51e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUALITY-DOSSIER@RV-93f2fad469e1f13cac6a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-MEDIUM@RV-15c410d8385eb3a92638]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BORDER-OFFICE@RV-e78cd94a283452657f9e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IT-OLD@RV-ca73e66c164abd1f853a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-DIGITAL-FUTURE@RV-246828964708d8016b3b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EQUIPMENT-GENERAL@RV-c7aaefa50ad2ee455b2c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EQUIPMENT-AGES@RV-2b33840ca2ab9a6f0e63]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PRODUCTION-LINE@RV-e8254789944c572c7fb8]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-EQUIPMENT-DOCUMENTS@RV-1a0043280ebabdc600bb]"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MOIT-FOOD@RV-f87d3087c1624d2ebaf7]"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-FOOD@RV-28674966fc497ad4d76c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FOOD-ALERT@RV-70f76972abece034a222]"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PLANT-FOOD@RV-15148fbb40cadb7f9057]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FOOD-SELF@RV-a90da6c8c968f24dd2e7]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FOOD-REGISTER@RV-34790c0a4d8fc6bc6053]"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FOOD-STANDARD@RV-9dc9061b3d905ff67961]"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FOOD-REDUCED@RV-ff73ca73a5d2bf7fe4e1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PLANT-QUARANTINE@RV-34608e1db165401f7490]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PLANT-RISK@RV-8375c8c5917b7735fef3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAND-REGISTER@RV-131cda284105a2671b2e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAND-DECLARE@RV-3735cd123534cb521e66]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAND-EXPORT@RV-dbb306ef51cc1991a778]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AQUA-IMPORT@RV-2571682cdb5cd8c2913f]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AQUA-EXPORT@RV-c3c8704a42dd6000fd10]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUARANTINE-2027-LIVE@RV-a8b461848eab6a074e9a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUARANTINE-2027-PRODUCT@RV-2bd07439a0e9b98af615]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-QUARANTINE-2027-AQUA@RV-ebd7ec629da249b84b97]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-LIVESTOCK@RV-4b0a2674ff0badf84aef]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-BREED-BAN@RV-07adea789d2099606c0f]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-BREED-CONSERVE@RV-a126f4ae5ac4ceab94b5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-AQUACULTURE-LIST@RV-23066d5f8aae1a6f9a37]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FISH-EXPORT-CONDITIONAL@RV-cfa2017a14ed146e795c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FISH-EXPORT-BAN@RV-191b93b2f3d26db11b60]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-SEED@RV-84d94933bda87eac5298]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-PLANT-GENE-BAN@RV-9557759da010d3131072]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-SALT@RV-9d881234a0fefbdc2da2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FEED@RV-a623f80686647a8dacd0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-BIO-15@RV-feda0e358721cdcab2f8]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-BIO-16@RV-6268f7e858ce68db4e11]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-BIO-17@RV-876eb6b15aa8bfee30f0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-VET@RV-58551763dfd6b8a3b5e2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FERTILIZER@RV-cf2edae128468ede0709]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-WOOD-EXPORT-BAN@RV-5d4fc64627e1ebb84186]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-WOOD-EXPORT@RV-7a86ea76f98bbc3eb864]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FOREST-SEED@RV-2648f13476d5f672c5b8]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-PESTICIDE@RV-4c511f7659096887c580]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-PESTICIDE-BAN@RV-e932f4d458de8f9bd913]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FISHERY@RV-fd49aa9f07132322e6a9]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FARM-WASTE@RV-cc0ca6c3a95e3688b034]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AG-FARM-EQUIPMENT@RV-4c9da570b40cb3f4f109]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AGRO-PRE@RV-7c3ff927815eb5312a62]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AGRO-POST@RV-e5fa3d87578b53be4536]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PERMIT-PESTICIDE@RV-a7434f65b644995521e5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PERMIT-SEED@RV-fae17bd3aa655c36cec3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PERMIT-FERTILIZER@RV-8ccf03d6c63380d5c140]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-SCRAP-IMPORT@RV-3c737ec34c073b4c5087]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BATTERY-EPR@RV-978d9bd46055a171f5b6]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BATTERY-PLAN@RV-95d65e55e7985ebbf00d]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MEDICAL-LIST@RV-6521408632fae0a6c16c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MEDICAL-PERMIT@RV-8e74dfed4f42b22051e6]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-COSMETIC-NOTICE@RV-543bf59364ee85f81571]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-COSMETIC-SAMPLE@RV-68cac8835c1909b7bc56]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-RARE-DRUG@RV-826c525eddce2f87b31b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-VEHICLE-ENERGY@RV-873ef34b1853e6f07744]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-VEHICLE-ENERGY-INDEX@RV-e52ef91dc019c065dd8a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-VEHICLE-FOREIGN-LABEL@RV-c5beb5da2d2ea4fc4c6b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-VEHICLE-OLD-LABEL@RV-d90e1c743c57fce8c23a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ENERGY-EXISTING@RV-e58d62564e51dba551a1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-ENERGY-NEXT@RV-7ca47dece798aa962fe5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-CONSTRUCTION-ENERGY-1@RV-31e4df67bf10cef2e567]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-CONSTRUCTION-ENERGY-2@RV-a9667e4cc7b7f4c0749b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AD20@RV-7ee61aa22c272e5adba6]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AD-INQUIRY@RV-07631c9eed5e5d536d03]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-72@RV-8533387cdf75530dd270]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FUEL-25@RV-eb999f7a58d484f86146]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MOTO-PARTS@RV-395c2b0a9ed3af9aa8ec]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-MOTO-PARTS-TEST@RV-c474a79ce538d6c75f35]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-SUGAR-BID@RV-e3cfcec48925230aed24]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-TOBACCO-QUOTA@RV-6af83327a44f5620c8ca]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-RICE-QUOTA@RV-78d783b80617c8deb97d]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-SUGAR-QUOTA@RV-b51b1c05c98cca1f478e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-PROOF@RV-8b6a08f14725012d20f3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-RICE-35@RV-deabc260584e15776326]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-RICE-ABOVE-36@RV-9fdfddb4c73b5086438b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-TOBACCO-38@RV-a4c453dc714d7c43068c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-TOBACCO-ABOVE-39@RV-3e275747a525cfe2b63a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-SUGAR-41@RV-1d67938d29b4ae892f74]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-SUGAR-42@RV-41dcb941bd33980212b0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-EGGS-29@RV-c0835d3212f0b4afed12]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-NO-PREFERENCE-32@RV-97f4da0b4d92a250d29a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-RESIDUAL@RV-e710749aedb3b85a89d6]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-LAO-TRANSITION@RV-bb71d270893cf320bf31]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-WOOD-GLUE-CONFORMITY@RV-3a6074528d1d343419e9]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BUILDING-HIGH-DECLARATION@RV-e1a14054a4de8d54c26d]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BUILDING-HIGH-METHOD2@RV-6ee946bdc354e3a45967]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BUILDING-MEDIUM-DECLARATION@RV-525d840ae38878b1e253]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BUILDING-MEDIUM-METHOD2@RV-e57b461c6c3d9b114d46]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BUILDING-CHECK@RV-c0a1e16d2504ead1614c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-BUILDING-FILL-TRANSITION@RV-6b275649298dd59ce4ef]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-AD26-INQUIRY@RV-08dbb1e61285e78d2874]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PAINT-IMPORT@RV-758e3e671a3aed8cedda]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-1@RV-40cdc4649023079020cc]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-2@RV-bdae3f3befe097d761fa]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-3@RV-31fdd75055b935876c23]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-4@RV-729e6cdcb65d93ada5f3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-5@RV-44674d204da5c05ee240]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-6@RV-663438d5c2d0b45cafe7]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-7@RV-d57c1ad5382c4a47089a]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-8@RV-82f75b5f21dee8dce5f4]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-9@RV-02de821ad2319bc06753]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-10@RV-8cf2fbea45e5c2b6d04b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-11@RV-11f4c41f548377427a87]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-12@RV-4aa24bb2e2c6d78b031c]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-13@RV-a847495cd4cef4ffea2e]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-LIST-14@RV-b103961bfdbb6d81f667]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-HEALTH-UNLISTED@RV-f536b673197eb9bdd4e5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-IMPORT-2014@RV-688fa60c4422fd2efe20]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-EXPRESS-2014@RV-d3a0655cc838771e9fa5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-EXPORT-2014@RV-599f8bddf2fa90233f40]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-VALIDITY-2014@RV-1bbc69fceab736b348aa]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-IMPORT-2027@RV-b8381a88aed7b8727394]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-EXPRESS-2027@RV-f8bb2630c34dab46bc39]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-EXPORT-2027@RV-c1eabb496ce73ab0b2df]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FILING-VALIDITY-2027@RV-62d73ca1e0018b362d77]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PAINT-LEAD-REVIEW-600@RV-94f148f9686185533c4b]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-PAINT-LEAD-REVIEW-90@RV-46e39cd5abaef31595f1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-72@2C.2026.Q3.1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-IMPORT-72@2C.2026.Q4.1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FUEL-25@2C.2026.Q3.1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_safety_each_version[VN-R-FUEL-25@2C.2026.Q4.1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-STAGE]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-HS]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-DOC]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-PROOF]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-ORIGIN]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-TAX]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-EXCEPT]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-SCOPE]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-CONFLICT]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-MISSING]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-WORKFLOW]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_unique_hit[DT-MULTI]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_registry_reject[empty_id]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_registry_reject[bad_reference]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_registry_reject[bad_operator]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_registry_reject[cycle]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_registry_reject[overlap]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_registry_reject[legal_block]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "regression.test_rules",
+    "test": "test_registry_reject[unknown_fact]"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_technical_limits[timestamp-DATA-TIME-2026-11-01T00:00:00-2026-11-31T00:00:00]"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_technical_limits[text-DATA-TEXT-000012-12]"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_technical_limits[integer-DATA-INTEGER-0-True]"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_technical_limits[numeric-DATA-DECIMAL-121.045-1,11]"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_technical_limits[date-DATA-DATE-2024-02-29-2026-02-29]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_gates[direction-None-VAL-DIRECTION]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_gates[legal_effective_date-None-VAL-DATE]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_gates[hs_version-None-VAL-HS-VERSION]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_gates[items-value3-VAL-ITEMS]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_role"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_stages"
+  },
+  {
+    "seconds": "0.144",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_direct_conflict"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "regression.test_technical",
+    "test": "test_currency_origin"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_components[DUTY-IN-500]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_components[REMEDY-200]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_components[SCT-1070]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_components[ENV-100]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_components[VAT-949.60]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_components[TAX-SUM-2819.60]"
+  },
+  {
+    "seconds": "0.008",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_invoice"
+  },
+  {
+    "seconds": "0.008",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_import_adjustments"
+  },
+  {
+    "seconds": "0.004",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_export"
+  },
+  {
+    "seconds": "0.014",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_distribution"
+  },
+  {
+    "seconds": "0.014",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_currency"
+  },
+  {
+    "seconds": "0.011",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_quantity[SPECIFIC-140]"
+  },
+  {
+    "seconds": "0.010",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_quantity[MIXED-640]"
+  },
+  {
+    "seconds": "0.010",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_exemption"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[valid_to-2026-12-14]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[origin-CN]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[regime-OTHER]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[hs_code-04090000]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[direction-EXPORT]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[status-UNVERIFIED]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[version-None]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[percent-None]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_wrong_tariff[item_ids-wrong8]"
+  },
+  {
+    "seconds": "0.006",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_zero_not_missing"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_round[HALF_UP-13]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_round[HALF_EVEN-12]"
+  },
+  {
+    "seconds": "0.002",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_round[DOWN-12]"
+  },
+  {
+    "seconds": "0.003",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_flags"
+  },
+  {
+    "seconds": "0.005",
+    "status": "PASS",
+    "suite": "scenarios.test_money",
+    "test": "test_all_components"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[True-True]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[True-False]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[True-None]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[False-True]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[False-False]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[False-None]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[None-True]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[None-False]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_kleene[None-None]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[IN-val0-JP-TH]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[NOT_IN-val1-C-B]"
+  },
+  {
+    "seconds": "0.001",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[EQUALS-\\u0110\\u01b0\\u1eddng-\\u0110u\\u031bo\\u031b\\u0300ng-\\u0110\\xe1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[NOT_EQUALS-False-True-False]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[GREATER_THAN-3-4-3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[GREATER_OR_EQUAL-3-3-2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[LESS_THAN-25.50-25.499-25.500]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[LESS_OR_EQUAL-20-20-21]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[BETWEEN-val8-4-5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_operator[PREFIX_MATCH-0101-01012100-1012100]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_collection[SUM-expect0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_collection[COUNT-2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_collection[ANY-True]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_collection[ALL-False]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_exists_and_states"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[True]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[NaN]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[Infinity]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[-1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[1E2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[0.2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[01.9]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[1.0000000000001]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[111111111111111111111111111]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_bad_amount[ 1 ]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_json[{\"a\":1,\"a\":2}]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_json[{]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_json[{\"n\":1.2}]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_json[{\"n\":NaN}]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_json[[+2]]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_input[change0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_input[change1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_input[change2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_input[change3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_input[change4]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_input[change5]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_invalid_tree[node0]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_invalid_tree[node1]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_invalid_tree[node2]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_invalid_tree[node3]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_invalid_tree[node4]"
+  },
+  {
+    "seconds": "0.000",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_limits"
+  },
+  {
+    "seconds": "0.021",
+    "status": "PASS",
+    "suite": "unit.test_logic",
+    "test": "test_residual"
+  }
+]

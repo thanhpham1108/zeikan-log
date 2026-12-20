@@ -1,0 +1,20 @@
+{
+  "case_id": "DEMO-IM",
+  "direction": "IMPORT",
+  "domains": [
+    "DOCUMENT_REQUIREMENTS"
+  ],
+  "evaluation_date": "2026-12-20",
+  "hs_version": "VN-TT31-2022",
+  "items": [
+    {
+      "description": "Ngựa thuần chủng để nhân giống, dữ liệu giả lập",
+      "hs_code": "01012100",
+      "item_id": "A",
+      "line_number": "01",
+      "origin_country": "US"
+    }
+  ],
+  "legal_effective_date": "2026-12-14",
+  "mode": "SYNTHETIC"
+}

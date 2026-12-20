@@ -1,0 +1,797 @@
+[
+  {
+    "attributes": [
+      "ATTR-0168",
+      "ATTR-0169",
+      "ATTR-0170",
+      "ATTR-0171",
+      "ATTR-0173",
+      "ATTR-0174",
+      "ATTR-0175",
+      "ATTR-0176"
+    ],
+    "conditions_vi": "Chỉ khi giá và lượng cùng đơn vị và có xác nhận áp dụng giá đơn giản.",
+    "dependencies": [],
+    "direction": "BOTH",
+    "example_vi": "2,5 KGM × 12,40 USD/KGM",
+    "expected": "31.00",
+    "formula": "A = q × p",
+    "formula_id": "CAL-LINE",
+    "inputs": [
+      "quantity",
+      "unit_price",
+      "price_unit",
+      "simple_price"
+    ],
+    "legal_time_vi": "Phép đối chiếu nội bộ, không tự gán kỳ pháp lý.",
+    "limits_vi": "Thiếu một đầu vào bắt buộc thì dừng nhánh liên quan.",
+    "name_vi": "Thành tiền theo đơn giá",
+    "ordinal": 1,
+    "output": "invoice_line_amount",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. A = q × p. Lưu các toán hạng và kết quả.",
+    "references": [],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "INVOICE_LINE",
+    "status": "VERIFIED",
+    "units": "Đồng tiền đơn giá",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0114",
+      "ATTR-0115",
+      "ATTR-0173"
+    ],
+    "conditions_vi": "Hóa đơn đã đủ dòng và cùng cơ sở so sánh, không có khoản chưa tách.",
+    "dependencies": [
+      "CAL-LINE"
+    ],
+    "direction": "BOTH",
+    "example_vi": "31 USD + 19 USD",
+    "expected": "50",
+    "formula": "I = Σ Aᵢ",
+    "formula_id": "CAL-INVOICE",
+    "inputs": [
+      "invoice_lines",
+      "complete_lines",
+      "comparable"
+    ],
+    "legal_time_vi": "Phép đối chiếu nội bộ, không tự gán kỳ pháp lý.",
+    "limits_vi": "Dùng thành tiền của từng dòng đã khai, không thay bằng trị giá hải quan.",
+    "name_vi": "Tổng từng hóa đơn",
+    "ordinal": 2,
+    "output": "invoice_total",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. I = Σ Aᵢ. Lưu các toán hạng và kết quả.",
+    "references": [],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "INVOICE",
+    "status": "VERIFIED",
+    "units": "Một đồng tiền cho mỗi hóa đơn",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0137",
+      "ATTR-0138",
+      "ATTR-0173",
+      "ATTR-0175"
+    ],
+    "conditions_vi": "Mức VND cho một đơn vị ngoại tệ đúng kỳ được cung cấp rõ. VND giữ nguyên.",
+    "dependencies": [],
+    "direction": "BOTH",
+    "example_vi": "100 USD × 25.123,45 VND/USD",
+    "expected": "2512345.00",
+    "formula": "VND = A × FX",
+    "formula_id": "CAL-FX",
+    "inputs": [
+      "money",
+      "fx_ref",
+      "legal_effective_date"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không tự chọn ngày nghỉ, tỷ giá chéo hay tỷ giá thị trường.",
+    "name_vi": "Quy đổi sang đồng Việt Nam",
+    "ordinal": 3,
+    "output": "converted_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. VND = A × FX. Lưu các toán hạng và kết quả.",
+    "references": [
+      "FX-WEEK"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND / một đơn vị tiền tệ",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0122",
+      "ATTR-0133",
+      "ATTR-0134"
+    ],
+    "conditions_vi": "Chi phí chung đủ điều kiện. Bảo hiểm theo trị giá, cước theo tiêu chí được phép, ưu tiên cách riêng.",
+    "dependencies": [
+      "CAL-FX"
+    ],
+    "direction": "BOTH",
+    "example_vi": "100 VND, trọng số 1 và 3",
+    "expected": "25 | 75",
+    "formula": "aᵢ = F × wᵢ / Σw",
+    "formula_id": "CAL-ALLOC",
+    "inputs": [
+      "adjustment",
+      "basis",
+      "targets",
+      "weights"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Dồn phần dư kỹ thuật vào dòng cuối theo mã. Không áp cách này cho trợ giúp có phương pháp riêng.",
+    "name_vi": "Phân bổ chi phí chung",
+    "ordinal": 4,
+    "output": "allocated_cost",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. aᵢ = F × wᵢ / Σw. Lưu các toán hạng và kết quả.",
+    "references": [
+      "VALUE-ALLOC",
+      "VALUE-FREIGHT",
+      "VALUE-INSURANCE"
+    ],
+    "rounding_vi": "160 chữ số làm việc. Phần dư vào dòng cuối theo mã ổn định, kiểm tra bảo toàn.",
+    "scope": "SHIPMENT",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND và trọng số đồng nhất",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0126",
+      "ATTR-0127",
+      "ATTR-0131",
+      "ATTR-0133"
+    ],
+    "conditions_vi": "Chỉ khi người mua trả ngoài giá, đủ căn cứ định lượng và có xác nhận.",
+    "dependencies": [
+      "CAL-ALLOC"
+    ],
+    "direction": "IMPORT",
+    "example_vi": "Cước 120 và bảo hiểm 35 chưa gồm",
+    "expected": "155",
+    "formula": "C = Σ aᵢ được cộng",
+    "formula_id": "CAL-ADD",
+    "inputs": [
+      "additions",
+      "eligible",
+      "included_in_price"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không tự suy ra từ nhãn FOB, CIF hay điều kiện thương mại khác.",
+    "name_vi": "Khoản cộng ngoài giá",
+    "ordinal": 5,
+    "output": "addition_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. C = Σ aᵢ được cộng. Lưu các toán hạng và kết quả.",
+    "references": [
+      "VALUE-ADD",
+      "VALUE-FREIGHT",
+      "VALUE-INSURANCE"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0125",
+      "ATTR-0131",
+      "ATTR-0133"
+    ],
+    "conditions_vi": "Khoản đủ điều kiện trừ và đã có trong giá được xác nhận.",
+    "dependencies": [
+      "CAL-ALLOC"
+    ],
+    "direction": "IMPORT",
+    "example_vi": "Chi phí sau cửa khẩu đã gồm 45",
+    "expected": "45",
+    "formula": "T = Σ aᵢ được trừ",
+    "formula_id": "CAL-DEDUCT",
+    "inputs": [
+      "deductions",
+      "eligible",
+      "included_in_price"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Từ chối tự duyệt giảm giá, ưu đãi thương mại và phí chưa tách.",
+    "name_vi": "Khoản trừ trong giá",
+    "ordinal": 6,
+    "output": "deduction_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. T = Σ aᵢ được trừ. Lưu các toán hạng và kết quả.",
+    "references": [
+      "VALUE-DEDUCT"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0121",
+      "ATTR-0126",
+      "ATTR-0127",
+      "ATTR-0133",
+      "ATTR-0173",
+      "ATTR-0194",
+      "ATTR-0196"
+    ],
+    "conditions_vi": "Giá thực trả hoặc phải trả đã được xác nhận đầy đủ và đủ điều kiện phương pháp giao dịch.",
+    "dependencies": [
+      "CAL-FX",
+      "CAL-ADD",
+      "CAL-DEDUCT"
+    ],
+    "direction": "IMPORT",
+    "example_vi": "P 10.000, C 155, T 45",
+    "expected": "10110",
+    "formula": "V = P + C − T",
+    "formula_id": "CAL-CUSTOMS-IN",
+    "inputs": [
+      "price",
+      "adjustments_complete",
+      "eligible",
+      "basis_verified",
+      "freight",
+      "insurance"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không gán kết quả thẳng vào trường S hoặc M. Thiếu chứng từ hoặc phương pháp khác phải xem xét.",
+    "name_vi": "Trị giá giao dịch nhập khẩu",
+    "ordinal": 7,
+    "output": "customs_value_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. V = P + C − T. Lưu các toán hạng và kết quả.",
+    "references": [
+      "VALUE-IMPORT",
+      "VALUE-ADD",
+      "VALUE-DEDUCT"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0121",
+      "ATTR-0133",
+      "ATTR-0173",
+      "ATTR-0194",
+      "ATTR-0196"
+    ],
+    "conditions_vi": "Phương pháp giá bán đủ điều kiện, có chứng cứ từng khoản.",
+    "dependencies": [
+      "CAL-FX",
+      "CAL-ALLOC"
+    ],
+    "direction": "EXPORT",
+    "example_vi": "P 11.000 đã gồm F 250 và I 100",
+    "expected": "10650",
+    "formula": "V = P + C_nội_địa − F_quốc_tế − I_quốc_tế",
+    "formula_id": "CAL-CUSTOMS-EX",
+    "inputs": [
+      "price",
+      "adjustments_complete",
+      "eligible",
+      "basis_verified",
+      "freight",
+      "insurance"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không tự loại chi phí nội địa đã nằm trong giá hoặc trừ cước hai lần.",
+    "name_vi": "Giá bán đến cửa khẩu xuất",
+    "ordinal": 8,
+    "output": "customs_value_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. V = P + C_nội_địa − F_quốc_tế − I_quốc_tế. Lưu các toán hạng và kết quả.",
+    "references": [
+      "VALUE-EXPORT"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0121",
+      "ATTR-0194",
+      "ATTR-0196"
+    ],
+    "conditions_vi": "Tất cả dòng có trị giá đã ước tính cùng đồng tiền.",
+    "dependencies": [
+      "CAL-CUSTOMS-IN",
+      "CAL-CUSTOMS-EX"
+    ],
+    "direction": "BOTH",
+    "example_vi": "Hai dòng 9.000 và 1.110",
+    "expected": "10110",
+    "formula": "VΣ = Σ Vᵢ",
+    "formula_id": "CAL-VALUE-SUM",
+    "inputs": [
+      "item_values"
+    ],
+    "legal_time_vi": "Phép đối chiếu nội bộ, không tự gán kỳ pháp lý.",
+    "limits_vi": "Thiếu một dòng thì không xuất tổng toàn lô.",
+    "name_vi": "Tổng trị giá hải quan",
+    "ordinal": 9,
+    "output": "total_customs_value",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. VΣ = Σ Vᵢ. Lưu các toán hạng và kết quả.",
+    "references": [],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "SHIPMENT",
+    "status": "VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0194",
+      "ATTR-0195",
+      "ATTR-0196",
+      "ATTR-0202",
+      "ATTR-0204",
+      "ATTR-0205"
+    ],
+    "conditions_vi": "Đúng đối tượng, mã, xuất xứ, chế độ và kỳ của mức đã cung cấp.",
+    "dependencies": [
+      "CAL-CUSTOMS-IN"
+    ],
+    "direction": "IMPORT",
+    "example_vi": "10.000 × 5 / 100",
+    "expected": "500",
+    "formula": "D = V × r / 100",
+    "formula_id": "CAL-DUTY-IN",
+    "inputs": [
+      "customs_value",
+      "rate_ref",
+      "origin_country",
+      "regime"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không ấn định thuế suất theo mã HS đơn lẻ.",
+    "name_vi": "Thuế nhập khẩu theo tỷ lệ",
+    "ordinal": 10,
+    "output": "duty_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. D = V × r / 100. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-DUTY-01",
+      "TAX-DUTY-02"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND và điểm phần trăm",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0194",
+      "ATTR-0195",
+      "ATTR-0196",
+      "ATTR-0202",
+      "ATTR-0204",
+      "ATTR-0205"
+    ],
+    "conditions_vi": "Đúng đối tượng, mã, xuất xứ, chế độ và kỳ của mức đã cung cấp.",
+    "dependencies": [
+      "CAL-CUSTOMS-EX"
+    ],
+    "direction": "EXPORT",
+    "example_vi": "10.000 × 3 / 100",
+    "expected": "300",
+    "formula": "D = V × r / 100",
+    "formula_id": "CAL-DUTY-EX",
+    "inputs": [
+      "customs_value",
+      "rate_ref",
+      "origin_country",
+      "regime"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không ấn định thuế suất theo mã HS đơn lẻ.",
+    "name_vi": "Thuế xuất khẩu theo tỷ lệ",
+    "ordinal": 11,
+    "output": "duty_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. D = V × r / 100. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-DUTY-01",
+      "TAX-DUTY-02"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND và điểm phần trăm",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0197",
+      "ATTR-0198",
+      "ATTR-0203",
+      "ATTR-0204",
+      "ATTR-0205"
+    ],
+    "conditions_vi": "Lượng tính thuế khớp đơn vị mức tuyệt đối.",
+    "dependencies": [],
+    "direction": "BOTH",
+    "example_vi": "7 chiếc × 20 VND/chiếc",
+    "expected": "140",
+    "formula": "Dₐ = qᵗ × a",
+    "formula_id": "CAL-SPECIFIC",
+    "inputs": [
+      "taxable_quantity",
+      "per_unit_vnd",
+      "unit"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Thiếu một đầu vào bắt buộc thì dừng nhánh liên quan.",
+    "name_vi": "Thuế tuyệt đối",
+    "ordinal": 12,
+    "output": "specific_duty_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. Dₐ = qᵗ × a. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-DUTY-01"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "Đơn vị tính thuế × VND/đơn vị",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0194",
+      "ATTR-0197",
+      "ATTR-0202",
+      "ATTR-0203",
+      "ATTR-0204"
+    ],
+    "conditions_vi": "Đã xác nhận phương pháp hỗn hợp và đủ hai thành phần.",
+    "dependencies": [
+      "CAL-DUTY-IN",
+      "CAL-DUTY-EX",
+      "CAL-SPECIFIC"
+    ],
+    "direction": "BOTH",
+    "example_vi": "10.000 × 5% + 7 × 20",
+    "expected": "640",
+    "formula": "Dₘ = V × r / 100 + qᵗ × a",
+    "formula_id": "CAL-MIXED",
+    "inputs": [
+      "customs_value",
+      "percent",
+      "taxable_quantity",
+      "per_unit_vnd"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Thiếu một đầu vào bắt buộc thì dừng nhánh liên quan.",
+    "name_vi": "Thuế hỗn hợp",
+    "ordinal": 13,
+    "output": "mixed_duty_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. Dₘ = V × r / 100 + qᵗ × a. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-DUTY-01"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0204",
+      "ATTR-0206",
+      "ATTR-0209",
+      "ATTR-0210",
+      "ATTR-0211",
+      "ATTR-0224",
+      "ATTR-0225"
+    ],
+    "conditions_vi": "Chỉ trừ số giảm đã xác nhận, giới hạn từ 0 đến D. Miễn toàn phần cần xác nhận và hồ sơ.",
+    "dependencies": [
+      "CAL-DUTY-IN",
+      "CAL-DUTY-EX",
+      "CAL-SPECIFIC",
+      "CAL-MIXED"
+    ],
+    "direction": "BOTH",
+    "example_vi": "500 − khoản giảm được duyệt 100",
+    "expected": "400",
+    "formula": "N = D − R",
+    "formula_id": "CAL-RELIEF",
+    "inputs": [
+      "gross_tax",
+      "approved",
+      "relief_amount",
+      "evidence"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không đánh giá tự động tỷ lệ tổn thất, miễn thuế hay hoàn thuế.",
+    "name_vi": "Miễn hoặc giảm đã có căn cứ",
+    "ordinal": 14,
+    "output": "net_tax_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. N = D − R. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-RELIEF-01",
+      "TAX-RELIEF-02",
+      "TAX-RELIEF-02-FILES"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0194",
+      "ATTR-0197",
+      "ATTR-0214",
+      "ATTR-0216",
+      "ATTR-0218",
+      "ATTR-0219",
+      "ATTR-0222"
+    ],
+    "conditions_vi": "Đúng biện pháp, thời kỳ, nhà sản xuất, đối tượng và quyết định được ghi trong tham chiếu.",
+    "dependencies": [
+      "CAL-CUSTOMS-IN"
+    ],
+    "direction": "IMPORT",
+    "example_vi": "10.000 × 2%",
+    "expected": "200",
+    "formula": "R = V × r / 100 hoặc qᵗ × a",
+    "formula_id": "CAL-REMEDY",
+    "inputs": [
+      "customs_value",
+      "rate_ref",
+      "evidence",
+      "producer"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Chỉ một biện pháp cho một dòng. Không tự xác định chồng lấn, truy thu hoặc hoàn.",
+    "name_vi": "Thuế phòng vệ thương mại",
+    "ordinal": 15,
+    "output": "remedy_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. R = V × r / 100 hoặc qᵗ × a. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-REMEDY-01-CALC",
+      "TAX-REMEDY-01"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0194",
+      "ATTR-0204",
+      "ATTR-0216",
+      "ATTR-0218",
+      "ATTR-0219",
+      "ATTR-0222"
+    ],
+    "conditions_vi": "Sử dụng số thuế nhập và bổ sung sau miễn giảm. Chỉ tính thành phần đã xác định theo phương pháp.",
+    "dependencies": [
+      "CAL-CUSTOMS-IN",
+      "CAL-RELIEF",
+      "CAL-REMEDY"
+    ],
+    "direction": "IMPORT",
+    "example_vi": "(10.000 + 500 + 200) × 10%",
+    "expected": "1070",
+    "formula": "S = (V + D + R) × r / 100 + qᵗ × a nếu có",
+    "formula_id": "CAL-SCT",
+    "inputs": [
+      "customs_value",
+      "net_duty",
+      "net_remedy",
+      "rate_ref"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không dùng công thức bán nội địa. Kiểm tra chế độ riêng của xăng và xe chạy pin.",
+    "name_vi": "Thuế tiêu thụ đặc biệt khi nhập",
+    "ordinal": 16,
+    "output": "sct_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. S = (V + D + R) × r / 100 + qᵗ × a nếu có. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-SCT-01",
+      "TAX-SCT-01-DETAIL"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0214",
+      "ATTR-0218",
+      "ATTR-0219",
+      "ATTR-0222"
+    ],
+    "conditions_vi": "Lượng tính thuế riêng theo thành phần chịu thuế đã được xác nhận.",
+    "dependencies": [],
+    "direction": "IMPORT",
+    "example_vi": "4 LTR × 25 VND/LTR",
+    "expected": "100",
+    "formula": "E = qᵗ × a",
+    "formula_id": "CAL-ENV",
+    "inputs": [
+      "taxable_quantity",
+      "per_unit_vnd",
+      "unit"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Không tự quy đổi từ cân nặng hoặc dung tích hỗn hợp.",
+    "name_vi": "Thuế bảo vệ môi trường",
+    "ordinal": 17,
+    "output": "environment_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. E = qᵗ × a. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-ENV-01",
+      "TAX-ENV-01-MIX"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "Đơn vị tính thuế × VND/đơn vị",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0194",
+      "ATTR-0204",
+      "ATTR-0216",
+      "ATTR-0219",
+      "ATTR-0222"
+    ],
+    "conditions_vi": "Công thức chung khi thuộc đối tượng chịu thuế và đủ căn cứ. Chỉ bỏ thành phần khi có chứng cứ không áp dụng.",
+    "dependencies": [
+      "CAL-CUSTOMS-IN",
+      "CAL-RELIEF",
+      "CAL-REMEDY",
+      "CAL-SCT",
+      "CAL-ENV"
+    ],
+    "direction": "IMPORT",
+    "example_vi": "(10.000 + 500 + 200 + 1.070 + 100) × 8%",
+    "expected": "949.6",
+    "formula": "G = (V + D + R + S + E) × r / 100",
+    "formula_id": "CAL-VAT",
+    "inputs": [
+      "customs_value",
+      "net_duty",
+      "remedy",
+      "sct",
+      "environment",
+      "rate_ref"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Nếu miễn hoặc giảm thuế nhập kèm thuế bổ sung, TTĐB hoặc BVMT dương thì chuyển chuyên gia. Không tính VAT xuất khẩu theo công thức này.",
+    "name_vi": "Thuế giá trị gia tăng nhập khẩu",
+    "ordinal": 18,
+    "output": "vat_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. G = (V + D + R + S + E) × r / 100. Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-VAT-01",
+      "TAX-VAT-01-LAW",
+      "TAX-VAT-02-TEMP"
+    ],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "ITEM",
+    "status": "PARTIALLY_VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0144",
+      "ATTR-0155",
+      "ATTR-0204",
+      "ATTR-0222"
+    ],
+    "conditions_vi": "Có xác nhận chính sách tính thử của lô và vị trí làm tròn.",
+    "dependencies": [
+      "CAL-VAT"
+    ],
+    "direction": "BOTH",
+    "example_vi": "12,5 với HALF_UP và thang 0",
+    "expected": "13",
+    "formula": "Y = quantize(X, 10⁻ˢ, mode)",
+    "formula_id": "CAL-ROUND",
+    "inputs": [
+      "amount",
+      "rounding"
+    ],
+    "legal_time_vi": "Ngày áp dụng được truyền rõ. Kiểm tra kỳ từng tham chiếu và thời điểm đăng ký nếu liên quan.",
+    "limits_vi": "Chưa có căn cứ cho một quy tắc làm tròn thuế dùng chung. Không tự áp giới hạn hiển thị.",
+    "name_vi": "Làm tròn theo chính sách nhập",
+    "ordinal": 19,
+    "output": "rounded_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. Y = quantize(X, 10⁻ˢ, mode). Lưu các toán hạng và kết quả.",
+    "references": [
+      "TAX-PRECISION-01"
+    ],
+    "rounding_vi": "HALF_UP, HALF_EVEN hoặc DOWN theo thang 0–12 do bên cung cấp xác nhận.",
+    "scope": "ITEM",
+    "status": "VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  },
+  {
+    "attributes": [
+      "ATTR-0144",
+      "ATTR-0145",
+      "ATTR-0146",
+      "ATTR-0155",
+      "ATTR-0156",
+      "ATTR-0204",
+      "ATTR-0222"
+    ],
+    "conditions_vi": "Đủ tất cả các thành phần thuộc phạm vi khai báo. Xuất khẩu chỉ tổng hợp thuế xuất khẩu trong mô hình này.",
+    "dependencies": [
+      "CAL-DUTY-IN",
+      "CAL-DUTY-EX",
+      "CAL-RELIEF",
+      "CAL-REMEDY",
+      "CAL-SCT",
+      "CAL-ENV",
+      "CAL-VAT",
+      "CAL-ROUND"
+    ],
+    "direction": "BOTH",
+    "example_vi": "500 + 200 + 1.070 + 100 + 949,6",
+    "expected": "2819.6",
+    "formula": "TΣ = Σ (D + R + S + E + G)ᵢ",
+    "formula_id": "CAL-TAX-SUM",
+    "inputs": [
+      "item_taxes"
+    ],
+    "legal_time_vi": "Phép đối chiếu nội bộ, không tự gán kỳ pháp lý.",
+    "limits_vi": "Không cộng tiền phạt, phí dịch vụ hay VAT giao dịch nội địa.",
+    "name_vi": "Tổng thuế theo lô",
+    "ordinal": 20,
+    "output": "total_tax_vnd",
+    "precision_vi": "Decimal, 160 chữ số khi tính trung gian. Đầu vào tối đa 26 số nguyên và 12 số lẻ.",
+    "pseudocode": "Kiểm tra điều kiện và đơn vị. TΣ = Σ (D + R + S + E + G)ᵢ. Lưu các toán hạng và kết quả.",
+    "references": [],
+    "rounding_vi": "Không làm tròn ngầm. Chính sách riêng của lô phải ghi rõ vị trí làm tròn.",
+    "scope": "SHIPMENT",
+    "status": "VERIFIED",
+    "units": "VND",
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "columns": {
+    "document_types": [
+      "type_code",
+      "name_vi"
+    ],
+    "hs_codes": [
+      "hs_code",
+      "record_id",
+      "full_description_vi",
+      "description_vi",
+      "unit",
+      "source_id",
+      "pdf_id",
+      "pdf_page",
+      "nomenclature_version",
+      "effective_from",
+      "effective_to"
+    ],
+    "phase1_attributes": [
+      "attribute_id",
+      "table_name",
+      "column_name",
+      "business_name_vi"
+    ],
+    "regulatory_domains": [
+      "domain_id",
+      "domain_name_vi"
+    ],
+    "regulatory_rules": [
+      "rule_version_id",
+      "rule_id",
+      "rule_hash",
+      "effective_from",
+      "effective_to",
+      "verification_status"
+    ],
+    "rule_hs_mappings": [
+      "mapping_id",
+      "rule_version_id",
+      "record_id",
+      "scope_id",
+      "mapping_type",
+      "effective_from",
+      "effective_to",
+      "verification_status"
+    ],
+    "rule_scopes": [
+      "rule_version_id",
+      "scope_id"
+    ],
+    "scope_expressions": [
+      "scope_id",
+      "provision_version_id",
+      "original_expression_vi",
+      "expression_type",
+      "alignment_status"
+    ],
+    "sources": [
+      "source_id",
+      "url"
+    ]
+  },
+  "comparison": {
+    "import_case": "DEC-766972b3149b8d1f56c3b7b228148c26cec6766761e1fcebf88009dff97a154c",
+    "shipment": "DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635",
+    "tax_case": "DEC-22d652bb627e8c1d865eda4e8a72b270965afa29cb24ccf8fda4ba8261e7819a"
+  },
+  "mode": "PRIVATE_UNIX_SOCKET",
+  "rows": {
+    "document_types": 117,
+    "hs_codes": 11414,
+    "phase1_attributes": 231,
+    "regulatory_domains": 29,
+    "regulatory_rules": 227,
+    "rule_hs_mappings": 62382,
+    "rule_scopes": 44086,
+    "scope_expressions": 40152,
+    "sources": 39
+  },
+  "server": 170012,
+  "snapshot": "42b14d3432f9d38b7e0fc73c794d396978330b77fbdce10a09085056453f4b7b"
+}

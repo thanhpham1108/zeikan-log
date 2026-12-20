@@ -1,0 +1,88 @@
+{
+  "cutoff": "2026-12-20",
+  "inputs": {
+    "dictionary": {
+      "path": "deliverables/Data_Dictionary.xlsx",
+      "sha256": "68a0ff4dd0f45647a9dc078d76887b2441ebea1adffe9d92946d50d3f6c6be3a"
+    },
+    "document_types": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/parquet/document_types.parquet",
+      "sha256": "bccc8aef0d73c86fc7544b090de86572ac036cd443723ca022c2debb26c5aa14"
+    },
+    "hs_codes": {
+      "path": "vietnam-hs-codes/data/processed/hs_codes.parquet",
+      "sha256": "db3c6d026987006068748f17d9bc4ed3e45e1eecec11ba165c4e2b6407026a41"
+    },
+    "manifest_a": {
+      "path": "vietnam-hs-codes/metadata/version_manifest.json",
+      "sha256": "a7f0ee7a7db83325fa01c5f6ad01f742967d45cfc43f0174c3bc64e374072db9"
+    },
+    "manifest_b": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/manifest.json",
+      "sha256": "54a3cef65374f924e773a66ba998e6f4ecf79739e6dd4a5914f91d70ce0e269b"
+    },
+    "phase1_attributes": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/parquet/phase1_attributes.parquet",
+      "sha256": "4fbf303a8ee7d8b9449ff8c26cef2cbee181990ef6159c8e67fa2fc97468e224"
+    },
+    "regulatory_domains": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/parquet/regulatory_domains.parquet",
+      "sha256": "2f196bfd563b37f0f960e7364bf0be26bf0dcdf62d50c752d2ef95f930497133"
+    },
+    "regulatory_rules": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/parquet/regulatory_rules.parquet",
+      "sha256": "14a07b9ee150ff9357ce21a3be40862f0292ebfa1e2b2692ed6551efd67c2fe6"
+    },
+    "rule_hs_mappings": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/parquet/rule_hs_mappings.parquet",
+      "sha256": "4c03c6238663d16c96a22dbeb6787ce3c51f6cdc6070e52b163079d50fcb95e0"
+    },
+    "rule_scopes": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/parquet/rule_scopes.parquet",
+      "sha256": "23c29167b7047a6534bf90261f5bdde22403a7bf8f2b84dc623bff63ed6be0b4"
+    },
+    "scope_expressions": {
+      "path": "phase_2b/deliverables/Regulatory_Dataset/parquet/scope_expressions.parquet",
+      "sha256": "c50310a183b1487367e6ef15e0addd783e293845c1687c1ba0c466f0b22f1219"
+    },
+    "sources": {
+      "path": "vietnam-hs-codes/data/processed/sources.parquet",
+      "sha256": "efb331b84ee8819c9d87701370a2c19b4c8ff3f081fac08ad12b83a60a1178f8"
+    }
+  },
+  "nomenclature": "VN-TT31-2022",
+  "phase1": "68a0ff4dd0f45647a9dc078d76887b2441ebea1adffe9d92946d50d3f6c6be3a",
+  "regulatory": "2026.12.20-r2",
+  "release": "2026.12.20-c1",
+  "resources": {
+    "config/codes.json": "d8c897696d6f6104ab53e03cdb7a1311e947675c716b107c7e70c21193ab9c02",
+    "config/document_types.json": "7e543eca39ad2ead23460ad875c1c6c481630d399ebd4fc01740e60096bb859a",
+    "config/domains.json": "b7b5d223447324d0f4250fd765d08abe345d8996c94a0a9607727c4718e4756a",
+    "config/evidence.json": "85da33e029c0c503f4c908765be6d7809e44412d3693aec1b4035d3c7d6f0271",
+    "config/facts_vi.json": "6d4e08e78ac55b957e75a15229412fcb3dbeadd6c626387738279424edacbcb8",
+    "config/features.json": "cc7803071265f993939ff58587d58e6e20fe1792e056e08c7710a750d7f1bb78",
+    "config/hs_pages.json": "ec9e64c519d791f89c1bf69a037f5092a4833dfc565c4fae5fb95e17a085f484",
+    "config/phase1.json": "36b9dac1feed066a2b05dee1f62f9447c3a2d8d7f195094511d0f19fac8c1da3",
+    "config/scope_citations.json": "8cde91f9d66e2cfd4c59d3027ffc81b9b3385c07448cb1e182fda9f278476ba0",
+    "config/special.json": "ee7cf1a31a5c064274919df25c15ffe2d013cad56280e6c66c2aa790052fd503",
+    "rules/amendments.json": "2d8ec822137cc722bbfdeadafb07d6dcc7ab77a5fbe6639f6d091915930a3589",
+    "rules/decisions.json": "5509269e6989bb67fb989deb9ad5f9eda6c8a7c7f06e304b0e7c2ad9fcf8516d",
+    "rules/formulas.json": "685351392efa48d539e20394d9f68cf6eabb92fc8da43e45f7193266cf174deb",
+    "rules/phase2b.json": "bd813baf3ad8a3be8e8cab8c2d213cbed0f21b0d8009c22311d0c468180b2614",
+    "rules/technical.json": "3d493f620e75a0653c089717f682555869df29b14168252dea80228f1cfced7a",
+    "schemas/case.schema.json": "4cc64bf64bb3136dec481599ab3bc71889aadfea39cad92b73c1db66a833e2c0",
+    "schemas/decision.schema.json": "d61d7bc3eb192fdd5e05f96fd02a615dc7d4a053dd462fd5a328c3313899a00c",
+    "schemas/rule.schema.json": "c49d5a15446c9eda6741dedaf2f197055e085125d1c9f3b20a6016f03104a34e"
+  },
+  "semantic": {
+    "document_types": "d02c6ce27b655ed636322069c4d5bbf1f1b69245f3762f0279f7bbcbc7d0b3cb",
+    "hs_codes": "8b73e2a94b755a5da77c66468bf1f8cf29c5d6efa28490a2109344165db4da20",
+    "phase1_attributes": "7f06ac890cca61c42bc7f574f21eac3b7502712c3da5ed4f4ed9521ed1701756",
+    "regulatory_domains": "c0c2fedfb5c397fe7bdad796fd15e06cc50cf875c63bae1f953a884bdc6b4da9",
+    "regulatory_rules": "d405046d2b1b28a10ab00cfe123fded73dab23a96def0b88a9ee898302fc115a",
+    "rule_hs_mappings": "ce4f5174cc1194e7c051341507f8985152a9c999e9501e0c20df9642cd4a6cc8",
+    "rule_scopes": "9801c1825cbb1d70cd46316856835a09142007b59adaf2250416459d38fd5b58",
+    "scope_expressions": "c87a89f2e6f460360b8da047a8ecd50f0e9d01537c31ffa7ba9a1d7c7414f86a",
+    "sources": "6adb1a735bf51ada72b2bb6ba3ea5b0d0cb4e0708f869584812531f39de1fda8"
+  }
+}

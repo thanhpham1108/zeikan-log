@@ -1,0 +1,20 @@
+{
+  "case_id": "SIM-1",
+  "direction": "IMPORT",
+  "domains": [
+    "DOCUMENT_REQUIREMENTS"
+  ],
+  "evaluation_date": "2026-12-20",
+  "facts": {
+    "standard_customs_dossier": true
+  },
+  "hs_version": "SIM-1",
+  "items": [
+    {
+      "hs_code": "00000001",
+      "item_id": "A"
+    }
+  ],
+  "legal_effective_date": "2026-12-14",
+  "mode": "SYNTHETIC"
+}

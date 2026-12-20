@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeikan-decision-engine"
+version = "1.0.0"
+description = "Offline Vietnamese customs checks, traceable research and conditional arithmetic"
+requires-python = ">=3.11,<3.14"
+dependencies = ["pyarrow==26.0.1", "pydantic==2.14.4", "fastjsonschema==2.22.3"]
+[project.optional-dependencies]
+postgres = ["psycopg>=3.2,<4"]
+test = ["pytest==9.2.0", "psutil==7.2.2"]
+[project.scripts]
+zeikan-decision = "decision_engine.__main__:main"
+[tool.setuptools]
+packages = ["decision_engine", "decision_engine.rules", "decision_engine.schemas", "decision_engine.config"]
+package-dir = {"decision_engine"="src/decision_engine", "decision_engine.rules"="rules", "decision_engine.schemas"="schemas", "decision_engine.config"="config"}
+[tool.setuptools.package-data]
+"*" = ["*.json"]
+[tool.pytest.ini_options]
+testpaths = ["../Test_Suite"]
+pythonpath = ["src", "../Test_Suite"]
+addopts = "-p no:cacheprovider --strict-markers"
+[tool.ruff]
+line-length = 108
+target-version = "py311"
+[tool.ruff.lint]
+select=["E4","E7","E9","F","B006","B023"]

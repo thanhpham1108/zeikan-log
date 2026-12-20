@@ -1,0 +1,882 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Calculation": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "calculation_id": {
+          "title": "Calculation Id",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "explanation_vi": {
+          "title": "Explanation Vi",
+          "type": "string"
+        },
+        "formula_id": {
+          "title": "Formula Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "title": "Formula Version",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "title": "Inputs",
+          "type": "object"
+        },
+        "intermediate": {
+          "additionalProperties": true,
+          "title": "Intermediate",
+          "type": "object"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "reference_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Reference Versions",
+          "type": "object"
+        },
+        "rounding": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rounding"
+        },
+        "status": {
+          "enum": [
+            "VERIFIED_CALCULATION",
+            "ESTIMATED_CALCULATION",
+            "INCOMPLETE",
+            "UNSUPPORTED",
+            "REQUIRES_EXPERT_REVIEW"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "calculation_id",
+        "formula_id",
+        "formula_version",
+        "status",
+        "inputs",
+        "reference_versions",
+        "intermediate",
+        "evidence_ids",
+        "missing",
+        "explanation_vi"
+      ],
+      "title": "Calculation",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "article": {
+          "title": "Article",
+          "type": "string"
+        },
+        "claim_vi": {
+          "title": "Claim Vi",
+          "type": "string"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective From"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To"
+        },
+        "limitations_vi": {
+          "title": "Limitations Vi",
+          "type": "string"
+        },
+        "provision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provision Id"
+        },
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sha256"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_id",
+        "document",
+        "article",
+        "url",
+        "claim_vi",
+        "limitations_vi"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "DocResult": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate": {
+          "default": true,
+          "title": "Candidate",
+          "type": "boolean"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "explanation_vi": {
+          "title": "Explanation Vi",
+          "type": "string"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "name_vi": {
+          "title": "Name Vi",
+          "type": "string"
+        },
+        "obligation": {
+          "enum": [
+            "REQUIRED",
+            "CONDITIONALLY_REQUIRED",
+            "PROVIDED_UNVERIFIED",
+            "SATISFIED",
+            "MISSING",
+            "EXPIRED",
+            "NOT_APPLICABLE",
+            "INSUFFICIENT_INFORMATION",
+            "REQUIRES_REVIEW"
+          ],
+          "title": "Obligation",
+          "type": "string"
+        },
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "REQUIRED",
+            "CONDITIONALLY_REQUIRED",
+            "PROVIDED_UNVERIFIED",
+            "SATISFIED",
+            "MISSING",
+            "EXPIRED",
+            "NOT_APPLICABLE",
+            "INSUFFICIENT_INFORMATION",
+            "REQUIRES_REVIEW"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "type_code": {
+          "title": "Type Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "rule_id",
+        "rule_version",
+        "item_id",
+        "type_code",
+        "name_vi",
+        "scope",
+        "obligation",
+        "status",
+        "document_ids",
+        "evidence_ids",
+        "missing",
+        "explanation_vi",
+        "role"
+      ],
+      "title": "DocResult",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "message_vi": {
+          "title": "Message Vi",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "severity": {
+          "default": "HIGH",
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message_vi"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "RuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "CONTINUE",
+            "WARNING",
+            "BLOCK",
+            "REQUEST_INFORMATION",
+            "HUMAN_REVIEW"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "applicability": {
+          "enum": [
+            "APPLICABLE",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "conditions": {
+          "additionalProperties": true,
+          "title": "Conditions",
+          "type": "object"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective From"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "exception_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exception Ids",
+          "type": "array"
+        },
+        "explanation_vi": {
+          "title": "Explanation Vi",
+          "type": "string"
+        },
+        "fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "name_vi": {
+          "title": "Name Vi",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirement Ids",
+          "type": "array"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "scope_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Ids",
+          "type": "array"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "source_urls": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Urls",
+          "type": "array"
+        },
+        "validation": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_EVALUATED",
+            "INSUFFICIENT_INFORMATION",
+            "CONFLICTING_EVIDENCE"
+          ],
+          "title": "Validation",
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "VERIFIED",
+            "PARTIALLY_VERIFIED",
+            "UNVERIFIED",
+            "CONFLICTING_EVIDENCE",
+            "SUPERSEDED",
+            "REQUIRES_EXPERT_REVIEW"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "rule_version",
+        "name_vi",
+        "scope",
+        "applicability",
+        "validation",
+        "action",
+        "severity",
+        "verification_status",
+        "explanation_vi"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    },
+    "TraceFact": {
+      "additionalProperties": false,
+      "properties": {
+        "attribute_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribute Id"
+        },
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "normalized_value": {
+          "default": null,
+          "title": "Normalized Value"
+        },
+        "original_value": {
+          "default": null,
+          "title": "Original Value"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "MISSING",
+            "NULL",
+            "EMPTY",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "VALUE",
+            "DISPUTED"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "verification_status": {
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "path",
+        "state",
+        "source",
+        "verification_status"
+      ],
+      "title": "TraceFact",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "applicable_exemptions": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Applicable Exemptions",
+      "type": "array"
+    },
+    "audit": {
+      "additionalProperties": true,
+      "title": "Audit",
+      "type": "object"
+    },
+    "audit_reference": {
+      "title": "Audit Reference",
+      "type": "string"
+    },
+    "authorization": {
+      "const": "NO_CUSTOMS_CLEARANCE",
+      "default": "NO_CUSTOMS_CLEARANCE",
+      "title": "Authorization",
+      "type": "string"
+    },
+    "calculation_results": {
+      "items": {
+        "$ref": "#/definitions/Calculation"
+      },
+      "title": "Calculation Results",
+      "type": "array"
+    },
+    "candidate_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidate Rules",
+      "type": "array"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/definitions/Issue"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "coverage_status": {
+      "enum": [
+        "PARTIAL",
+        "NOT_RESEARCHED",
+        "INSUFFICIENT_INFORMATION",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "title": "Coverage Status",
+      "type": "string"
+    },
+    "data_versions": {
+      "additionalProperties": true,
+      "title": "Data Versions",
+      "type": "object"
+    },
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "evaluated_items": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Evaluated Items",
+      "type": "array"
+    },
+    "evaluation_date": {
+      "format": "date",
+      "title": "Evaluation Date",
+      "type": "string"
+    },
+    "explanation_vi": {
+      "title": "Explanation Vi",
+      "type": "string"
+    },
+    "fact_trace": {
+      "items": {
+        "$ref": "#/definitions/TraceFact"
+      },
+      "title": "Fact Trace",
+      "type": "array"
+    },
+    "human_review_required": {
+      "title": "Human Review Required",
+      "type": "boolean"
+    },
+    "legal_effective_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Legal Effective Date"
+    },
+    "legal_references": {
+      "items": {
+        "$ref": "#/definitions/Citation"
+      },
+      "title": "Legal References",
+      "type": "array"
+    },
+    "missing_attributes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Attributes",
+      "type": "array"
+    },
+    "missing_documents": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Documents",
+      "type": "array"
+    },
+    "mode": {
+      "enum": [
+        "RESEARCH",
+        "SYNTHETIC",
+        "FIXTURE"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "overall_status": {
+      "enum": [
+        "BLOCKED",
+        "INSUFFICIENT_INFORMATION",
+        "CONFLICTING_EVIDENCE",
+        "REQUIRES_REVIEW",
+        "PARTIAL"
+      ],
+      "title": "Overall Status",
+      "type": "string"
+    },
+    "required_documents": {
+      "items": {
+        "$ref": "#/definitions/DocResult"
+      },
+      "title": "Required Documents",
+      "type": "array"
+    },
+    "review_queue": {
+      "items": {
+        "$ref": "#/definitions/Issue"
+      },
+      "title": "Review Queue",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shipment_checklist": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Shipment Checklist",
+      "type": "array"
+    },
+    "validation_results": {
+      "items": {
+        "$ref": "#/definitions/RuleResult"
+      },
+      "title": "Validation Results",
+      "type": "array"
+    },
+    "verified_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Verified Rules",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "decision_id",
+    "case_id",
+    "engine_version",
+    "evaluation_date",
+    "legal_effective_date",
+    "mode",
+    "overall_status",
+    "coverage_status",
+    "evaluated_items",
+    "verified_rules",
+    "candidate_rules",
+    "validation_results",
+    "required_documents",
+    "shipment_checklist",
+    "missing_documents",
+    "missing_attributes",
+    "calculation_results",
+    "applicable_exemptions",
+    "conflicts",
+    "warnings",
+    "legal_references",
+    "human_review_required",
+    "review_queue",
+    "data_versions",
+    "audit_reference",
+    "fact_trace",
+    "audit",
+    "explanation_vi"
+  ],
+  "title": "Decision",
+  "type": "object"
+}

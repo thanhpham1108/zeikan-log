@@ -1,0 +1,2426 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Absent": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "Absent",
+      "type": "object"
+    },
+    "Adjustment": {
+      "additionalProperties": false,
+      "properties": {
+        "adjustment_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Adjustment Id",
+          "type": "string"
+        },
+        "amount": {
+          "$ref": "#/definitions/Money"
+        },
+        "basis": {
+          "enum": [
+            "DIRECT",
+            "PURCHASE_VALUE",
+            "WEIGHT",
+            "VOLUME",
+            "QUANTITY",
+            "CARRIER_TARIFF",
+            "INVOICE_VALUE"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "FREIGHT",
+            "INSURANCE",
+            "ADDITION",
+            "DEDUCTION",
+            "DISCOUNT",
+            "OTHER"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eligible"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "expense_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Expense Ref",
+          "type": "string"
+        },
+        "fx_ref": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fx Ref"
+        },
+        "included_in_price": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Included In Price"
+        },
+        "leg": {
+          "anyOf": [
+            {
+              "enum": [
+                "IMPORT_TO_ENTRY",
+                "EXPORT_DOMESTIC",
+                "EXPORT_INTERNATIONAL",
+                "OTHER"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Leg"
+        },
+        "operation": {
+          "enum": [
+            "ADD",
+            "DEDUCT"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/definitions/Allocation"
+          },
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "adjustment_id",
+        "expense_ref",
+        "category",
+        "operation",
+        "amount",
+        "basis",
+        "targets"
+      ],
+      "title": "Adjustment",
+      "type": "object"
+    },
+    "Allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,25})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            {
+              "maximum": 99999999999999999999999999,
+              "minimum": -99999999999999999999999999,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "Confirmation": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmation_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Confirmation Id",
+          "type": "string"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "item_ids": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_:.@/-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Item Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "REQUIREMENT",
+            "ALTERNATIVE_DOCUMENT",
+            "FACT_CHECK"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "reference": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference",
+          "type": "string"
+        },
+        "requirement_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirement Id"
+        },
+        "reviewer": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "rule_version": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Version"
+        },
+        "valid_on": {
+          "format": "date",
+          "title": "Valid On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "confirmation_id",
+        "kind",
+        "reference",
+        "reviewer",
+        "recorded_at",
+        "item_ids",
+        "valid_on",
+        "confirmed"
+      ],
+      "title": "Confirmation",
+      "type": "object"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "expires_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires On"
+        },
+        "issued_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issued On"
+        },
+        "issuer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/EvidenceLink"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "no_expiry_confirmed": {
+          "default": false,
+          "title": "No Expiry Confirmed",
+          "type": "boolean"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "replacement_of": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replacement Of"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "type_code": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type Code"
+        },
+        "verification": {
+          "default": "UNVERIFIED",
+          "enum": [
+            "DECLARED",
+            "UNVERIFIED",
+            "VERIFIED",
+            "DISPUTED",
+            "SYNTHETIC"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "verification_ref": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verification Ref"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "EvidenceLink": {
+      "additionalProperties": false,
+      "properties": {
+        "item_ids": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_:.@/-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Item Ids",
+          "type": "array"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
+        },
+        "requirement_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "item_ids"
+      ],
+      "title": "EvidenceLink",
+      "type": "object"
+    },
+    "FxRate": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "CUSTOMS_WEEK",
+            "CUSTOMS_CROSS",
+            "OTHER"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "ref_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "VERIFIED",
+            "UNVERIFIED",
+            "SYNTHETIC",
+            "SUPERSEDED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "vnd_per_unit": {
+          "anyOf": [
+            {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,25})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            {
+              "maximum": 99999999999999999999999999,
+              "minimum": -99999999999999999999999999,
+              "type": "integer"
+            }
+          ],
+          "title": "Vnd Per Unit"
+        }
+      },
+      "required": [
+        "ref_id",
+        "version",
+        "source",
+        "valid_from",
+        "status",
+        "currency",
+        "vnd_per_unit",
+        "basis"
+      ],
+      "title": "FxRate",
+      "type": "object"
+    },
+    "Invoice": {
+      "additionalProperties": false,
+      "properties": {
+        "comparable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comparable"
+        },
+        "complete_lines": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Complete Lines"
+        },
+        "incoterm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incoterm"
+        },
+        "invoice_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Invoice Id",
+          "type": "string"
+        },
+        "invoice_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Invoice Number"
+        },
+        "issue_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue Date"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/definitions/InvoiceLine"
+          },
+          "maxItems": 10000,
+          "title": "Lines",
+          "type": "array"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "invoice_id"
+      ],
+      "title": "Invoice",
+      "type": "object"
+    },
+    "InvoiceLine": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "item_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "line_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Line Id",
+          "type": "string"
+        },
+        "price_unit": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Unit"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "simple_price": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Simple Price"
+        },
+        "unit_price": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "line_id",
+        "item_id"
+      ],
+      "title": "InvoiceLine",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "characteristics": {
+          "patternProperties": {
+            "^[A-Za-z0-9_:.@/-]+$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "maxLength": 8192,
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/Absent"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "propertyNames": {
+            "maxLength": 160,
+            "minLength": 1
+          },
+          "title": "Characteristics",
+          "type": "object"
+        },
+        "declared_customs_value": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "declared_duty": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "declared_taxable_quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "facts": {
+          "patternProperties": {
+            "^[A-Za-z0-9_:.@/-]+$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "maxLength": 8192,
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/Absent"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "propertyNames": {
+            "maxLength": 160,
+            "minLength": 1
+          },
+          "title": "Facts",
+          "type": "object"
+        },
+        "hs_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hs Code"
+        },
+        "hs_version": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hs Version"
+        },
+        "invoice_amount": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "item_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "legal_flags": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_:.@/-]+$",
+            "type": "string"
+          },
+          "title": "Legal Flags",
+          "type": "array"
+        },
+        "line_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Number"
+        },
+        "origin_country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin Country"
+        },
+        "price_unit": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Unit"
+        },
+        "quantity_1": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quantity_2": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "regime": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regime"
+        },
+        "rule_facts": {
+          "patternProperties": {
+            "^[A-Za-z0-9_:.@/-]+$": {
+              "patternProperties": {
+                "^[A-Za-z0-9_:.@/-]+$": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "maxLength": 8192,
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/definitions/Absent"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "propertyNames": {
+                "maxLength": 160,
+                "minLength": 1
+              },
+              "type": "object"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 160,
+            "minLength": 1
+          },
+          "title": "Rule Facts",
+          "type": "object"
+        },
+        "scope_matches": {
+          "patternProperties": {
+            "^[A-Za-z0-9_:.@/-]+$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "propertyNames": {
+            "maxLength": 160,
+            "minLength": 1
+          },
+          "title": "Scope Matches",
+          "type": "object"
+        },
+        "taxes": {
+          "items": {
+            "$ref": "#/definitions/TaxChoice"
+          },
+          "maxItems": 16,
+          "title": "Taxes",
+          "type": "array"
+        },
+        "unit_price": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "valuation": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ValuePlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,25})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            {
+              "maximum": 99999999999999999999999999,
+              "minimum": -99999999999999999999999999,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        }
+      },
+      "title": "Money",
+      "type": "object"
+    },
+    "Party": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Country"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "party_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Party Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "IMPORTER",
+            "EXPORTER",
+            "BROKER",
+            "CONSIGNEE",
+            "CONSIGNOR",
+            "OTHER"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "party_id",
+        "role"
+      ],
+      "title": "Party",
+      "type": "object"
+    },
+    "PhaseRow": {
+      "additionalProperties": false,
+      "description": "Additional structured Phase 1 values at the row's own grain.",
+      "properties": {
+        "attributes": {
+          "patternProperties": {
+            "^ATTR-[0-9]{4}$": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "maxLength": 8192,
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/Absent"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "row_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "table": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "row_id",
+        "table",
+        "attributes"
+      ],
+      "title": "PhaseRow",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "attribute_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribute Id"
+        },
+        "fact_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact Id"
+        },
+        "original_value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "maxLength": 8192,
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/Absent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Value"
+        },
+        "source": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "default": "DECLARED",
+          "enum": [
+            "DECLARED",
+            "UNVERIFIED",
+            "VERIFIED",
+            "DISPUTED",
+            "SYNTHETIC"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,25})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            {
+              "maximum": 99999999999999999999999999,
+              "minimum": -99999999999999999999999999,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Relief": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_vnd": {
+          "anyOf": [
+            {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,25})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            {
+              "maximum": 99999999999999999999999999,
+              "minimum": -99999999999999999999999999,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Vnd"
+        },
+        "approved": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "kind": {
+          "enum": [
+            "FULL_EXEMPTION",
+            "REDUCTION"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Relief",
+      "type": "object"
+    },
+    "Rounding": {
+      "additionalProperties": false,
+      "properties": {
+        "apply_to": {
+          "enum": [
+            "EACH_TAX",
+            "TOTAL_ONLY",
+            "EACH_TAX_AND_TOTAL"
+          ],
+          "title": "Apply To",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "HALF_UP",
+            "HALF_EVEN",
+            "DOWN"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "policy_ref": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Policy Ref",
+          "type": "string"
+        },
+        "scale": {
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Scale",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mode",
+        "scale",
+        "policy_ref",
+        "apply_to"
+      ],
+      "title": "Rounding",
+      "type": "object"
+    },
+    "Shipment": {
+      "additionalProperties": false,
+      "properties": {
+        "arrival_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrival Date"
+        },
+        "departure_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Departure Date"
+        },
+        "destination_country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Country"
+        },
+        "exporting_country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exporting Country"
+        },
+        "gross_weight": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "net_weight": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "package_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package Count"
+        },
+        "package_unit": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package Unit"
+        },
+        "transport_mode": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transport Mode"
+        }
+      },
+      "title": "Shipment",
+      "type": "object"
+    },
+    "Tariff": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "enum": [
+            "IMPORT",
+            "EXPORT"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "hs_code": {
+          "pattern": "^[0-9]{8}$",
+          "title": "Hs Code",
+          "type": "string"
+        },
+        "hs_version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Hs Version",
+          "type": "string"
+        },
+        "item_ids": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_:.@/-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Item Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "DUTY",
+            "REMEDY",
+            "SCT",
+            "ENV",
+            "VAT"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "AD_VALOREM",
+            "SPECIFIC",
+            "MIXED",
+            "OTHER"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "per_unit_vnd": {
+          "anyOf": [
+            {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,25})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            {
+              "maximum": 99999999999999999999999999,
+              "minimum": -99999999999999999999999999,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Per Unit Vnd"
+        },
+        "percent": {
+          "anyOf": [
+            {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,25})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            {
+              "maximum": 99999999999999999999999999,
+              "minimum": -99999999999999999999999999,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer"
+        },
+        "ref_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "regime": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Regime",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "VERIFIED",
+            "UNVERIFIED",
+            "SYNTHETIC",
+            "SUPERSEDED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref_id",
+        "version",
+        "source",
+        "valid_from",
+        "status",
+        "kind",
+        "direction",
+        "hs_code",
+        "hs_version",
+        "item_ids",
+        "regime",
+        "method"
+      ],
+      "title": "Tariff",
+      "type": "object"
+    },
+    "TaxChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "default": "UNKNOWN",
+          "enum": [
+            "APPLICABLE",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "kind": {
+          "enum": [
+            "DUTY",
+            "REMEDY",
+            "SCT",
+            "ENV",
+            "VAT"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rate_ref": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate Ref"
+        },
+        "relief": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Relief"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "taxable_quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "TaxChoice",
+      "type": "object"
+    },
+    "ValuePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "adjustments_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adjustments Complete"
+        },
+        "basis_verified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis Verified"
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eligible"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "freight": {
+          "default": "UNKNOWN",
+          "enum": [
+            "INCLUDED",
+            "SEPARATE",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ],
+          "title": "Freight",
+          "type": "string"
+        },
+        "fx_ref": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fx Ref"
+        },
+        "insurance": {
+          "default": "UNKNOWN",
+          "enum": [
+            "INCLUDED",
+            "SEPARATE",
+            "NOT_PURCHASED",
+            "UNKNOWN"
+          ],
+          "title": "Insurance",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "TRANSACTION",
+            "EXPORT_SALE",
+            "IDENTICAL",
+            "SIMILAR",
+            "DEDUCTIVE",
+            "COMPUTED",
+            "FALLBACK",
+            "OTHER"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "ValuePlan",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "adjustments": {
+      "items": {
+        "$ref": "#/definitions/Adjustment"
+      },
+      "title": "Adjustments",
+      "type": "array"
+    },
+    "amended_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Amended At"
+    },
+    "attributes": {
+      "items": {
+        "$ref": "#/definitions/PhaseRow"
+      },
+      "title": "Attributes",
+      "type": "array"
+    },
+    "calculate": {
+      "default": false,
+      "title": "Calculate",
+      "type": "boolean"
+    },
+    "case_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_:.@/-]+$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "confirmations": {
+      "items": {
+        "$ref": "#/definitions/Confirmation"
+      },
+      "title": "Confirmations",
+      "type": "array"
+    },
+    "customs_office": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Customs Office"
+    },
+    "declaration_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Declaration Number"
+    },
+    "declared_item_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Declared Item Count"
+    },
+    "direction": {
+      "anyOf": [
+        {
+          "enum": [
+            "IMPORT",
+            "EXPORT",
+            "IMP",
+            "EXP"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Direction"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/definitions/Document"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "domains": {
+      "anyOf": [
+        {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_:.@/-]+$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Domains"
+    },
+    "evaluation_date": {
+      "format": "date",
+      "title": "Evaluation Date",
+      "type": "string"
+    },
+    "facts": {
+      "patternProperties": {
+        "^[A-Za-z0-9_:.@/-]+$": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "maxLength": 8192,
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/Absent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "propertyNames": {
+        "maxLength": 160,
+        "minLength": 1
+      },
+      "title": "Facts",
+      "type": "object"
+    },
+    "fx_rates": {
+      "items": {
+        "$ref": "#/definitions/FxRate"
+      },
+      "title": "Fx Rates",
+      "type": "array"
+    },
+    "hs_version": {
+      "anyOf": [
+        {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hs Version"
+    },
+    "invoices": {
+      "items": {
+        "$ref": "#/definitions/Invoice"
+      },
+      "maxItems": 10000,
+      "title": "Invoices",
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/definitions/Item"
+      },
+      "maxItems": 10000,
+      "title": "Items",
+      "type": "array"
+    },
+    "knowledge_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Knowledge At"
+    },
+    "legal_effective_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Legal Effective Date"
+    },
+    "mode": {
+      "default": "RESEARCH",
+      "enum": [
+        "RESEARCH",
+        "SYNTHETIC"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "parties": {
+      "items": {
+        "$ref": "#/definitions/Party"
+      },
+      "title": "Parties",
+      "type": "array"
+    },
+    "procedure_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Procedure Code"
+    },
+    "provenance": {
+      "additionalProperties": {
+        "$ref": "#/definitions/Provenance"
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "registered_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Registered At"
+    },
+    "representative_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Representative Code"
+    },
+    "rounding": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Rounding"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shipment": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Shipment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stage": {
+      "default": "DRAFT",
+      "enum": [
+        "DRAFT",
+        "REVIEW",
+        "PRE_SUBMISSION"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "tariffs": {
+      "items": {
+        "$ref": "#/definitions/Tariff"
+      },
+      "title": "Tariffs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "evaluation_date"
+  ],
+  "title": "Case",
+  "type": "object"
+}

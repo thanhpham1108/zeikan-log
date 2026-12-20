@@ -1,0 +1,173 @@
+{
+  "calculate": true,
+  "case_id": "DEMO-TAX",
+  "direction": "IMPORT",
+  "domains": [
+    "DOCUMENT_REQUIREMENTS"
+  ],
+  "evaluation_date": "2026-12-20",
+  "hs_version": "VN-TT31-2022",
+  "items": [
+    {
+      "characteristics": {
+        "producer": "TEST"
+      },
+      "description": "Ngựa thuần chủng để nhân giống, dữ liệu giả lập",
+      "hs_code": "01012100",
+      "item_id": "A",
+      "line_number": "01",
+      "origin_country": "US",
+      "regime": "TEST",
+      "taxes": [
+        {
+          "applicability": "APPLICABLE",
+          "evidence": "Giả định kiểm thử",
+          "kind": "DUTY",
+          "rate_ref": "SIM-DUTY"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "evidence": "Giả định kiểm thử",
+          "kind": "REMEDY",
+          "rate_ref": "SIM-REMEDY"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "evidence": "Giả định kiểm thử",
+          "kind": "SCT",
+          "rate_ref": "SIM-SCT"
+        },
+        {
+          "applicability": "APPLICABLE",
+          "evidence": "Giả định kiểm thử",
+          "kind": "ENV",
+          "rate_ref": "SIM-ENV",
+          "taxable_quantity": {
+            "unit": "LTR",
+            "value": "4"
+          }
+        },
+        {
+          "applicability": "APPLICABLE",
+          "evidence": "Giả định kiểm thử",
+          "kind": "VAT",
+          "rate_ref": "SIM-VAT"
+        }
+      ],
+      "valuation": {
+        "adjustments_complete": true,
+        "basis_verified": true,
+        "eligible": true,
+        "evidence": "Phương pháp thử",
+        "freight": "NOT_APPLICABLE",
+        "insurance": "NOT_PURCHASED",
+        "method": "TRANSACTION",
+        "price": {
+          "amount": "10000",
+          "currency": "VND"
+        }
+      }
+    }
+  ],
+  "legal_effective_date": "2026-12-14",
+  "mode": "SYNTHETIC",
+  "tariffs": [
+    {
+      "direction": "IMPORT",
+      "hs_code": "01012100",
+      "hs_version": "VN-TT31-2022",
+      "item_ids": [
+        "A"
+      ],
+      "kind": "DUTY",
+      "method": "AD_VALOREM",
+      "origin": "US",
+      "percent": "5",
+      "ref_id": "SIM-DUTY",
+      "regime": "TEST",
+      "source": "Mức giả lập kiểm thử số học, không phải mức áp dụng cho mã thực.",
+      "status": "SYNTHETIC",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "version": "v1"
+    },
+    {
+      "direction": "IMPORT",
+      "hs_code": "01012100",
+      "hs_version": "VN-TT31-2022",
+      "item_ids": [
+        "A"
+      ],
+      "kind": "REMEDY",
+      "method": "AD_VALOREM",
+      "origin": "US",
+      "percent": "2",
+      "producer": "TEST",
+      "ref_id": "SIM-REMEDY",
+      "regime": "TEST",
+      "source": "Mức giả lập kiểm thử số học, không phải mức áp dụng cho mã thực.",
+      "status": "SYNTHETIC",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "version": "v1"
+    },
+    {
+      "direction": "IMPORT",
+      "hs_code": "01012100",
+      "hs_version": "VN-TT31-2022",
+      "item_ids": [
+        "A"
+      ],
+      "kind": "SCT",
+      "method": "AD_VALOREM",
+      "origin": "US",
+      "percent": "10",
+      "ref_id": "SIM-SCT",
+      "regime": "TEST",
+      "source": "Mức giả lập kiểm thử số học, không phải mức áp dụng cho mã thực.",
+      "status": "SYNTHETIC",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "version": "v1"
+    },
+    {
+      "direction": "IMPORT",
+      "hs_code": "01012100",
+      "hs_version": "VN-TT31-2022",
+      "item_ids": [
+        "A"
+      ],
+      "kind": "ENV",
+      "method": "SPECIFIC",
+      "origin": "US",
+      "per_unit_vnd": "25",
+      "ref_id": "SIM-ENV",
+      "regime": "TEST",
+      "source": "Mức giả lập kiểm thử số học, không phải mức áp dụng cho mã thực.",
+      "status": "SYNTHETIC",
+      "unit": "LTR",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "version": "v1"
+    },
+    {
+      "direction": "IMPORT",
+      "hs_code": "01012100",
+      "hs_version": "VN-TT31-2022",
+      "item_ids": [
+        "A"
+      ],
+      "kind": "VAT",
+      "method": "AD_VALOREM",
+      "origin": "US",
+      "percent": "8",
+      "ref_id": "SIM-VAT",
+      "regime": "TEST",
+      "source": "Mức giả lập kiểm thử số học, không phải mức áp dụng cho mã thực.",
+      "status": "SYNTHETIC",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01",
+      "version": "v1"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "command": "python -m decision_engine validate --input examples/import_case.json",
+    "id": "DEC-766972b3149b8d1f56c3b7b228148c26cec6766761e1fcebf88009dff97a154c",
+    "result": "INSUFFICIENT_INFORMATION",
+    "size": 114733
+  },
+  {
+    "command": "python -m decision_engine evaluate --input examples/shipment.json",
+    "id": "DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635",
+    "result": "INSUFFICIENT_INFORMATION",
+    "size": 164533
+  },
+  {
+    "command": "python -m decision_engine checklist --input examples/shipment.json",
+    "id": "DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635",
+    "result": "INSUFFICIENT_INFORMATION",
+    "size": 164533
+  },
+  {
+    "command": "python -m decision_engine explain --decision-id DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635",
+    "id": "DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635",
+    "result": "INSUFFICIENT_INFORMATION",
+    "size": 164533
+  },
+  {
+    "command": "python -m decision_engine replay --decision-id DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635",
+    "id": "DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635",
+    "result": "INSUFFICIENT_INFORMATION",
+    "size": 164533
+  },
+  {
+    "command": "python -m decision_engine reevaluate --decision-id DEC-e1674b3b86f2bc6c96aace8db4e396f8c9e4a3cac88e590027416902f8618635 --events examples/events.json",
+    "id": "DEC-e1251036ab40967ab3065940811f79ca2ab6a157172060737e5ffe4b3d447b9c",
+    "result": "INSUFFICIENT_INFORMATION",
+    "size": 165560
+  },
+  {
+    "command": "python -m decision_engine calculate --input examples/tax_case.json --summary",
+    "id": "DEC-22d652bb627e8c1d865eda4e8a72b270965afa29cb24ccf8fda4ba8261e7819a",
+    "result": "INSUFFICIENT_INFORMATION",
+    "size": 1566
+  },
+  {
+    "command": "python -m decision_engine evaluate --fixture ../Test_Suite/fixtures/repository.json --input ../Test_Suite/fixtures/case.json",
+    "id": "DEC-74f0c9f0f98b1a4e7264b68b72fb6a6b580b17d6d231fc1b3a8845cf8db3c044",
+    "result": "REQUIRES_REVIEW",
+    "size": 13349
+  }
+]

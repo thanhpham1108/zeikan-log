@@ -1,0 +1,611 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "ExceptionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "additionalProperties": true,
+          "title": "Condition",
+          "type": "object"
+        },
+        "condition_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Condition Id",
+          "type": "string"
+        },
+        "description_vi": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description Vi",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "exception_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Exception Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exception_id",
+        "condition_id",
+        "evidence_id",
+        "description_vi",
+        "condition"
+      ],
+      "title": "ExceptionSpec",
+      "type": "object"
+    },
+    "RequirementSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "alternative_vi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternative Vi"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "condition_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_:.@/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition Id"
+        },
+        "evidence_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "issuer_vi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer Vi"
+        },
+        "name_vi": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name Vi",
+          "type": "string"
+        },
+        "requirement_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Role",
+          "type": "string"
+        },
+        "scope": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Scope",
+          "type": "string"
+        },
+        "timing_vi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timing Vi"
+        },
+        "type_code": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "title": "Type Code",
+          "type": "string"
+        },
+        "validity_vi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validity Vi"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "type_code",
+        "name_vi",
+        "scope",
+        "role",
+        "evidence_id"
+      ],
+      "title": "RequirementSpec",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "action": {
+      "enum": [
+        "CONTINUE",
+        "WARNING",
+        "BLOCK",
+        "REQUEST_INFORMATION",
+        "HUMAN_REVIEW"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "applicability_conditions": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Applicability Conditions"
+    },
+    "applicable_trade_directions": {
+      "items": {
+        "enum": [
+          "IMPORT",
+          "EXPORT"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Applicable Trade Directions",
+      "type": "array"
+    },
+    "attribute_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Attribute Ids",
+      "type": "array"
+    },
+    "authority": {
+      "enum": [
+        "LEGAL_REQUIREMENT",
+        "TECHNICAL_SPECIFICATION",
+        "BUSINESS_POLICY",
+        "DATA_INTEGRITY",
+        "RECOMMENDATION"
+      ],
+      "title": "Authority",
+      "type": "string"
+    },
+    "business_scope": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_:.@/-]+$",
+      "title": "Business Scope",
+      "type": "string"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "description_vi": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Description Vi",
+      "type": "string"
+    },
+    "domain": {
+      "anyOf": [
+        {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Domain"
+    },
+    "effective_from": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Effective From"
+    },
+    "effective_to": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Effective To"
+    },
+    "enforcement_stage": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_:.@/-]+$",
+      "title": "Enforcement Stage",
+      "type": "string"
+    },
+    "error_vi": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Error Vi",
+      "type": "string"
+    },
+    "evidence": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Evidence",
+      "type": "string"
+    },
+    "examples": {
+      "additionalProperties": true,
+      "title": "Examples",
+      "type": "object"
+    },
+    "exceptions": {
+      "items": {
+        "$ref": "#/definitions/ExceptionSpec"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    },
+    "execution_method": {
+      "enum": [
+        "DATABASE_CONSTRAINT",
+        "APPLICATION_CODE",
+        "DECISION_TABLE",
+        "REFERENCE_LOOKUP",
+        "STRUCTURED_RULE",
+        "HUMAN_REVIEW"
+      ],
+      "title": "Execution Method",
+      "type": "string"
+    },
+    "handler": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_:.@/-]+$",
+      "title": "Handler",
+      "type": "string"
+    },
+    "known_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Known From"
+    },
+    "known_to": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Known To"
+    },
+    "legal_reference_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Legal Reference Ids",
+      "type": "array"
+    },
+    "name_vi": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Name Vi",
+      "type": "string"
+    },
+    "primary_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Primary Ids",
+      "type": "array"
+    },
+    "pseudocode": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Pseudocode",
+      "type": "string"
+    },
+    "reference_strategy": {
+      "enum": [
+        "LOCAL",
+        "VERSIONED_LOCAL",
+        "VERIFIED_CACHE",
+        "EXTERNAL_LOOKUP",
+        "NOT_APPLICABLE"
+      ],
+      "title": "Reference Strategy",
+      "type": "string"
+    },
+    "required_facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Facts",
+      "type": "array"
+    },
+    "requirement_type": {
+      "anyOf": [
+        {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requirement Type"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/definitions/RequirementSpec"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "rule_id": {
+      "pattern": "^[A-Z][A-Z0-9-]{2,95}$",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_type": {
+      "enum": [
+        "MANDATORY",
+        "FORMAT_VALIDATION",
+        "REFERENCE_VALIDATION",
+        "CONDITIONAL",
+        "CROSS_FIELD",
+        "CALCULATION",
+        "REGULATORY_APPLICABILITY",
+        "DOCUMENT_REQUIREMENT",
+        "EXEMPTION",
+        "CONFLICT_DETECTION",
+        "WORKFLOW",
+        "HUMAN_REVIEW"
+      ],
+      "title": "Rule Type",
+      "type": "string"
+    },
+    "rule_version": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_:.@/-]+$",
+      "title": "Rule Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "source_version_id": {
+      "anyOf": [
+        {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Version Id"
+    },
+    "status": {
+      "default": "ACTIVE",
+      "enum": [
+        "ACTIVE",
+        "PENDING",
+        "SUPERSEDED",
+        "INACTIVE"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "temporal_status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Temporal Status"
+    },
+    "trigger_id": {
+      "anyOf": [
+        {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_:.@/-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trigger Id"
+    },
+    "validation_conditions": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Validation Conditions"
+    },
+    "verification_status": {
+      "enum": [
+        "VERIFIED",
+        "PARTIALLY_VERIFIED",
+        "UNVERIFIED",
+        "CONFLICTING_EVIDENCE",
+        "SUPERSEDED",
+        "REQUIRES_EXPERT_REVIEW"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "volatility": {
+      "enum": [
+        "STABLE",
+        "PERIODIC",
+        "DYNAMIC"
+      ],
+      "title": "Volatility",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rule_id",
+    "rule_version",
+    "rule_type",
+    "name_vi",
+    "description_vi",
+    "business_scope",
+    "applicable_trade_directions",
+    "required_facts",
+    "attribute_ids",
+    "applicability_conditions",
+    "validation_conditions",
+    "action",
+    "severity",
+    "exceptions",
+    "dependencies",
+    "effective_from",
+    "effective_to",
+    "legal_reference_ids",
+    "verification_status",
+    "execution_method",
+    "volatility",
+    "authority",
+    "reference_strategy",
+    "enforcement_stage",
+    "pseudocode",
+    "error_vi",
+    "evidence",
+    "handler"
+  ],
+  "title": "Rule",
+  "type": "object"
+}

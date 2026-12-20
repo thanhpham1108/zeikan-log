@@ -1,0 +1,137 @@
+{
+  "evidence": {
+    "SIM-PV": {
+      "article": "Mục 1",
+      "claim_vi": "Chỉ để thử",
+      "document": "Giả lập",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "limitations_vi": "Không có hiệu lực pháp lý.",
+      "reference_id": "SIM-PV",
+      "url": "https://example.invalid/fixture"
+    }
+  },
+  "mode": "FIXTURE",
+  "nomenclature": "SIM-1",
+  "rules": [
+    {
+      "action": "HUMAN_REVIEW",
+      "applicability_conditions": {
+        "conditions": [
+          {
+            "field": "trade_direction",
+            "operator": "EQUALS",
+            "value": "IMPORT"
+          },
+          {
+            "field": "standard_customs_dossier",
+            "operator": "EQUALS",
+            "value": true
+          }
+        ],
+        "operator": "AND"
+      },
+      "applicable_trade_directions": [
+        "IMPORT"
+      ],
+      "attribute_ids": [
+        "ATTR-0002",
+        "ATTR-0015"
+      ],
+      "authority": "LEGAL_REQUIREMENT",
+      "business_scope": "GENERAL_APPLICABILITY",
+      "dependencies": [],
+      "description_vi": "Chuẩn bị tờ khai cho nhánh hồ sơ nhập khẩu theo Điều 16. Kiểm tra thủ tục riêng trước khi áp dụng.",
+      "domain": "DOCUMENT_REQUIREMENTS",
+      "effective_from": "2026-02-01",
+      "effective_to": null,
+      "enforcement_stage": "CUSTOMS",
+      "error_vi": "Chưa đủ căn cứ pháp lý để kết luận. Đối chiếu phạm vi và điều kiện còn thiếu.",
+      "evidence": "Giả lập",
+      "examples": {},
+      "exceptions": [],
+      "execution_method": "STRUCTURED_RULE",
+      "handler": "regulatory",
+      "known_from": "2026-12-20T06:29:40.287066+00:00",
+      "known_to": null,
+      "legal_reference_ids": [
+        "SIM-PV"
+      ],
+      "name_vi": "Giấy tờ giả lập",
+      "primary_ids": [
+        "SIM-PV"
+      ],
+      "pseudocode": "Chọn đúng chiều, kỳ hiệu lực và phạm vi. Xét điều kiện, loại từng ngoại lệ, kiểm tra điều kiện của từng chứng từ. Kết quả chỉ dùng rà soát.",
+      "reference_strategy": "VERSIONED_LOCAL",
+      "required_facts": [
+        "standard_customs_dossier",
+        "trade_direction"
+      ],
+      "requirement_type": "DOCUMENT",
+      "requirements": [
+        {
+          "alternative_vi": null,
+          "condition": null,
+          "condition_id": null,
+          "evidence_id": "SIM-PV",
+          "issuer_vi": "Người khai hải quan",
+          "name_vi": "Tờ khai hải quan",
+          "requirement_id": "SIM-REQ",
+          "role": "CUSTOMS_SUBMISSION",
+          "scope": "DECLARATION",
+          "timing_vi": "Khi làm thủ tục hải quan",
+          "type_code": "customs_declaration",
+          "validity_vi": "Kiểm tra hiệu lực và phạm vi tại thời điểm sử dụng. Chưa xác định thời hạn chung."
+        }
+      ],
+      "rule_id": "SIM-ENTRY",
+      "rule_type": "DOCUMENT_REQUIREMENT",
+      "rule_version": "SIM-V1",
+      "schema_version": "1.0",
+      "severity": "HIGH",
+      "source_version_id": "SIM-V1",
+      "status": "PENDING",
+      "temporal_status": "IN_WINDOW_RECHECK",
+      "trigger_id": "SIM-T1",
+      "validation_conditions": null,
+      "verification_status": "PARTIALLY_VERIFIED",
+      "volatility": "DYNAMIC"
+    }
+  ],
+  "tables": {
+    "hs_codes": [
+      [
+        "00000001",
+        "SIM-A",
+        "Mẫu > Hàng thử",
+        "Hàng thử",
+        "kg",
+        "SIM",
+        "SIM",
+        1,
+        "SIM-1",
+        "2026-01-01",
+        null
+      ]
+    ],
+    "regulatory_rules": [
+      [
+        "SIM-V1",
+        "SIM-ENTRY",
+        "sim",
+        "2026-02-01",
+        null,
+        "UNVERIFIED"
+      ]
+    ],
+    "rule_hs_mappings": [],
+    "rule_scopes": [],
+    "scope_expressions": [],
+    "sources": [
+      [
+        "SIM",
+        "https://example.invalid/fixture"
+      ]
+    ]
+  }
+}

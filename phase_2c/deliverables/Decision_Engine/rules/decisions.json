@@ -1,0 +1,1013 @@
+[
+  {
+    "dimensions": {
+      "required": [
+        "YES",
+        "NO"
+      ],
+      "stage": [
+        "DRAFT",
+        "REVIEW",
+        "PRE_SUBMISSION"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-STAGE",
+    "purpose_vi": "Cho bổ sung ở bản nháp. Chặn bước nội bộ khi chỉ tiêu bắt buộc còn thiếu ở thời điểm đề nghị gửi.",
+    "rows": [
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "required": "YES",
+          "stage": "DRAFT"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "required": "NO",
+          "stage": "DRAFT"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "required": "YES",
+          "stage": "REVIEW"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "required": "NO",
+          "stage": "REVIEW"
+        }
+      },
+      {
+        "outcome": "BLOCK",
+        "when": {
+          "required": "YES",
+          "stage": "PRE_SUBMISSION"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "required": "NO",
+          "stage": "PRE_SUBMISSION"
+        }
+      }
+    ],
+    "rules": [
+      "VAL-DIRECTION",
+      "VAL-DATE",
+      "VAL-LINE",
+      "VAL-HS-VERSION",
+      "VAL-DESCRIPTION",
+      "VAL-ITEMS"
+    ],
+    "sheet": 2,
+    "title_vi": "Thiếu điều kiện bắt buộc"
+  },
+  {
+    "dimensions": {
+      "status": [
+        "MATCH",
+        "INVALID_FORMAT",
+        "NOT_IN_SNAPSHOT",
+        "OUT_OF_PERIOD",
+        "UNSUPPORTED_VERSION",
+        "INSUFFICIENT_INFORMATION"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-HS",
+    "purpose_vi": "Thiếu phiên bản không đồng nghĩa với mã sai. Có mã chưa chứng minh nghĩa vụ.",
+    "rows": [
+      {
+        "outcome": "CONTINUE",
+        "when": {
+          "status": "MATCH"
+        }
+      },
+      {
+        "outcome": "BLOCK",
+        "when": {
+          "status": "INVALID_FORMAT"
+        }
+      },
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "status": "NOT_IN_SNAPSHOT"
+        }
+      },
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "status": "OUT_OF_PERIOD"
+        }
+      },
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "status": "UNSUPPORTED_VERSION"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "status": "INSUFFICIENT_INFORMATION"
+        }
+      }
+    ],
+    "rules": [
+      "VAL-HS",
+      "VAL-HS-VERSION"
+    ],
+    "sheet": 3,
+    "title_vi": "Kiểm tra mã theo phiên bản"
+  },
+  {
+    "dimensions": {
+      "confirmation": [
+        "APPROVED",
+        "PENDING",
+        "DISPUTED"
+      ],
+      "trigger": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-DOC",
+    "purpose_vi": "Chỉ đánh dấu bắt buộc trong danh sách nội bộ khi đã có xác nhận phù hợp và đủ điều kiện. Không tự duyệt pháp lý.",
+    "rows": [
+      {
+        "outcome": "REQUIRED",
+        "when": {
+          "confirmation": "APPROVED",
+          "trigger": "TRUE"
+        }
+      },
+      {
+        "outcome": "CONDITIONALLY_REQUIRED",
+        "when": {
+          "confirmation": "PENDING",
+          "trigger": "TRUE"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "confirmation": "DISPUTED",
+          "trigger": "TRUE"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "confirmation": "APPROVED",
+          "trigger": "FALSE"
+        }
+      },
+      {
+        "outcome": "NOT_APPLICABLE",
+        "when": {
+          "confirmation": "PENDING",
+          "trigger": "FALSE"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "confirmation": "DISPUTED",
+          "trigger": "FALSE"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "confirmation": "APPROVED",
+          "trigger": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "confirmation": "PENDING",
+          "trigger": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "confirmation": "DISPUTED",
+          "trigger": "UNKNOWN"
+        }
+      }
+    ],
+    "rules": [
+      "VN-R-IM-ENTRY",
+      "VN-R-EX-ENTRY",
+      "VN-R-IM-INVOICE",
+      "VN-R-EX-INVOICE"
+    ],
+    "sheet": 4,
+    "title_vi": "Nghĩa vụ ở từng nhánh chứng từ"
+  },
+  {
+    "dimensions": {
+      "obligation": [
+        "REQUIRED",
+        "CONDITIONALLY_REQUIRED",
+        "NOT_APPLICABLE",
+        "INSUFFICIENT_INFORMATION",
+        "REQUIRES_REVIEW"
+      ],
+      "proof": [
+        "ABSENT",
+        "INCOMPLETE",
+        "EXPIRED",
+        "VERIFIED",
+        "CONFLICT"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-PROOF",
+    "purpose_vi": "Xét liên kết phạm vi, nội dung, chủ thể phát hành và thời hạn. Không xác nhận chỉ vì trùng tên.",
+    "rows": [
+      {
+        "outcome": "MISSING",
+        "when": {
+          "obligation": "REQUIRED",
+          "proof": "ABSENT"
+        }
+      },
+      {
+        "outcome": "PROVIDED_UNVERIFIED",
+        "when": {
+          "obligation": "REQUIRED",
+          "proof": "INCOMPLETE"
+        }
+      },
+      {
+        "outcome": "EXPIRED",
+        "when": {
+          "obligation": "REQUIRED",
+          "proof": "EXPIRED"
+        }
+      },
+      {
+        "outcome": "SATISFIED",
+        "when": {
+          "obligation": "REQUIRED",
+          "proof": "VERIFIED"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "REQUIRED",
+          "proof": "CONFLICT"
+        }
+      },
+      {
+        "outcome": "CONDITIONALLY_REQUIRED",
+        "when": {
+          "obligation": "CONDITIONALLY_REQUIRED",
+          "proof": "ABSENT"
+        }
+      },
+      {
+        "outcome": "PROVIDED_UNVERIFIED",
+        "when": {
+          "obligation": "CONDITIONALLY_REQUIRED",
+          "proof": "INCOMPLETE"
+        }
+      },
+      {
+        "outcome": "EXPIRED",
+        "when": {
+          "obligation": "CONDITIONALLY_REQUIRED",
+          "proof": "EXPIRED"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "CONDITIONALLY_REQUIRED",
+          "proof": "VERIFIED"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "CONDITIONALLY_REQUIRED",
+          "proof": "CONFLICT"
+        }
+      },
+      {
+        "outcome": "NOT_APPLICABLE",
+        "when": {
+          "obligation": "NOT_APPLICABLE",
+          "proof": "ABSENT"
+        }
+      },
+      {
+        "outcome": "NOT_APPLICABLE",
+        "when": {
+          "obligation": "NOT_APPLICABLE",
+          "proof": "INCOMPLETE"
+        }
+      },
+      {
+        "outcome": "NOT_APPLICABLE",
+        "when": {
+          "obligation": "NOT_APPLICABLE",
+          "proof": "EXPIRED"
+        }
+      },
+      {
+        "outcome": "NOT_APPLICABLE",
+        "when": {
+          "obligation": "NOT_APPLICABLE",
+          "proof": "VERIFIED"
+        }
+      },
+      {
+        "outcome": "NOT_APPLICABLE",
+        "when": {
+          "obligation": "NOT_APPLICABLE",
+          "proof": "CONFLICT"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "obligation": "INSUFFICIENT_INFORMATION",
+          "proof": "ABSENT"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "obligation": "INSUFFICIENT_INFORMATION",
+          "proof": "INCOMPLETE"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "obligation": "INSUFFICIENT_INFORMATION",
+          "proof": "EXPIRED"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "obligation": "INSUFFICIENT_INFORMATION",
+          "proof": "VERIFIED"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "obligation": "INSUFFICIENT_INFORMATION",
+          "proof": "CONFLICT"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "REQUIRES_REVIEW",
+          "proof": "ABSENT"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "REQUIRES_REVIEW",
+          "proof": "INCOMPLETE"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "REQUIRES_REVIEW",
+          "proof": "EXPIRED"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "REQUIRES_REVIEW",
+          "proof": "VERIFIED"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "obligation": "REQUIRES_REVIEW",
+          "proof": "CONFLICT"
+        }
+      }
+    ],
+    "rules": [
+      "CONFLICT-DOCUMENT",
+      "VN-R-IM-TRANSPORT"
+    ],
+    "sheet": 4,
+    "title_vi": "Tình trạng chứng từ"
+  },
+  {
+    "dimensions": {
+      "claim": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN"
+      ],
+      "origin_known": [
+        "YES",
+        "NO"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-ORIGIN",
+    "purpose_vi": "Không dùng nước xuất hàng thay xuất xứ. Chỉ xét nhánh yêu cầu ưu đãi, có thể còn nhánh chứng từ xuất xứ khác.",
+    "rows": [
+      {
+        "outcome": "CHECK_PROOF",
+        "when": {
+          "claim": "TRUE",
+          "origin_known": "YES"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "claim": "TRUE",
+          "origin_known": "NO"
+        }
+      },
+      {
+        "outcome": "OTHER_BRANCHES",
+        "when": {
+          "claim": "FALSE",
+          "origin_known": "YES"
+        }
+      },
+      {
+        "outcome": "OTHER_BRANCHES",
+        "when": {
+          "claim": "FALSE",
+          "origin_known": "NO"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "claim": "UNKNOWN",
+          "origin_known": "YES"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "claim": "UNKNOWN",
+          "origin_known": "NO"
+        }
+      }
+    ],
+    "rules": [
+      "VN-R-ORIGIN-PREFERENCE",
+      "VAL-COUNTRY"
+    ],
+    "sheet": 5,
+    "title_vi": "Xuất xứ và đề nghị ưu đãi"
+  },
+  {
+    "dimensions": {
+      "evidence": [
+        "YES",
+        "NO"
+      ],
+      "scope": [
+        "APPLICABLE",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-TAX",
+    "purpose_vi": "Bỏ một khoản khỏi phép tổng chỉ khi có xác nhận không áp dụng. Thuế suất 0 vẫn cần nguồn.",
+    "rows": [
+      {
+        "outcome": "CALCULATE",
+        "when": {
+          "evidence": "YES",
+          "scope": "APPLICABLE"
+        }
+      },
+      {
+        "outcome": "INCOMPLETE",
+        "when": {
+          "evidence": "NO",
+          "scope": "APPLICABLE"
+        }
+      },
+      {
+        "outcome": "INCOMPLETE",
+        "when": {
+          "evidence": "YES",
+          "scope": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "INCOMPLETE",
+        "when": {
+          "evidence": "NO",
+          "scope": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "EXCLUDED",
+        "when": {
+          "evidence": "YES",
+          "scope": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "outcome": "INCOMPLETE",
+        "when": {
+          "evidence": "NO",
+          "scope": "NOT_APPLICABLE"
+        }
+      }
+    ],
+    "rules": [
+      "CAL-DUTY-IN",
+      "CAL-DUTY-EX",
+      "CAL-VAT",
+      "CAL-ENV",
+      "CAL-REMEDY",
+      "CAL-SCT"
+    ],
+    "sheet": 6,
+    "title_vi": "Phạm vi một sắc thuế"
+  },
+  {
+    "dimensions": {
+      "exception": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN"
+      ],
+      "trigger": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-EXCEPT",
+    "purpose_vi": "Kết hợp điều kiện gốc với phủ định của hợp các ngoại lệ. Chỉ báo ứng viên, không tự công nhận miễn.",
+    "rows": [
+      {
+        "outcome": "FALSE",
+        "when": {
+          "exception": "TRUE",
+          "trigger": "TRUE"
+        }
+      },
+      {
+        "outcome": "TRUE",
+        "when": {
+          "exception": "FALSE",
+          "trigger": "TRUE"
+        }
+      },
+      {
+        "outcome": "UNKNOWN",
+        "when": {
+          "exception": "UNKNOWN",
+          "trigger": "TRUE"
+        }
+      },
+      {
+        "outcome": "FALSE",
+        "when": {
+          "exception": "TRUE",
+          "trigger": "FALSE"
+        }
+      },
+      {
+        "outcome": "FALSE",
+        "when": {
+          "exception": "FALSE",
+          "trigger": "FALSE"
+        }
+      },
+      {
+        "outcome": "FALSE",
+        "when": {
+          "exception": "UNKNOWN",
+          "trigger": "FALSE"
+        }
+      },
+      {
+        "outcome": "FALSE",
+        "when": {
+          "exception": "TRUE",
+          "trigger": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "UNKNOWN",
+        "when": {
+          "exception": "FALSE",
+          "trigger": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "UNKNOWN",
+        "when": {
+          "exception": "UNKNOWN",
+          "trigger": "UNKNOWN"
+        }
+      }
+    ],
+    "rules": [
+      "VN-R-IM-INVOICE",
+      "VN-R-EX-INVOICE",
+      "VN-R-IM-TRANSPORT"
+    ],
+    "sheet": 7,
+    "title_vi": "Điều kiện gốc và ngoại lệ"
+  },
+  {
+    "dimensions": {
+      "mapped": [
+        "YES",
+        "NO"
+      ],
+      "match": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-SCOPE",
+    "purpose_vi": "Cần xác nhận riêng theo phạm vi của từng dòng danh mục. Không suy từ tiền tố.",
+    "rows": [
+      {
+        "outcome": "MATCHED",
+        "when": {
+          "mapped": "YES",
+          "match": "TRUE"
+        }
+      },
+      {
+        "outcome": "EXCLUDED",
+        "when": {
+          "mapped": "YES",
+          "match": "FALSE"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "mapped": "YES",
+          "match": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "UNRESOLVED",
+        "when": {
+          "mapped": "NO",
+          "match": "TRUE"
+        }
+      },
+      {
+        "outcome": "UNRESOLVED",
+        "when": {
+          "mapped": "NO",
+          "match": "FALSE"
+        }
+      },
+      {
+        "outcome": "UNRESOLVED",
+        "when": {
+          "mapped": "NO",
+          "match": "UNKNOWN"
+        }
+      }
+    ],
+    "rules": [
+      "VN-R-PLANT-QUARANTINE",
+      "VN-R-BATTERY-EPR"
+    ],
+    "sheet": 8,
+    "title_vi": "Danh mục quản lý theo mô tả"
+  },
+  {
+    "dimensions": {
+      "permission": [
+        "YES",
+        "NO"
+      ],
+      "prohibition": [
+        "YES",
+        "NO"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-CONFLICT",
+    "purpose_vi": "Giữ cả hai căn cứ khi có khả năng chồng lấn. Không tự chọn theo ngày ban hành.",
+    "rows": [
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "permission": "YES",
+          "prohibition": "YES"
+        }
+      },
+      {
+        "outcome": "NO_PAIR",
+        "when": {
+          "permission": "NO",
+          "prohibition": "YES"
+        }
+      },
+      {
+        "outcome": "NO_PAIR",
+        "when": {
+          "permission": "YES",
+          "prohibition": "NO"
+        }
+      },
+      {
+        "outcome": "NO_PAIR",
+        "when": {
+          "permission": "NO",
+          "prohibition": "NO"
+        }
+      }
+    ],
+    "rules": [
+      "CONFLICT-CONTROL"
+    ],
+    "sheet": 9,
+    "title_vi": "Cấm và cho phép có điều kiện"
+  },
+  {
+    "dimensions": {
+      "invalid": [
+        "YES",
+        "NO"
+      ],
+      "state": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-MISSING",
+    "purpose_vi": "Một nhánh chưa biết không được đổi thành sai. Xung đột luôn cần kiểm tra.",
+    "rows": [
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "invalid": "YES",
+          "state": "TRUE"
+        }
+      },
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "invalid": "NO",
+          "state": "TRUE"
+        }
+      },
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "invalid": "YES",
+          "state": "FALSE"
+        }
+      },
+      {
+        "outcome": "CONTINUE",
+        "when": {
+          "invalid": "NO",
+          "state": "FALSE"
+        }
+      },
+      {
+        "outcome": "HUMAN_REVIEW",
+        "when": {
+          "invalid": "YES",
+          "state": "UNKNOWN"
+        }
+      },
+      {
+        "outcome": "REQUEST_INFORMATION",
+        "when": {
+          "invalid": "NO",
+          "state": "UNKNOWN"
+        }
+      }
+    ],
+    "rules": [
+      "WORK-COVERAGE"
+    ],
+    "sheet": 10,
+    "title_vi": "Quy tắc nghiên cứu chưa đủ thông tin"
+  },
+  {
+    "dimensions": {
+      "blocked": [
+        "YES",
+        "NO"
+      ],
+      "conflict": [
+        "YES",
+        "NO"
+      ],
+      "missing": [
+        "YES",
+        "NO"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-WORKFLOW",
+    "purpose_vi": "Tổng hợp lỗi từ tất cả các dòng. Không ghi nhận thông quan.",
+    "rows": [
+      {
+        "outcome": "CONFLICTING_EVIDENCE",
+        "when": {
+          "blocked": "YES",
+          "conflict": "YES",
+          "missing": "YES"
+        }
+      },
+      {
+        "outcome": "CONFLICTING_EVIDENCE",
+        "when": {
+          "blocked": "YES",
+          "conflict": "YES",
+          "missing": "NO"
+        }
+      },
+      {
+        "outcome": "CONFLICTING_EVIDENCE",
+        "when": {
+          "blocked": "NO",
+          "conflict": "YES",
+          "missing": "YES"
+        }
+      },
+      {
+        "outcome": "CONFLICTING_EVIDENCE",
+        "when": {
+          "blocked": "NO",
+          "conflict": "YES",
+          "missing": "NO"
+        }
+      },
+      {
+        "outcome": "BLOCKED",
+        "when": {
+          "blocked": "YES",
+          "conflict": "NO",
+          "missing": "YES"
+        }
+      },
+      {
+        "outcome": "BLOCKED",
+        "when": {
+          "blocked": "YES",
+          "conflict": "NO",
+          "missing": "NO"
+        }
+      },
+      {
+        "outcome": "INSUFFICIENT_INFORMATION",
+        "when": {
+          "blocked": "NO",
+          "conflict": "NO",
+          "missing": "YES"
+        }
+      },
+      {
+        "outcome": "REQUIRES_REVIEW",
+        "when": {
+          "blocked": "NO",
+          "conflict": "NO",
+          "missing": "NO"
+        }
+      }
+    ],
+    "rules": [
+      "WORK-REVIEW",
+      "CONFLICT-LINK"
+    ],
+    "sheet": 11,
+    "title_vi": "Trạng thái toàn hồ sơ"
+  },
+  {
+    "dimensions": {
+      "comparable": [
+        "YES",
+        "NO"
+      ],
+      "complete": [
+        "YES",
+        "NO"
+      ],
+      "same_currency": [
+        "YES",
+        "NO"
+      ]
+    },
+    "hit_policy": "UNIQUE",
+    "id": "DT-MULTI",
+    "purpose_vi": "Chỉ đối chiếu khi danh sách dòng đủ, có cùng phạm vi trị giá và tiền tệ.",
+    "rows": [
+      {
+        "outcome": "COMPARE",
+        "when": {
+          "comparable": "YES",
+          "complete": "YES",
+          "same_currency": "YES"
+        }
+      },
+      {
+        "outcome": "NO_COMPARISON",
+        "when": {
+          "comparable": "YES",
+          "complete": "YES",
+          "same_currency": "NO"
+        }
+      },
+      {
+        "outcome": "NO_COMPARISON",
+        "when": {
+          "comparable": "NO",
+          "complete": "YES",
+          "same_currency": "YES"
+        }
+      },
+      {
+        "outcome": "NO_COMPARISON",
+        "when": {
+          "comparable": "NO",
+          "complete": "YES",
+          "same_currency": "NO"
+        }
+      },
+      {
+        "outcome": "NO_COMPARISON",
+        "when": {
+          "comparable": "YES",
+          "complete": "NO",
+          "same_currency": "YES"
+        }
+      },
+      {
+        "outcome": "NO_COMPARISON",
+        "when": {
+          "comparable": "YES",
+          "complete": "NO",
+          "same_currency": "NO"
+        }
+      },
+      {
+        "outcome": "NO_COMPARISON",
+        "when": {
+          "comparable": "NO",
+          "complete": "NO",
+          "same_currency": "YES"
+        }
+      },
+      {
+        "outcome": "NO_COMPARISON",
+        "when": {
+          "comparable": "NO",
+          "complete": "NO",
+          "same_currency": "NO"
+        }
+      }
+    ],
+    "rules": [
+      "CROSS-INVOICE",
+      "CAL-INVOICE"
+    ],
+    "sheet": 12,
+    "title_vi": "Đối soát một hóa đơn"
+  }
+]
