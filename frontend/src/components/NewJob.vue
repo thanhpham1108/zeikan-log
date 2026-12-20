@@ -106,7 +106,7 @@ async function submit() {
         <p class="muted">
           {{
             canEdit
-              ? 'Tải bộ chứng từ nhập hoặc xuất khẩu đường biển để lập bản nháp.'
+              ? 'Tạo tờ khai bằng AI đang được nâng cấp. Vui lòng chỉ thử với chứng từ mẫu.'
               : 'Chọn hồ sơ ở thanh bên để xem chứng từ và bản nháp.'
           }}
         </p>
@@ -174,7 +174,7 @@ async function submit() {
       </div>
       <FilesInput v-model="files" :disabled="busy" />
       <p class="hint">
-        <Info :size="15" />Bản thử lưu dữ liệu trích xuất trên Neon. Chỉ tải tài liệu được phép sử dụng.
+        <Info :size="15" />Bản thử lưu dữ liệu trích xuất. Chỉ dùng tệp mẫu, không tải chứng từ khách hàng.
       </p>
       <p v-if="error" role="alert" class="error">{{ error }}</p>
       <div class="actions">

@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FolderOpen,
+  CirclePlay,
   Search,
   Plus,
   MessagesSquare,
@@ -201,7 +202,8 @@ onBeforeUnmount(() => {
     <button v-if="mobile" class="overlay" aria-label="Đóng thanh bên" @click="mobile = false"></button>
     <aside class="nav">
       <div class="side-head">
-        <Brand /><button class="icon desktop" aria-label="Thu thanh bên" @click="collapsed = true">
+        <a href="#trang-chu" class="brand-home" aria-label="Trang chủ ZEIKAN"><Brand /></a
+        ><button class="icon desktop" aria-label="Thu thanh bên" @click="collapsed = true">
           <PanelLeftClose :size="18" /></button
         ><button class="icon mobile-only" aria-label="Đóng" @click="mobile = false"><X :size="20" /></button>
       </div>
@@ -355,6 +357,16 @@ onBeforeUnmount(() => {
           <span class="separator">/</span>
           <button class="crumb" :class="{ active: !isDocs }" @click="goChat(thread)">HS Code</button>
         </div>
+        <a
+          href="#huong-dan"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="desk-guide"
+          aria-label="Hướng dẫn sử dụng (mở thẻ mới)"
+          title="Hướng dẫn sử dụng (mở thẻ mới)"
+        >
+          <CirclePlay :size="18" /><span>Hướng dẫn</span>
+        </a>
         <span class="preview-tag">Bản thử nghiệm</span>
       </header>
       <main class="workspace" ref="workspace">

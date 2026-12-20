@@ -354,11 +354,31 @@ input[type='checkbox'] {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 28px;
+  font-size: 25px;
   line-height: 1;
-  letter-spacing: -1.5px;
-  font-weight: 800;
-  color: #10293c;
+  letter-spacing: -.04em;
+  font-weight: 820;
+  color: #092945;
+}
+.brand-home, .back-home {
+  text-decoration: none;
+}
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+}
+.back-home:hover {
+  text-decoration: underline;
+}
+.upgrade-info {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--orange);
+  background: var(--tint);
+  color: #82431c;
+  font-size: 13px;
 }
 .preview-tag {
   display: inline-flex;
@@ -704,8 +724,26 @@ input[type='checkbox'] {
   padding: 0 32px;
   border-bottom: 1px solid var(--line);
 }
-.topbar .preview-tag {
+.desk-guide {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 570;
+  text-decoration: none;
+}
+.desk-guide:hover {
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  .desk-guide span,
+  .topbar .preview-tag {
+    display: none;
+  }
 }
 .quick-nav,
 .trail {

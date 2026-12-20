@@ -18,6 +18,7 @@ test.beforeEach(async ({ page }) => {
     if (response.status() >= 500) browserErrors.push(String(response.status()))
   })
   await page.goto('/')
+  await page.getByRole('banner').getByRole('link', { name: 'Thử tạo tờ khai' }).click()
   await page.getByLabel('Điền từ tệp login.json').setInputFiles(loginFile)
   await expect(page.locator('input[name=username]')).not.toHaveValue('')
   await btn(page, 'Đăng nhập').click()
@@ -134,7 +135,7 @@ test('Nhập khẩu · đối chiếu nguồn, trùng tệp, bổ sung, chat, x�
   await btn(page, 'Lịch sử').click()
   await expect(page.locator('.history-row').first()).toContainText('Mở lại tờ khai')
   await btn(page, 'Đăng xuất').click()
-  await expect(btn(page, 'Đăng nhập')).toBeVisible()
+  await expect(page.locator('#trang-chu')).toBeVisible()
   expect(await page.evaluate(() => sessionStorage.length)).toBe(0)
 })
 
@@ -191,7 +192,7 @@ test('Điện thoại · tra HS độc lập, lịch sử và tệp sai định 
   await btn(page, 'Mở thanh bên').click()
   await expect(page.locator('.recent-row.chosen')).toBeVisible()
   await btn(page, 'Đăng xuất').click()
-  await expect(btn(page, 'Đăng nhập')).toBeVisible()
+  await expect(page.locator('#trang-chu')).toBeVisible()
 })
 
 test('Giữ nguyên mã, sửa số rất nhỏ và nhập lại hóa đơn sau khi loại dòng cuối', async ({ page }) => {

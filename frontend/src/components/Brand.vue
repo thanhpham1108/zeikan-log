@@ -1,3 +1,3 @@
 <template>
-  <div class="brand"><img src="/mark.svg" alt="" width="36" height="36" /><span>zeikan</span></div>
+  <span class="brand"><img src="/mark.svg" alt="" width="42" height="42" /><span>ZEIKAN</span></span>
 </template>
