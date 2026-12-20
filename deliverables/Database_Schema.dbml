@@ -1,0 +1,513 @@
+Project zeikan_declarations {
+  database_type: 'PostgreSQL'
+  Note: 'Tờ khai nhập và xuất theo phiên bản. IMP và EXP là chiều của hồ sơ. Mỗi bản sửa được lưu mới với toàn bộ chi tiết. Phân loại theo mẫu không giới hạn pháp lý. Xem 06_Review_Required trước khi chốt các mã chưa rõ.'
+}
+
+Table declarations {
+  id bigint [pk, increment, not null, note: 'Khóa thay thế tự tăng, nhận diện một bản ghi độc lập.']
+  direction text [not null, check: `direction IN ('IMP', 'EXP')`, note: 'Mã IMP hoặc EXP lấy từ ký hiệu ở đầu mẫu.']
+  declaration_number text [not null, check: `btrim(declaration_number) <> ''`, note: 'Số đăng ký dạng chuỗi, giữ cả số 0 ở đầu. Không dùng mã vạch làm định danh thứ hai.']
+  revision integer [not null, check: `revision > 0`, note: 'Số phiên bản tăng dần theo chiều và số tờ khai. Mỗi lần thay đổi tạo bản mới, giữ nguyên toàn bộ bản cũ.']
+  clearance_status text [note: 'Trạng thái ghi trong ngoặc ở tiêu đề. Giữ nguyên lời văn của mẫu.']
+  first_declaration_number text [note: 'Số tờ khai mở đầu chuỗi khai báo, giữ độc lập với số của bản đang xét.']
+  related_declaration_number text [note: 'Tham chiếu nghiệp vụ ngoài hồ sơ, có thể chưa có bản ghi đích.']
+  inspection_classification_code text [note: 'Kết quả phân loại kiểm tra do Hải quan ghi tại đầu tờ khai.']
+  procedure_code text [note: 'Mã đầu của cụm loại hình, tách khỏi các ký hiệu phụ.']
+  procedure_qualifiers text [note: 'Phần còn lại sau mã chính, giữ nguyên dấu ngoặc và thứ tự. Cần xác nhận REV-06.']
+  representative_commodity_code text [note: 'Mã đại diện cấp tờ khai nhập, độc lập với HS của từng dòng. Cần xác nhận REV-01.']
+  representative_tax_code text [note: 'Giữ tên trường như bản xuất. Chưa đồng nhất với mã doanh nghiệp hoặc mã hàng đại diện. Cần xác nhận REV-01.']
+  receiving_customs_office text [note: 'Giữ nguyên định danh cơ quan được in dưới nhãn tên.']
+  processing_unit_code text [note: 'Mã bộ phận giải quyết hồ sơ trong cơ quan tiếp nhận, giữ cả số 0 đầu.']
+  registered_at timestamp [note: 'Ngày giờ đăng ký trên mẫu, không dùng thay thời điểm cấp phép.']
+  amended_at timestamp [note: 'Ngày giờ thay đổi đăng ký nếu có. Số phiên bản nội bộ không thay thế mốc này.']
+  reimport_reexport_deadline date [note: 'Mốc thời gian để tái nhập hoặc tái xuất theo khai báo. Phần sau dấu gạch của TKX lưu riêng. Cần xác nhận REV-12.']
+  customs_broker text [note: 'Nội dung khai đại lý. Giữ thứ tự các phần khi ô được chia.']
+  customs_officer_code text [note: 'Mã nhân viên tại mục Hải quan. Chưa dùng làm định danh doanh nghiệp đại lý.']
+  declared_page_count integer [check: `declared_page_count >= 0`, note: 'Tổng in trên tờ khai, loại trừ số trang lặp ở đầu mỗi trang.']
+  declared_item_count integer [check: `declared_item_count >= 0`, note: 'Giữ số tổng in để đối chiếu độc lập với số bản ghi hàng.']
+  remarks text [note: 'Giữ nguyên văn, gồm các chuỗi phân cách và ký hiệu nội bộ.']
+  enterprise_reference text [note: 'Tham chiếu quản lý tờ khai do doanh nghiệp sử dụng trong nội bộ.']
+  user_reference text [note: 'Số quản lý của người sử dụng, bao gồm các số 0 ở đầu chuỗi.']
+  deadline_supplement text [note: 'Vùng sau dấu gạch trên TKX. Chưa xác nhận là ngày thứ hai hay ký hiệu tham chiếu. Cần xác nhận REV-12.']
+
+  indexes {
+    (direction, declaration_number, revision) [unique]
+    registered_at
+  }
+
+  Note: 'Tờ khai hải quan. Một phiên bản đầy đủ của một tờ khai theo chiều và số đăng ký. Lưu nguyên trạng mỗi lần khai. Mã nghiệp vụ là chuỗi, số phiên bản do hệ thống cấp.'
+}
+
+Table declaration_parties {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự trong toàn bộ danh sách các bên của phiên bản, độc lập với vai trò.']
+  party_role text [not null, check: `btrim(party_role) <> ''`, note: 'Phân biệt người nhập, người xuất và người ủy thác theo chiều. Không suy vai trò từ quốc gia.']
+  party_code text [note: 'Mã theo vai trò, không tự coi là mã số thuế.']
+  party_name text [note: 'Tên nguyên văn tại thời điểm đăng ký.']
+  postal_code text [note: 'Giữ chuỗi in kể cả ký hiệu bất thường.']
+  address text [note: 'Ghép các phần theo thứ tự đọc và giữ xuống dòng, không suy ra mã nước. Cần xác nhận REV-10.']
+  phone_number text [note: 'Dạng văn bản để giữ số 0 và mã vùng.']
+  country_code text [note: 'Mã được khai riêng, độc lập với địa chỉ, cảng đến và xuất xứ hàng. Cần xác nhận REV-10.']
+  principal_statement text [note: 'Ô đơn của TKN dành cho người ủy thác xuất khẩu, chưa rõ là tên hay mã. Cần xác nhận REV-09.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Các bên trên tờ khai. Một bên theo vai trò và vị trí trong phiên bản. Lưu tên, mã và địa chỉ tại thời điểm khai. Một công ty có thể có nhiều vai trò.'
+}
+
+Table declaration_permits {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  permit_code text [note: 'Mã đứng trước số tham chiếu từng giấy phép nhập hoặc xuất.']
+  permit_reference text [note: 'Số hoặc chuỗi nhận diện giấy phép đi cùng mã ở cùng vị trí.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Giấy phép. Một giấy phép theo vị trí trong phiên bản. Giữ cặp mã và số theo chiều của cả tờ khai.'
+}
+
+Table electronic_attachments {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  attachment_number text [note: 'Giữ trọn tham chiếu tại một vị trí, kể cả phần trước dấu gạch nếu có.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Đính kèm điện tử. Một tham chiếu đính kèm theo vị trí. Số thứ tự in không phải số đính kèm.'
+}
+
+Table customs_notices {
+  declaration_id bigint [pk, not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  content_check_result_code text [note: 'Mã kết quả kiểm tra nội dung trong khối thông tin thương mại, tách khỏi phân loại kiểm tra đầu tờ khai.']
+  instruction_classification text [note: 'Phân loại cấp nhóm chỉ thị. Không nhân theo từng chỉ thị. Cần xác nhận REV-07.']
+  customs_unit_head text [note: 'Nội dung in dưới nhãn tên trưởng đơn vị, có thể thể hiện chức danh hoặc đơn vị.']
+  authorized_at timestamp [note: 'Mốc cấp phép, độc lập với hoàn thành kiểm tra.']
+  inspection_completed_at timestamp [note: 'Ngày giờ Hải quan ghi nhận hoàn tất kiểm tra. Mốc này có thể trùng với cấp phép.']
+  post_clearance_review_class text [note: 'Phân loại thẩm tra sau thông quan trên thông báo của Hải quan.']
+  bp_request_reason_code text [note: 'Lý do đề nghị BP được khai bằng mã. Giữ chữ viết tắt của mẫu.']
+  bp_approval_date date [note: 'Ngày phê duyệt BP, lưu riêng với ngày kiểm tra BP.']
+  bp_inspection_completed_on date [note: 'Ngày hoàn tất bước kiểm tra BP nếu thông báo có ghi.']
+  expected_approval_days integer [check: `expected_approval_days >= 0`, note: 'Khoảng chờ cấp phép nhập khẩu tính bằng ngày, độc lập với ngày cấp phép thực tế.']
+  total_late_payment_tax numeric(38,12) [note: 'Chỉ xác nhận nhãn tổng. Không suy ngược số tiền từ vùng trống. Cần xác nhận REV-07.']
+  special_vat_statement text [note: 'Vùng dành riêng chưa có nhãn con. Dự phòng nội dung nguyên văn nếu có, chưa giả định là số tiền. Cần xác nhận REV-07.']
+
+  Note: 'Thông báo hải quan. Phần phản hồi tổng hợp của một phiên bản. Tách sự kiện cấp phép và kiểm tra khỏi thời điểm đăng ký.'
+}
+
+Table customs_instructions {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  instruction_date date [note: 'Ngày ghi cho từng chỉ thị, không lấy từ ngày đăng ký tờ khai.']
+  instruction_name text [note: 'Tên chỉ thị của Hải quan theo từng vị trí trong phần chỉ thị.']
+  instruction_text text [note: 'Toàn văn của chỉ thị cùng tên và ngày, giữ cả các dòng xuống hàng.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Chỉ thị hải quan. Một chỉ thị trong phiên bản tờ khai. Ngày, tên và nội dung đi cùng nhau theo vị trí.'
+}
+
+Table bonded_movements {
+  id bigint [pk, increment, not null, note: 'Khóa thay thế tự tăng, nhận diện một bản ghi độc lập.']
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  departure_deadline date [note: 'Hạn được phép khởi hành trong vận chuyển bảo thuế, tách khỏi ngày hàng đi dự kiến.']
+  destination_code text [note: 'Địa điểm kết thúc hành trình bảo thuế, có thể khác nơi nhận hàng thương mại.']
+  destination_arrival_date date [note: 'Ngày đến điểm đích của hành trình bảo thuế, độc lập với các chặng trung chuyển.']
+
+  indexes {
+    (declaration_id, position) [unique]
+  }
+
+  Note: 'Vận chuyển bảo thuế. Một hành trình bảo thuế gắn với phiên bản. Mốc khởi hành và đích cuối độc lập với các điểm trung chuyển.'
+}
+
+Table transit_stops {
+  movement_id bigint [not null, note: 'Khóa liên kết với vận chuyển bảo thuế.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  location_code text [note: 'Mã địa điểm dừng trên đường vận chuyển bảo thuế, theo đúng thứ tự khai.']
+  arrival_date date [note: 'Ngày đến điểm dừng được ghi trong cùng một hàng trung chuyển.']
+  departure_date date [note: 'Ngày khởi hành từ điểm trung chuyển, độc lập với hạn khởi hành của cả hành trình.']
+
+  indexes {
+    (movement_id, position) [pk]
+  }
+
+  Note: 'Điểm trung chuyển. Một điểm theo thứ tự trên hành trình bảo thuế. Bảo toàn từng cặp ngày đến và ngày khởi hành.'
+}
+
+Table shipments {
+  id bigint [pk, increment, not null, note: 'Khóa thay thế tự tăng, nhận diện một bản ghi độc lập.']
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  package_count integer [check: `package_count >= 0`, note: 'Số lượng theo đơn vị đóng gói đã khai, tách khỏi lượng hàng và số container.']
+  package_unit_code text [note: 'Mã đơn vị đi kèm số kiện, chẳng hạn PP trên cả hai mẫu.']
+  gross_weight numeric(38,12) [note: 'Khối lượng cả bì của lô hàng theo đơn vị đã khai, không cộng thêm khối lượng vỏ container.']
+  gross_weight_unit text [note: 'Mã đơn vị dùng để đọc tổng trọng lượng cả bì, chẳng hạn KGM.']
+  shipping_marks text [note: 'Dấu hiệu và số hiệu nhận biết hàng hoặc bao kiện theo lời khai.']
+  storage_location_code text [note: 'Mã kho hoặc địa điểm lưu hàng tại thời điểm khai.']
+  storage_location_name text [note: 'Tên kho như in tại thời điểm khai, lưu cùng mã kho kể cả khi danh mục đổi tên.']
+  port_of_loading_code text [note: 'Mã nơi xếp hàng trên phương tiện vận chuyển, phân biệt với địa điểm đóng hàng lên xe.']
+  port_of_loading_name text [note: 'Tên địa điểm xếp của lô, giữ chữ viết tắt trên tờ khai.']
+  port_of_discharge_code text [note: 'Mã địa điểm dỡ lô hàng nhập khỏi phương tiện vận chuyển.']
+  port_of_discharge_name text [note: 'Tên nơi dỡ hàng theo bản khai nhập, lưu cùng mã địa điểm dỡ.']
+  final_destination_code text [note: 'Mã nơi nhận hàng cuối cùng theo bản khai xuất, tách khỏi đích vận chuyển bảo thuế.']
+  final_destination_name text [note: 'Tên nơi nhận cuối cùng trên bản khai xuất, gồm cả ký hiệu địa phương nếu có.']
+  transport_code text [note: 'Mã phương tiện trên tờ khai nhập, lưu tách khỏi chuỗi tên tàu và chuyến.']
+  transport_details text [note: 'Giữ nguyên tên và số chuyến như khai trên mẫu nhập.']
+  intended_transport_code text [note: 'Mã phương tiện dự kiến cho chiều xuất. Không coi mã này là xác nhận chuyến đi thực tế.']
+  intended_transport_details text [note: 'Giữ tên và chuyến dự kiến của mẫu xuất.']
+  arrival_date date [note: 'Ngày hàng đến ghi trên tờ khai nhập. Không đổi thành ngày dự kiến nếu mẫu không ghi rõ.']
+  estimated_departure_date date [note: 'Ngày hàng dự kiến rời nơi đi, chưa xác nhận ngày xuất phát thực tế.']
+  container_count integer [check: `container_count >= 0`, note: 'Để trống khi chưa khai. Không tính từ số bản ghi container.']
+  first_permitted_storage_date date [note: 'Ngày đầu tiên được phép đưa hàng vào kho, có thể khác ngày hàng đến.']
+
+  indexes {
+    (declaration_id, position) [unique]
+  }
+
+  Note: 'Lô hàng. Một nhóm thông tin vận tải của phiên bản. Tách đặc điểm lô hàng khỏi số lượng từng mặt hàng. Các điểm có vai trò cố định được lưu theo cặp mã và tên.'
+}
+
+Table transport_documents {
+  shipment_id bigint [not null, note: 'Khóa liên kết với lô hàng.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  bill_of_lading_number text [note: 'Số nhận diện của từng vận đơn, giữ cả chữ, số và tiền tố.']
+
+  indexes {
+    (shipment_id, position) [pk]
+  }
+
+  Note: 'Vận đơn. Một số vận đơn thuộc lô hàng. Danh sách mở cho cả hai chiều.'
+}
+
+Table vanning_locations {
+  shipment_id bigint [not null, note: 'Khóa liên kết với lô hàng.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  location_code text [note: 'Chỉ giữ mã tại vị trí tương ứng trong dãy. Không gán tên, địa chỉ của một điểm cho mọi mã.']
+  location_name text [note: 'Tên địa điểm trong phần xếp hàng lên xe, lưu nguyên văn theo bản khai.']
+  address text [note: 'Địa chỉ nơi xếp hàng lên xe, tách khỏi địa chỉ của người xuất khẩu. Cần xác nhận REV-10.']
+
+  indexes {
+    (shipment_id, position) [pk]
+  }
+
+  Note: 'Địa điểm đóng hàng. Một vị trí xếp lên xe trong phần Vanning. Không đồng nhất địa điểm xếp xe với cảng xếp hoặc kho lưu hàng.'
+}
+
+Table containers {
+  shipment_id bigint [not null, note: 'Khóa liên kết với lô hàng.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  container_number text [note: 'Số hiệu một container ở vị trí được khai trong danh sách, giữ nguyên chữ và số.']
+
+  indexes {
+    (shipment_id, position) [pk]
+  }
+
+  Note: 'Container. Một số container khai trong lô. Giữ vị trí, không giới hạn theo 50 ô mẫu.'
+}
+
+Table invoice_statements {
+  id bigint [pk, increment, not null, note: 'Khóa thay thế tự tăng, nhận diện một bản ghi độc lập.']
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  invoice_prefix text [note: 'Thành phần đứng trước dấu gạch phân tách số hóa đơn. Giữ nguyên ký hiệu in.']
+  electronic_receipt_number text [note: 'Số tiếp nhận được cấp cho hóa đơn điện tử nếu có, tách khỏi số hóa đơn của bên phát hành.']
+  issued_on date [note: 'Ngày phát hành ghi chung cho nhóm tham chiếu hóa đơn.']
+  payment_method text [note: 'Mã phương thức thanh toán của nhóm hóa đơn, độc lập với phân loại nộp thuế.']
+  incoterm_code text [note: 'Điều kiện giao hàng in trong cụm tổng trị giá hóa đơn, chẳng hạn CIF hoặc FOB.']
+  invoice_currency text [note: 'Đồng tiền đi kèm tổng trị giá hóa đơn, có thể khác đồng tiền tính thuế.']
+  total_invoice_amount numeric(38,12) [note: 'Tổng của nhóm khai hóa đơn. Giữ riêng với đơn giá và trị giá từng dòng. Cần xác nhận REV-02.']
+  amount_qualifier text [note: 'Giữ mã in đầu cụm nhập hoặc cuối cụm xuất. Chưa diễn giải mã B. Cần xác nhận REV-06.']
+
+  indexes {
+    (declaration_id, position) [unique]
+  }
+
+  Note: 'Thông tin hóa đơn. Một nhóm điều kiện thương mại và tổng tiền được khai chung. Một nhóm có thể chứa nhiều tham chiếu. Tổng của nhóm chỉ lưu một lần.'
+}
+
+Table invoice_references {
+  statement_id bigint [not null, note: 'Khóa liên kết với thông tin hóa đơn.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  reference_number text [note: 'Một tham chiếu sau khi tách tiền tố và dấu phân cách. Không lặp tổng tiền cho từng số. Cần xác nhận REV-02.']
+
+  indexes {
+    (statement_id, position) [pk]
+  }
+
+  Note: 'Tham chiếu hóa đơn. Một chuỗi số tham chiếu thuộc nhóm khai hóa đơn. Bảo toàn thứ tự các tham chiếu. Chưa có căn cứ nối riêng mỗi tham chiếu với dòng hàng.'
+}
+
+Table customs_valuations {
+  declaration_id bigint [pk, not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  total_customs_value numeric(38,12) [note: 'Tổng trên tờ khai, không thay bằng tổng trị giá S hoặc M của các dòng. Cần xác nhận REV-03.']
+  total_allocation_factor numeric(38,12) [note: 'Hệ số cấp tờ khai. Không suy ra từ tổng tiền hóa đơn.']
+  classification_code text [note: 'Mã xác định cách phân loại khai trị giá cho toàn tờ khai nhập.']
+  consolidated_statement text [note: 'Giữ nguyên các phần khai theo thứ tự vì mẫu không có nhãn con. Cần xác nhận REV-04.']
+  adjustment_summary text [note: 'Vùng khai tổng quát tại hàng 54, độc lập với bảng chi tiết khoản điều chỉnh. Cần xác nhận REV-04.']
+  freight_statement text [note: 'Nội dung gốc có dấu phân cách, chưa xác nhận vị trí tiền và mã. Cần xác nhận REV-04.']
+  insurance_statement text [note: 'Phí cấp tờ khai nhập, khác với bảo hiểm của dòng xuất. Cần xác nhận REV-04.']
+  valuation_details text [note: 'Giữ nguyên lời khai, kể cả ngày tháng trong văn bản khác với ngày đăng ký.']
+
+  Note: 'Trị giá hải quan. Phần tổng hợp trị giá của một phiên bản. Tách căn cứ tính thuế và hệ số phân bổ khỏi tổng hóa đơn.'
+}
+
+Table valuation_adjustments {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  name_code text [note: 'Mã nhận diện tên của một khoản điều chỉnh trong bảng chi tiết.']
+  classification_code text [note: 'Phân loại của khoản điều chỉnh tại cùng vị trí, tách khỏi phân loại khai trị giá chung.']
+  amount numeric(38,12) [note: 'Trị số tiền điều chỉnh của từng mục. Không suy dấu hoặc tiền tệ từ dấu gạch trên mẫu.']
+  allocation_factor numeric(38,12) [note: 'Hệ số phân bổ ghi cho từng mục, độc lập với hệ số tổng của tờ khai.']
+  amount_qualifier text [note: 'Phần giữa hai dấu gạch của khoản điều chỉnh. Chưa xác nhận có phải mã tiền tệ. Cần xác nhận REV-04.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Khoản điều chỉnh. Một khoản điều chỉnh trị giá của phiên bản. Mỗi khoản có hệ số riêng, không lặp lại tổng hệ số cấp tờ khai.'
+}
+
+Table exchange_rates {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  currency_code text [note: 'Mã tiền tệ của từng tỷ giá tính thuế, chẳng hạn USD. Mỗi vị trí có tỷ giá riêng.']
+  exchange_rate numeric(38,12) [note: 'Giá trị ứng với mã tiền bên cạnh. Gạch phân cách trên TKX không phải dấu âm.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Tỷ giá tính thuế. Một cặp tiền tệ và tỷ giá được in trong phiên bản. Giữ tỷ giá lịch sử độc lập với tiền giao dịch hoặc danh mục hiện hành.'
+}
+
+Table declaration_payments {
+  declaration_id bigint [pk, not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  vnd_conversion_exemption text [note: 'Mã phân loại trường hợp không cần quy đổi sang VND như ghi trên tờ khai xuất.']
+  taxpayer text [note: 'Ký hiệu người nộp thuế theo khai báo, không tự gán từ vai trò người nhập hoặc xuất.']
+  payment_deadline_code text [note: 'Mã xác định thời hạn nộp thuế, chưa phải ngày đến hạn cụ thể.']
+  payment_classification text [note: 'Phân loại nộp thuế được in trên tờ khai, độc lập với cách thanh toán hóa đơn.']
+  total_tax_payable numeric(38,12) [note: 'Số tiền thuế phải nộp được thông báo chung, tách khỏi các tổng theo sắc thuế.']
+  payable_currency text [note: 'Mã tiền đi cùng tổng thuế phải nộp. Có thể được in sẵn khi chưa có số tiền.']
+  total_export_duty numeric(38,12) [note: 'Tổng tiền thuế xuất khẩu ghi ở đầu tờ khai, độc lập với thuế từng dòng.']
+  export_duty_currency text [note: 'Đồng tiền của tổng thuế xuất khẩu, giữ trống nếu không có mã trên mẫu.']
+  total_fees numeric(38,12) [note: 'Tổng lệ phí cấp tờ khai, tách khỏi khoản lệ phí ghi cho một dòng hàng.']
+  fees_currency text [note: 'Đồng tiền của tổng lệ phí trên tờ khai xuất.']
+  guarantee_amount numeric(38,12) [note: 'Số tiền bảo lãnh ghi riêng với nghĩa vụ thuế phải nộp.']
+  guarantee_currency text [note: 'Đồng tiền của khoản bảo lãnh, lưu riêng kể cả khi tiền bảo lãnh còn trống.']
+
+  Note: 'Nghĩa vụ tài chính. Các chỉ tiêu thanh toán tổng hợp của phiên bản. Giữ tổng phải nộp riêng với thuế xuất khẩu, lệ phí và bảo lãnh.'
+}
+
+Table declaration_taxes {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  tax_name text [note: 'Tên một sắc thuế được tổng hợp trên tờ khai, tách khỏi tên khoản thu theo dòng.']
+  tax_amount numeric(38,12) [note: 'Tổng tiền cho một sắc thuế, tương ứng với số dòng tổng tại cùng vị trí.']
+  currency_code text [note: 'Đồng tiền in ở hàng tổng hợp sắc thuế. Mã in sẵn không tạo ra nghĩa vụ nộp thuế.']
+  line_count integer [check: `line_count >= 0`, note: 'Số dòng được tổng hợp cho sắc thuế này, độc lập với tổng số dòng hàng của hồ sơ.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Tổng hợp theo sắc thuế. Một dòng tổng hợp sắc thuế trên tờ khai. Số dòng tổng và số tiền theo sắc thuế là số đã báo cáo.'
+}
+
+Table regulatory_documents {
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  regulation_code text [note: 'Mã văn bản áp dụng ở cấp tờ khai, khác với văn bản gắn cho từng mặt hàng.']
+
+  indexes {
+    (declaration_id, position) [pk]
+  }
+
+  Note: 'Văn bản pháp quy. Một mã văn bản pháp quy cấp tờ khai. Phân biệt mã toàn tờ khai với mã văn bản trên từng dòng.'
+}
+
+Table declaration_items {
+  id bigint [pk, increment, not null, note: 'Khóa thay thế tự tăng, nhận diện một bản ghi độc lập.']
+  declaration_id bigint [not null, note: 'Khóa liên kết với tờ khai hải quan.']
+  line_number text [not null, check: `btrim(line_number) <> ''`, note: 'Giữ số 0 đầu, bỏ dấu bao quanh số thứ tự.']
+  hs_code text [note: 'Mã HS in trên dòng, độc lập với mã đại diện cấp tờ khai.']
+  special_management_code text [note: 'Mã quản lý riêng in bên cạnh mã hàng, không thay thế HS hoặc số thứ tự dòng.']
+  price_reconfirmation_code text [note: 'Mẫu xuất chỉ thấy trên trang HANG. Chưa xác nhận có dùng trên bản xuất chính. Cần xác nhận REV-08.']
+  goods_description text [note: 'Giữ nguyên mã, thông số và hậu tố trong chuỗi. Không tự tách hậu tố thành xuất xứ. Cần xác nhận REV-11.']
+  quantity_1 numeric(38,12) [note: 'Lượng thứ nhất theo đơn vị đi cùng. Không sao chép sang lượng thứ hai.']
+  quantity_unit_1 text [note: 'Mã đơn vị dùng cho số lượng (1) của chính dòng này.']
+  quantity_2 numeric(38,12) [note: 'Lượng thứ hai khai độc lập, có thể khác đơn vị hoặc trị số với lượng thứ nhất.']
+  quantity_unit_2 text [note: 'Mã đơn vị riêng của số lượng (2), có thể khác với đơn vị thứ nhất.']
+  adjustment_item_number text [note: 'Tham chiếu nguyên văn. Chưa xác nhận liên kết với thứ tự khoản điều chỉnh. Cần xác nhận REV-04.']
+  invoice_amount numeric(38,12) [note: 'Số tiền trên dòng, không tự nhân đơn giá với một trong hai lượng.']
+  invoice_unit_price numeric(38,12) [note: 'Giá cho một đơn vị báo giá trong đồng tiền đi cùng.']
+  price_currency text [note: 'Đồng tiền báo giá của dòng, tách riêng với đồng tiền của tổng hóa đơn.']
+  price_unit text [note: 'Đơn vị hàng hóa mà một đơn giá hóa đơn áp dụng, chẳng hạn PCE.']
+  origin_code text [note: 'Mã nước xuất xứ được khai cho mặt hàng, độc lập với quốc gia của bên giao dịch.']
+  origin_name text [note: 'Tên nước xuất xứ nguyên văn đi cùng mã nước của mặt hàng.']
+  origin_qualifier text [note: 'Ký hiệu sau tên nước xuất xứ, chẳng hạn B01. Chưa có nhãn phụ xác định hệ mã. Cần xác nhận REV-06.']
+  related_line_number text [note: 'Tham chiếu đến dòng tương ứng của tờ khai liên quan, có thể nằm ngoài hồ sơ hiện tại.']
+
+  indexes {
+    (declaration_id, line_number) [unique]
+    hs_code
+  }
+
+  Note: 'Dòng hàng. Một dòng đánh số trong phiên bản. Mã HS có thể lặp lại. Số dòng chỉ duy nhất trong từng phiên bản.'
+}
+
+Table item_regulations {
+  item_id bigint [not null, note: 'Khóa liên kết với dòng hàng.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  document_code text [note: 'Mã văn bản áp dụng cho riêng mặt hàng tại một vị trí. Dãy số 1 đến 5 chỉ đánh dấu vị trí.']
+
+  indexes {
+    (item_id, position) [pk]
+  }
+
+  Note: 'Văn bản của dòng hàng. Một mã pháp luật tại một vị trí của dòng hàng. Không lấy dãy số thứ tự làm mã.'
+}
+
+Table item_charges {
+  item_id bigint [pk, not null, note: 'Khóa liên kết với dòng hàng.']
+  fee_unit_price numeric(38,12) [note: 'Mức lệ phí theo đơn vị ở phần chi phí của dòng xuất.']
+  fee_quantity numeric(38,12) [note: 'Lượng dùng cho khoản lệ phí, không lấy mặc định từ lượng hàng thương mại.']
+  fee_amount numeric(38,12) [note: 'Số tiền lệ phí trên dòng hàng, giữ theo chứng từ dù đơn giá hoặc lượng để trống.']
+  fee_currency text [note: 'Mã tiền đi cùng khoản lệ phí dòng hàng. Mẫu in sẵn VND.']
+  insurance_unit_price numeric(38,12) [note: 'Mức bảo hiểm theo đơn vị của mặt hàng xuất.']
+  insurance_quantity numeric(38,12) [note: 'Lượng áp dụng cho khoản bảo hiểm trên dòng, lưu riêng với lượng tính lệ phí.']
+  insurance_amount numeric(38,12) [note: 'Tiền bảo hiểm của mặt hàng xuất, khác với cụm phí bảo hiểm khi khai trị giá nhập.']
+  insurance_currency text [note: 'Đồng tiền của khoản bảo hiểm trên dòng hàng, có thể được in sẵn.']
+
+  Note: 'Lệ phí và bảo hiểm dòng hàng. Phần lệ phí và bảo hiểm ghi trên một dòng hàng. Hai nhóm riêng có đơn giá, lượng và tiền độc lập.'
+}
+
+Table item_duties {
+  item_id bigint [pk, not null, note: 'Khóa liên kết với dòng hàng.']
+  taxable_value_s numeric(38,12) [note: 'Căn cứ S của thuế chính, không thay thế M hoặc cơ sở tính thuế khác. Cần xác nhận REV-03.']
+  value_s_currency text [note: 'Mã tiền tệ in bên cạnh căn cứ S của thuế nhập hoặc xuất.']
+  taxable_value_m numeric(38,12) [note: 'Giữ riêng phần trị số M kể cả khi S có giá trị. Cần xác nhận REV-03.']
+  taxable_quantity numeric(38,12) [note: 'Lượng làm căn cứ tính thuế chính, không suy ra từ số lượng thương mại.']
+  quantity_unit text [note: 'Mã đơn vị của số lượng tính thuế chính. Không dùng đơn vị báo giá thay thế.']
+  taxable_unit_price numeric(38,12) [note: 'Giá tính thuế trên một đơn vị quy định trong phần thuế chính của dòng.']
+  price_currency text [note: 'Đồng tiền của đơn giá tính thuế, tách khỏi đồng tiền đơn giá hóa đơn.']
+  price_unit text [note: 'Đơn vị hàng hóa ứng với mức giá tính thuế trên cùng dòng.']
+  duty_rate numeric(38,12) [note: 'Giữ trị số theo thang in, chưa chuyển sang tỷ lệ thập phân. Cần xác nhận REV-05.']
+  specific_duty_code text [note: 'Mã áp dụng thuế tuyệt đối nếu có, khác với trị số thuế suất.']
+  duty_amount numeric(38,12) [note: 'Tiền thuế nhập hoặc xuất ghi trên từng mặt hàng trước khi tổng hợp theo tờ khai.']
+  duty_currency text [note: 'Mã tiền tệ của khoản thuế chính trên dòng hàng.']
+  relief_amount numeric(38,12) [note: 'Số tiền được miễn hoặc giảm đối với thuế chính của dòng.']
+  relief_currency text [note: 'Đồng tiền của khoản miễn giảm thuế nhập hoặc xuất.']
+  out_of_quota_code text [note: 'Mã ngoài hạn ngạch được khai trong phần thuế nhập khẩu của mặt hàng.']
+  exemption_reference text [note: 'Giữ đủ các phần của tham chiếu danh mục, kể cả phần sau dấu gạch.']
+  relief_code text [note: 'Mã thể hiện tình trạng miễn, giảm hoặc không chịu thuế chính theo chiều khai.']
+  relief_description text [note: 'Diễn giải bằng chữ đi cùng mã miễn, giảm hoặc không chịu thuế chính.']
+  value_m_qualifier text [note: 'Ô tách khỏi phần trị số M bằng dấu gạch. Chưa tự gán đồng tiền. Cần xác nhận REV-03.']
+  rate_suffix text [note: 'Thành phần sau dấu gạch của thuế suất, chưa xác nhận đơn vị hoặc mã. Cần xác nhận REV-05.']
+  rate_prefix text [note: 'Ô riêng trước trị số thuế suất trên mẫu nhập. Giữ nguyên nếu có dữ liệu, không gán là mã thuế. Cần xác nhận REV-05.']
+
+  Note: 'Thuế nhập khẩu hoặc xuất khẩu. Một khối thuế chính trên dòng, theo chiều tờ khai. Giữ song song hai trị giá S và M. Các sắc thuế khác có bảng riêng.'
+}
+
+Table item_other_taxes {
+  item_id bigint [not null, note: 'Khóa liên kết với dòng hàng.']
+  position integer [not null, check: `position > 0`, note: 'Thứ tự dương trong bản ghi cha, giữ được các vị trí bỏ trống trên mẫu.']
+  tax_name text [note: 'Tên khoản thu cụ thể trên dòng, chẳng hạn Thuế GTGT ở vị trí thứ nhất.']
+  rate_code text [note: 'Mã áp dụng thuế suất cho khoản thu này, tách khỏi thuế suất bằng số.']
+  taxable_value numeric(38,12) [note: 'Căn cứ theo từng khoản thu, ngay cả khi bằng trị giá S.']
+  value_currency text [note: 'Mã tiền tệ của căn cứ tính từng loại thuế khác.']
+  taxable_quantity numeric(38,12) [note: 'Lượng làm căn cứ cho riêng khoản thu này, có thể khác lượng tính thuế chính.']
+  tax_rate numeric(38,12) [note: 'Mức thuế suất được khai cho khoản thu, giữ theo thang in của mẫu. Cần xác nhận REV-05.']
+  relief_code text [note: 'Mã miễn, giảm hoặc không chịu thuế của riêng khoản thu khác.']
+  relief_description text [note: 'Lý do hoặc nội dung miễn giảm đi cùng mã của khoản thu này.']
+  tax_amount numeric(38,12) [note: 'Số tiền thuế hoặc thu khác tại một vị trí trên dòng hàng.']
+  tax_currency text [note: 'Đồng tiền của số tiền thuế khác tại cùng vị trí.']
+  relief_amount numeric(38,12) [note: 'Số tiền miễn giảm của khoản thu này, tách khỏi khoản miễn giảm thuế chính.']
+  relief_currency text [note: 'Đồng tiền đi kèm số tiền miễn giảm của khoản thu khác.']
+  quantity_qualifier text [note: 'Ô bên phải lượng chịu thuế khác, chưa có nhãn đơn vị riêng. Cần xác nhận REV-05.']
+
+  indexes {
+    (item_id, position) [pk]
+  }
+
+  Note: 'Thuế và thu khác. Một sắc thuế hoặc khoản thu khác của dòng hàng. Mỗi sắc thuế giữ căn cứ, thuế suất và miễn giảm riêng. Không giới hạn năm vị trí.'
+}
+
+Ref rel_001: declarations.id < declaration_parties.declaration_id [delete: restrict, update: restrict]
+Ref rel_002: declarations.id < declaration_permits.declaration_id [delete: restrict, update: restrict]
+Ref rel_003: declarations.id < electronic_attachments.declaration_id [delete: restrict, update: restrict]
+Ref rel_004: declarations.id - customs_notices.declaration_id [delete: restrict, update: restrict]
+Ref rel_005: declarations.id < customs_instructions.declaration_id [delete: restrict, update: restrict]
+Ref rel_006: declarations.id < bonded_movements.declaration_id [delete: restrict, update: restrict]
+Ref rel_007: bonded_movements.id < transit_stops.movement_id [delete: restrict, update: restrict]
+Ref rel_008: declarations.id < shipments.declaration_id [delete: restrict, update: restrict]
+Ref rel_009: shipments.id < transport_documents.shipment_id [delete: restrict, update: restrict]
+Ref rel_010: shipments.id < vanning_locations.shipment_id [delete: restrict, update: restrict]
+Ref rel_011: shipments.id < containers.shipment_id [delete: restrict, update: restrict]
+Ref rel_012: declarations.id < invoice_statements.declaration_id [delete: restrict, update: restrict]
+Ref rel_013: invoice_statements.id < invoice_references.statement_id [delete: restrict, update: restrict]
+Ref rel_014: declarations.id - customs_valuations.declaration_id [delete: restrict, update: restrict]
+Ref rel_015: declarations.id < valuation_adjustments.declaration_id [delete: restrict, update: restrict]
+Ref rel_016: declarations.id < exchange_rates.declaration_id [delete: restrict, update: restrict]
+Ref rel_017: declarations.id - declaration_payments.declaration_id [delete: restrict, update: restrict]
+Ref rel_018: declarations.id < declaration_taxes.declaration_id [delete: restrict, update: restrict]
+Ref rel_019: declarations.id < regulatory_documents.declaration_id [delete: restrict, update: restrict]
+Ref rel_020: declarations.id < declaration_items.declaration_id [delete: restrict, update: restrict]
+Ref rel_021: declaration_items.id < item_regulations.item_id [delete: restrict, update: restrict]
+Ref rel_022: declaration_items.id - item_charges.item_id [delete: restrict, update: restrict]
+Ref rel_023: declaration_items.id - item_duties.item_id [delete: restrict, update: restrict]
+Ref rel_024: declaration_items.id < item_other_taxes.item_id [delete: restrict, update: restrict]
+
+TableGroup Declaration_core [color: #213F60] {
+  declarations
+  declaration_parties
+  declaration_permits
+  electronic_attachments
+}
+
+TableGroup Customs_control [color: #356488] {
+  customs_notices
+  customs_instructions
+  bonded_movements
+  transit_stops
+}
+
+TableGroup Logistics [color: #126961] {
+  shipments
+  transport_documents
+  vanning_locations
+  containers
+}
+
+TableGroup Commercial_value [color: #805028] {
+  invoice_statements
+  invoice_references
+  customs_valuations
+  valuation_adjustments
+  exchange_rates
+}
+
+TableGroup Declaration_tax [color: #75416B] {
+  declaration_payments
+  declaration_taxes
+  regulatory_documents
+}
+
+TableGroup Goods [color: #315A83] {
+  declaration_items
+  item_regulations
+  item_charges
+}
+
+TableGroup Item_tax [color: #863F41] {
+  item_duties
+  item_other_taxes
+}
