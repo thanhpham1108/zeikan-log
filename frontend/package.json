@@ -1,0 +1,27 @@
+{
+  "name": "zeikan-preview",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "schema": "openapi-typescript ../docs/api/openapi.json -o src/schema.d.ts",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "../.venv/bin/python tests/run.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@lucide/vue": "1.94.0",
+    "vue": "3.5.48"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@vitejs/plugin-vue": "6.1.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vue-tsc": "3.4.3",
+    "openapi-typescript": "^7.10.0",
+    "prettier": "^3.6.2"
+  }
+}
