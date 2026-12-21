@@ -3,7 +3,7 @@ import { onMounted, ref, computed } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import { api, message, type S } from '../api'
 import { docNames, labels } from '../fields'
-import Modal from './Modal.vue'
+import Modal from '../shared/Modal.vue'
 const props = defineProps<{ id: string }>()
 defineEmits<{ close: [] }>()
 const data = ref<S['DocumentOut']>(),

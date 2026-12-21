@@ -7,7 +7,7 @@ Mốc nghiên cứu **20/12/2026**, phiên bản `2026.12.20-r2`, danh mục `VN
 
 ## 1. Bắt đầu từ gói có sẵn
 
-Đứng trong `phase_2b/deliverables/Regulatory_Update_Pipeline`. Các lệnh dưới đây dùng shell trên macOS hoặc Linux. Bộ điều phối sử dụng khóa tệp POSIX và SQLite có FTS5. Đã thử Python 3.12.14. Tạo môi trường riêng ngoài các tệp bàn giao.
+Đứng trong `phases/phase_2b/deliverables/Regulatory_Update_Pipeline`. Các lệnh dưới đây dùng shell trên macOS hoặc Linux. Bộ điều phối sử dụng khóa tệp POSIX và SQLite có FTS5. Đã thử Python 3.12.14. Tạo môi trường riêng ngoài các tệp bàn giao.
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1

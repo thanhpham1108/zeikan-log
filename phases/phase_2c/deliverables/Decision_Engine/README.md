@@ -4,7 +4,7 @@ Bản tham chiếu Phase 2C chạy cục bộ. Tất cả kết quả mang nhãn
 
 ## Khởi động
 
-Từ thư mục `phase_2c/deliverables/Decision_Engine`, dùng Python 3.12. Để nguyên cấu trúc thư mục dự án. Chỉ cần một lần cài các phụ thuộc vào môi trường tách biệt.
+Từ thư mục `phases/phase_2c/deliverables/Decision_Engine`, dùng Python 3.12. Để nguyên cấu trúc thư mục dự án. Chỉ cần một lần cài các phụ thuộc vào môi trường tách biệt.
 
 ```sh
 python3.12 -m venv .venv
@@ -14,7 +14,7 @@ export ZEIKAN_PROJECT_ROOT="$(cd ../../.. && pwd)"
 export ZEIKAN_ARCHIVE="$(mktemp -d)/decisions.sqlite3"
 ```
 
-Có thể đặt `PYTHONPATH=src` khi chạy từ mã nguồn trong môi trường đã có các gói ghi ở pyproject.toml. Gói cài đặt chứa schema, quy tắc và cấu hình. Chế độ nghiên cứu đọc thêm `deliverables/Data_Dictionary.xlsx`, `vietnam-hs-codes` và `phase_2b/deliverables/Regulatory_Dataset` từ thư mục dự án. Xem đường dẫn và SHA-256 tại [pins.json](config/pins.json). Không sao chép tài sản nguồn sang môi trường công cộng.
+Có thể đặt `PYTHONPATH=src` khi chạy từ mã nguồn trong môi trường đã có các gói ghi ở pyproject.toml. Gói cài đặt chứa schema, quy tắc và cấu hình. Chế độ nghiên cứu đọc thêm `deliverables/Data_Dictionary.xlsx`, `vietnam-hs-codes` và `phase_2b/deliverables/Regulatory_Dataset` từ thư mục `phases/` (giá trị của `ZEIKAN_PROJECT_ROOT`). Xem đường dẫn và SHA-256 tại [pins.json](config/pins.json). Không sao chép tài sản nguồn sang môi trường công cộng.
 
 ## Kiểm thử bằng một lệnh
 

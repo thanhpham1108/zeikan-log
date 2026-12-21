@@ -1,6 +1,6 @@
 ## Rebuild / Dựng lại
 
-Python 3.12, curl, working directory vietnam-hs-codes. Từ thư mục dự án, dùng môi trường riêng.
+Python 3.12, curl, working directory phases/vietnam-hs-codes. Từ thư mục dự án, dùng môi trường riêng.
 
 ```sh
 uv venv --python 3.12 .venv

@@ -43,10 +43,10 @@ def sandbox():
 @pytest.fixture
 def client(sandbox):
     from fastapi.testclient import TestClient
-    from zeikan.auth import attempts, hasher
     from zeikan.db import session
     from zeikan.main import app
     from zeikan.models import Organization, User
+    from zeikan.routes.auth import attempts, hasher
 
     attempts.clear()
     with session() as db:

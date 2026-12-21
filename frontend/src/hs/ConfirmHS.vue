@@ -2,7 +2,7 @@
 import { ref, onMounted, computed, watch } from 'vue'
 import { LoaderCircle, ArrowUpRight } from '@lucide/vue'
 import { api, message, type HSPick, type HSTarget, type S } from '../api'
-import Modal from './Modal.vue'
+import Modal from '../shared/Modal.vue'
 const props = defineProps<{ target: HSTarget | null; pick?: HSPick; initialCode?: string }>()
 const emit = defineEmits<{ saved: [jobId: string, lineId: string]; close: [] }>()
 const query = ref(''),

@@ -58,6 +58,11 @@ phieu-danh-gia-option-*.xlsx
 /docs/architecture/zeikan-output-tkx-tkn.xlsx
 /docs/architecture/zeikan-truong-dau-ra.xlsx
 Data_Dictionary.xlsx
-!/vietnam-hs-codes/metadata/data_dictionary.xlsx
+!/phases/vietnam-hs-codes/metadata/data_dictionary.xlsx
+/phases/*/working/
 /phase_2b/working/
 /phase_2c/working/
+/phase_2b/deliverables/Regulatory_Dataset/
+/phase_2b/deliverables/*.xlsx
+/vietnam-hs-codes/data/
+/vietnam-hs-codes/exports/

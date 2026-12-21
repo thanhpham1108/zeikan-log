@@ -8,7 +8,6 @@ from fastapi import APIRouter, Query, Response
 from pydantic import BaseModel, ValidationError
 from sqlalchemy import func, select, text
 
-from zeikan.auth import DB, Actor, Editor
 from zeikan.contracts import (
     Change,
     DraftOut,
@@ -24,6 +23,7 @@ from zeikan.contracts import (
 )
 from zeikan.domain import context, documents_for, fail, for_change, lines_for, missing, record
 from zeikan.models import Draft, Event, Job, Line, Resolution, now
+from zeikan.routes.auth import DB, Actor, Editor
 from zeikan.rules import (
     LINE_REQUIRED,
     PROFILES,

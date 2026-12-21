@@ -19,13 +19,13 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
 } from '@lucide/vue'
-import { api, message, type S, type HSPick, type HSTarget } from '../api'
-import { shortDate, statusNames } from '../fields'
-import Brand from './Brand.vue'
-import NewJob from './NewJob.vue'
-import JobView from './JobView.vue'
-import HSChat from './HSChat.vue'
-import ConfirmHS from './ConfirmHS.vue'
+import { api, message, type S, type HSPick, type HSTarget } from './api'
+import { shortDate, statusNames } from './fields'
+import Brand from './shared/Brand.vue'
+import NewJob from './declarations/NewJob.vue'
+import JobView from './declarations/JobView.vue'
+import HSChat from './hs/HSChat.vue'
+import ConfirmHS from './hs/ConfirmHS.vue'
 
 const props = defineProps<{ user: S['Account']; loggingOut: boolean }>()
 const emit = defineEmits<{ logout: [] }>()

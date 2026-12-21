@@ -26,52 +26,43 @@ configs:
   - split: reference
     path: data/processed/sources.parquet
 ---
-# Vietnam HS Codes · internal reference 1.0.0
+# Vietnam HS Codes · tài liệu nội bộ 1.0.0
 
-**Local research copy. Do not upload this directory.** The separate [catalogue candidate](huggingface_release/README.md) contains metadata only. Nothing has been published or approved for release.
+**Không tải toàn thư mục lên mạng.** [Gói ứng viên](huggingface_release/README.vi.md) chỉ có dữ kiện nguồn. Chưa công bố.
 
-## Purpose and limits
+## Mục tiêu và căn cứ
 
-Vietnamese and English reference data for hierarchical browsing, exact and prefix lookup, multilingual retrieval, version comparison and future evidence linking. A short terminal label such as “Other” needs a parent. This build retains the terminal and the complete route to it. It supports research on administrative declarations, not model training labels, tariff rates, legal classification, automatic document requirements or official advice. No government endorsement. Same HS6 does not establish equivalence of national subdivisions.
+Danh mục Việt – Anh giúp tra cứu mã, duyệt cây, tìm kiếm nhiều ngôn ngữ, đối chiếu phiên bản và liên kết căn cứ cho từng dòng hàng. Nhãn “Loại khác” cần đọc trong nhánh cha. Bộ dữ liệu không quyết định mã pháp lý, thuế suất hay chứng từ cần nộp. Không có bảo chứng chính thức. Cùng tiền tố sáu số vẫn có thể khác dòng ở cấp quốc gia.
 
-## Edition and authority
+[Thông tư 31/2022/TT-BTC](https://congbao.chinhphu.vn/van-ban/thong-tu-so-31-2022-tt-btc-37431.htm) ngày 08/06/2022, Phụ lục I, HS 2022, AHTN 2022. Dùng từ 30/12/2022 sau [khoảng ngưng hiệu lực](https://mof.gov.vn/phap-luat-tai-chinh/van-ban-moi/mofucm260556). Ngày kết thúc trống khi chưa có căn cứ tại mốc nghiên cứu 20/12/2026. Kiểm tra lại theo ngày giao dịch. Xem [căn cứ](research/nomenclature_reference.md), [nguồn](research/source_inventory.xlsx) và [mã băm](metadata/source_manifest.json).
 
-[Ministry of Finance Circular 31/2022/TT-BTC](https://congbao.chinhphu.vn/van-ban/thong-tu-so-31-2022-tt-btc-37431.htm), issued 8 June 2022, Annex I, HS 2022 and AHTN 2022. Application starts 30 December 2022 after the [suspension](https://mof.gov.vn/phap-luat-tai-chinh/van-ban-moi/mofucm260556). Open end means no verified end at the 20 December 2026 research cutoff. Recheck current law on the transaction date. See [edition evidence](research/nomenclature_reference.md), [inventory](research/source_inventory.xlsx) and [file hashes](metadata/source_manifest.json).
+## Cấu trúc và cách dựng
 
-## Configurations and construction
+Mỗi cấu hình chỉ có tập reference. Parquet là bản chuẩn, CSV và JSONL dùng UTF-8. hs_codes có 11.414 dòng tám số khóa theo quốc gia, phiên bản và mã. hierarchy có 16.877 nút gồm cả lá. notes có 140 vị trí khối chú giải và quy tắc, không có toàn văn. sources có 39 tệp, gồm hai tệp đối chiếu.
 
-One reference split per configuration. No arbitrary ML splits. Parquet is canonical. CSV and JSONL are UTF-8 equivalents.
+Đọc ô song ngữ theo thứ tự từ 18 bản DOC Công báo, lưu đoạn gốc tại data/interim. Nối bốn đoạn do ô rỗng, nhận diện tiêu đề tiếp trang, chuẩn NFC và khoảng trắng, tách gạch ngang để xác định độ sâu. Dựng cây theo phần, chương, phân chương, thứ tự và gạch đầu dòng. Nút không mã đánh thứ tự trong cha. Mô tả lá giữ các điều kiện, đường dẫn và chuỗi tìm kiếm là dữ liệu dẫn xuất. OFFICIAL cho biết tiếng Anh có trong phụ lục cùng dòng. Không dịch máy, chưa thẩm định riêng từng thuật ngữ.
 
-| Configuration | Rows | Unit of observation |
-|---|---:|---|
-| hs_codes | 11,414 | VN + nomenclature version + eight digits |
-| hierarchy | 16,877 | One published structural or commodity row, including leaves |
-| notes | 140 | Block locator or interpretation rule, no note text |
-| sources | 39 | Original file, including two controls |
+21 phần, 97 vị trí chương kể cả 77 dự phòng, 33 phân chương, 2.273 nhóm không mã, 1.228 tiền tố nhóm và 5.612 tiền tố HS6. PRINTED là hàng in riêng (1.059 nhóm và 1.980 phân nhóm). TERMINAL_SCOPE, HEADING_SCOPE và UNCODED_SCOPE chỉ nút lá, nhóm bốn số hoặc nhóm không mã có cùng tập dòng bên dưới. Không chèn dòng giả. Tiền tố 480429 có hai dòng con.
 
-Read 18 Gazette DOC main stories as ordered bilingual cells. The raw segments remain in data/interim. Join four broken cell boundaries, merge continued headings, normalize NFC and whitespace and move structural dashes into their own depth. Reconstruct by section, chapter, subchapter, indentation and source order. A group without a code gets a parent-scoped ordinal. Preserve all source qualifiers. Context strings and search text are deterministic derivatives. English comes from the parallel column of the same legal annex, marked OFFICIAL for provenance. No machine translation, no independent certification of each term.
+Ví dụ VN:VN-TT31-2022:01012100 mang mã 0101.21.00, “Loại thuần chủng để nhân giống” và “Pure-bred breeding animals”. Đường dẫn năm nút xác định nhóm ngựa. GAZ-41004 đoạn 36 và PDF GAZ-41003 trang 4.
 
-21 sections, 97 chapter positions (77 reserved), 33 subchapters, 2,273 uncoded groups, 1,228 distinct headings and 5,612 HS6 prefixes. Printed 4/6-digit rows number 1,059 and 1,980 respectively. PRINTED refers to a standalone row. TERMINAL_SCOPE, HEADING_SCOPE and UNCODED_SCOPE point to an existing leaf, heading or uncoded group with the same descendant set. No invented labels. For 480429 read both child rows.
+## Kiểm tra và giới hạn
 
-Example VN:VN-TT31-2022:01012100 retains 0101.21.00, “Loại thuần chủng để nhân giống” and “Pure-bred breeding animals”. The five-node route includes horses. Source GAZ-41004 segment 36, GAZ-41003 PDF page 4. Never treat a bare terminal as the whole definition.
+Tập 11.414 mã trùng tập mã cột Việt PDF cùng hai bảng kiểm năm 2026. Đủ hai ngôn ngữ, đường dẫn và vị trí DOC/PDF cho mọi dòng. 16.856 cạnh có cha hợp lệ. [Chất lượng](reports/quality_report.md), [độ phủ](reports/coverage_report.xlsx), [tra cứu](reports/retrieval_readiness.md). Chưa rõ quy ước thống kê 4.084. Mã 53012100 trống đơn vị Việt, dùng kg từ cột Anh có đánh dấu. Chưa có mẫu số cho chú giải. Thuật ngữ pháp lý và từ chung ở cấp cha gây thiên lệch khi tra tên thương mại. Hai bản Hòn Gai cùng nguồn. Chưa có nhãn chuyên gia hoặc mô hình ngữ nghĩa.
 
-## Quality, gaps and bias
+## Tra cứu tại chỗ · thử nghiệm 1.1
 
-The main code set equals the 11,414 national codes independently indexed from Gazette PDF and both 2026 controls. All leaves have both official descriptions, derived paths and DOC/PDF locators. All 16,856 non-root links resolve. See [quality](reports/quality_report.md), [coverage](reports/coverage_report.xlsx), [retrieval](reports/retrieval_readiness.md). The administrative subtotal 4,084 remains unexplained. One Vietnamese unit is absent for 53012100, with English kg retained separately. Notes have no independently verified completeness denominator. Government terminology and repeated ancestors can bias lexical search toward generic matches. No external product relevance labels or semantic model. Hòn Gai checks share lineage. They cannot independently certify the source.
+[Báo cáo tìm kiếm](reports/retrieval_readiness.md) so cách tính BM25 trên cả đường dẫn với cách tính theo từng nút. Tám câu tiếng Việt vẫn giữ nguyên cách diễn đạt, có ghi rõ thông tin cần bổ sung và chưa gán nhãn mã đúng. Dùng danh sách ứng viên để xem lại trang nguồn. Các chỉ số tìm lại dòng có sẵn chưa đánh giá được hàng mới.
 
-## Local search experiment 1.1
+Dùng `python scripts/retrieval.py --language en 0101.21.00` để xem đường dẫn tiếng Anh và `python scripts/retrieval.py --prefix 0101 "loại khác"` để tìm trong một phạm vi. Thêm `--baseline` cho câu tra chữ không giới hạn tiền tố để xem cách xếp hạng ban đầu. Chạy không kèm câu hỏi để dựng lại báo cáo. Toàn bộ bước này chạy cục bộ, không dùng hồ sơ khách hàng.
 
-[Retrieval diagnostics](reports/retrieval_readiness.md) compare whole-path BM25 with scoring within the hierarchy. Four pairs of Vietnamese probes retain their original spelling, phrasing, missing details and null relevance labels. Use the result list to inspect source pages. Neither the original names nor the stored paths are edited. Short names or contradictory attributes can cause mismatches. Self-retrieval measures how often the source row is recovered, not classification of new products.
+## Quyền sử dụng và bảo trì
 
-Use `python scripts/retrieval.py --language en 0101.21.00` for a bilingual lookup or `python scripts/retrieval.py --prefix 0101 "other"` for a scoped search. Add `--baseline` to an unscoped text search to repeat the original ranking. Running without a query rebuilds the internal diagnostics. No client records or external model services are used.
-
-## Rights, attribution and version policy
-
-Only local research use is planned. Zero commodity rows cleared for republication. Do not redistribute third-party files, text, translations or derivative paths without clearance. There is no software or dataset licence grant. See [rights assessment](research/redistribution_assessment.md). Cite “Vietnam HS Codes, local reference 1.0.0, VN-TT31-2022” with Circular 31 and the exact Gazette volume and page. Include Circular 72 for the effective date. The [changelog](CHANGELOG.md) and [versions](metadata/version_manifest.json) distinguish code, source, language and release versions. Check legislation separately at each update. Rebuild in a new directory and keep prior snapshots immutable. No scheduled tasks.
+Chưa có dòng hàng nào được duyệt tái phân phối. Giữ nội bộ các tệp, bản dịch và đường dẫn. Chưa cấp quyền mở cho dữ liệu hay mã phần mềm. Xem [đánh giá quyền](research/redistribution_assessment.md). Trích dẫn “Vietnam HS Codes, bản nội bộ 1.0.0, VN-TT31-2022”, kèm Thông tư 31, số Công báo và trang, dẫn Thông tư 72 khi nói về hiệu lực. [Lịch sử](CHANGELOG.md) và [phiên bản](metadata/version_manifest.json) tách bản dữ liệu, nguồn, ngôn ngữ và quy trình. Mỗi lần cập nhật kiểm tra văn bản mới, dựng thư mục riêng và giữ bản cũ. Không có lịch tự chạy.
 
 ## Rebuild / Dựng lại
 
-Python 3.12, curl, working directory vietnam-hs-codes. Từ thư mục dự án, dùng môi trường riêng.
+Python 3.12, curl, working directory phases/vietnam-hs-codes. Từ thư mục dự án, dùng môi trường riêng.
 
 ```sh
 uv venv --python 3.12 .venv
@@ -115,7 +106,7 @@ Client-side `\copy` reads CSV in column order. Codes are text, lists are JSON ar
 
 Chế độ online tùy chọn chỉ so các URL cũ một lần. Không tự thay bản dữ liệu và không phát hiện văn bản mới ngoài danh sách. Khi so hai kỳ chỉ xác nhận tách, gộp, đổi tên bằng bảng đối chiếu có chứng cứ. Kiểm tra lại số thứ tự nhóm vì bố cục có thể đổi.
 
-## Feature dictionary · Vietnamese definitions
+## Từ điển trường
 
 ### hs_codes
 

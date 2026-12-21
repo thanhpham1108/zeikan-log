@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { ArrowLeft, ArrowRight, Eye, EyeOff, FileKey2, LoaderCircle } from '@lucide/vue'
-import Brand from './components/Brand.vue'
-import Desk from './components/Desk.vue'
+import Brand from './shared/Brand.vue'
+import Desk from './Desk.vue'
 import { api, hasSession, setSession, message, type S } from './api'
 const user = ref<S['Account']>()
 const restoring = ref(hasSession())

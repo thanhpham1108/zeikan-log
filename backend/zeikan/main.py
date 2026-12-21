@@ -14,10 +14,10 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.datastructures import Headers, MutableHeaders
 
-from zeikan import auth, drafts, hscode, jobs
 from zeikan.config import ROOT, STATE, settings
 from zeikan.hs import lookup
 from zeikan.responses import Error
+from zeikan.routes import auth, drafts, hscode, jobs
 from zeikan.storage import MAX_REQUEST, store
 
 log = logging.getLogger("zeikan.api")

@@ -4,7 +4,7 @@ import { Check, Download, FileText, LoaderCircle, Plus, RefreshCw, ArrowRight } 
 import { type S, download, message, receipt, requestKey, upload, uploadError } from '../api'
 import { docNames, taskNames, obs } from '../fields'
 import type { Request } from './RevisionDialog.vue'
-import Modal from './Modal.vue'
+import Modal from '../shared/Modal.vue'
 import FilesInput from './FilesInput.vue'
 const props = defineProps<{ job: S['JobDetail']; mapping?: S['MappingOut']; editable: boolean }>()
 const emit = defineEmits<{

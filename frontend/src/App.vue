@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onBeforeUnmount, ref, watch } from 'vue'
-import Introduction from './components/Introduction.vue'
+import Introduction from './landing/Introduction.vue'
 
 // The public site can open without the API or access to the user's session.
 const Workspace = defineAsyncComponent(() => import('./Workspace.vue'))

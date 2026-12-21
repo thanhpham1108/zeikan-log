@@ -17,7 +17,7 @@ Từ trang chủ chọn **Xem hướng dẫn**. Trong không gian làm việc, n
 | 00:27 | Tìm mã HS, xem nguồn và xác nhận cho dòng hàng |
 | 00:39 | Đối soát và hoàn tất bản nháp nội bộ |
 
-Video không có lời thoại. Chỉ dẫn tiếng Việt được chèn trực tiếp vào hình. Mục **Dữ liệu điền thử cho hồ sơ nhập khẩu** cung cấp các giá trị còn thiếu trong tệp mẫu. Trình duyệt chỉ tải MP4 sau khi người xem chọn phát hoặc chọn một chương. Khi thay video, dùng môi trường thử tạm với dữ liệu giả, bỏ qua bước nhập mật khẩu, kiểm tra từng cảnh và cập nhật mốc thời gian trong `UserGuide.vue`.
+Video không có lời thoại. Chỉ dẫn tiếng Việt được chèn trực tiếp vào hình. Mục **Dữ liệu điền thử cho hồ sơ nhập khẩu** cung cấp các giá trị còn thiếu trong tệp mẫu. Trình duyệt chỉ tải MP4 sau khi người xem chọn phát hoặc chọn một chương. Khi thay video, dùng môi trường thử tạm với dữ liệu giả, bỏ qua bước nhập mật khẩu, kiểm tra từng cảnh và cập nhật mốc thời gian trong [UserGuide.vue](src/landing/UserGuide.vue).
 
 ## Thử trong vài phút
 

@@ -13,7 +13,7 @@ import { computed, ref } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import { api, ApiError, message } from '../api'
 import { docNames, obs } from '../fields'
-import Modal from './Modal.vue'
+import Modal from '../shared/Modal.vue'
 const props = defineProps<{ draft: S['DraftOut']; action: Request }>()
 const emit = defineEmits<{ close: []; saved: []; reload: [] }>()
 const action = props.action

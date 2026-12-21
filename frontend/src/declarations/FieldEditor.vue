@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import { api, ApiError, message, type S } from '../api'
 import { groups, lineFields, labels, numeric, dates, required, formValue } from '../fields'
-import Modal from './Modal.vue'
+import Modal from '../shared/Modal.vue'
 
 const props = defineProps<{
   job: S['JobInfo']

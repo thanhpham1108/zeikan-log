@@ -11,7 +11,6 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 
 from zeikan import responses as out
-from zeikan.auth import DB, Actor, Editor
 from zeikan.contracts import (
     Change,
     Classification,
@@ -24,6 +23,7 @@ from zeikan.contracts import (
 from zeikan.domain import fail, idempotency, job_for, missing, mutable, record
 from zeikan.ingest import ingest, notify_worker
 from zeikan.models import Blob, Document, Draft, Job, Occurrence, Source, now
+from zeikan.routes.auth import DB, Actor, Editor
 from zeikan.storage import MAX_BYTES, MAX_FILES, file_name, read_blob
 
 router = APIRouter(tags=["Hồ sơ và chứng từ"])

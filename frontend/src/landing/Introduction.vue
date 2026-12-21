@@ -17,7 +17,7 @@ import {
   ScanSearch,
   Truck,
 } from '@lucide/vue'
-import Brand from './Brand.vue'
+import Brand from '../shared/Brand.vue'
 import SolutionPreview from './SolutionPreview.vue'
 import UserGuide from './UserGuide.vue'
 import harbor from '../assets/harbor.webp'

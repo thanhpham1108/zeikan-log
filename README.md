@@ -16,6 +16,22 @@ ZEIKAN giúp người lập tờ khai đối chiếu hóa đơn với phiếu đ
 
 > **Bản thử nghiệm** · Chỉ sử dụng tệp mẫu. Tính năng tự động tạo tờ khai bằng AI đang được nâng cấp. ZEIKAN lưu bản nháp nội bộ và chưa truyền hồ sơ tới cơ quan hải quan.
 
+## Tìm nhanh trong dự án
+
+**[Mở mục lục theo phase](phases/README.md)** · [Phase 1 · Database Design](phases/deliverables/) · [Phase 2 · Business Rules](phases/phase_2/deliverables/) · [Tiến độ và giới hạn](docs/project-status.md)
+
+| Công việc | Giao diện Vue | Backend FastAPI |
+| --- | --- | --- |
+| Tạo hồ sơ, nhận chứng từ | [NewJob.vue](frontend/src/declarations/NewJob.vue) | [jobs.py](backend/zeikan/routes/jobs.py) · [ingest.py](backend/zeikan/ingest.py) |
+| Kiểm tra bản nháp | [DraftView.vue](frontend/src/declarations/DraftView.vue) | [drafts.py](backend/zeikan/routes/drafts.py) · [rules.py](backend/zeikan/rules.py) |
+| Tra mã HS và xác nhận cho từng dòng | [HSChat.vue](frontend/src/hs/HSChat.vue) · [ConfirmHS.vue](frontend/src/hs/ConfirmHS.vue) | [hscode.py](backend/zeikan/routes/hscode.py) · [Danh mục](backend/zeikan/hs/) |
+| Đăng nhập | [Workspace.vue](frontend/src/Workspace.vue) | [auth.py](backend/zeikan/routes/auth.py) |
+
+- **Trang giới thiệu** · Mở [landing/](frontend/src/landing/) để sửa nội dung, video hướng dẫn và ví dụ. [App.vue](frontend/src/App.vue) chọn giữa trang giới thiệu và không gian làm việc.
+- **Xử lý file** · Từ [worker.py](backend/zeikan/worker.py), theo [reader.py](backend/zeikan/reader.py) đến [extraction/](backend/zeikan/extraction/) để tìm cách đọc chứng từ và điền trường.
+- **Dữ liệu ứng dụng** · Xem [models.py](backend/zeikan/models.py) và [migrations/](backend/migrations/) cho các bảng đang chạy. Mô hình tờ khai của Phase 1 nằm trong [ERD](phases/deliverables/ERD.pdf).
+- **Chạy và kiểm thử** · [scripts/](scripts/) chứa lệnh vận hành. [infra/](infra/) chứa cấu hình và mã Cloudflare. Xem [hướng dẫn cài đặt](docs/development.md).
+
 ## Trải nghiệm sản phẩm
 
 | Bạn muốn làm gì? | Bắt đầu ở đâu? |

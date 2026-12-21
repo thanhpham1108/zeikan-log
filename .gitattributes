@@ -1,4 +1,4 @@
 # Preserve the bytes of the published workbooks and the source diagram.
 *.xlsx binary
-deliverables/ERD.pdf binary
-vietnam-hs-codes/**/*.csv -text whitespace=cr-at-eol
+phases/deliverables/ERD.pdf binary
+phases/vietnam-hs-codes/**/*.csv -text whitespace=cr-at-eol

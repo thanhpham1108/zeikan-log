@@ -311,9 +311,9 @@ def test_chat_is_optional_and_only_selected_line_changes(client):
 def test_access_boundary_and_redaction(client):
     from secrets import token_urlsafe
 
-    from zeikan.auth import hasher
     from zeikan.db import session
     from zeikan.models import Organization, User
+    from zeikan.routes.auth import hasher
 
     job, path = ready_job(client)
     info = ok(client.get("jobs/" + job["id"]))

@@ -13,7 +13,7 @@ import {
 import { api, message, type S } from '../api'
 import { isRecord, groups, labels, required, value, shortDate, lineFields } from '../fields'
 import type { Request } from './RevisionDialog.vue'
-import Modal from './Modal.vue'
+import Modal from '../shared/Modal.vue'
 const props = defineProps<{
   draft: S['DraftOut']
   job: S['JobInfo']
